@@ -28,12 +28,15 @@ export function HeroSlider() {
   const total = HERO_SLIDES.length;
   const paused = hovered || !inViewport;
 
-  const selectSlide = useCallback((nextIndex: number) => {
-    setActiveIndex((nextIndex + total) % total);
-    setSlideKey((k) => k + 1);
-    remainingRef.current = SLIDE_DELAY_MS;
-    startedAtRef.current = Date.now();
-  }, [total]);
+  const selectSlide = useCallback(
+    (nextIndex: number) => {
+      setActiveIndex((nextIndex + total) % total);
+      setSlideKey((k) => k + 1);
+      remainingRef.current = SLIDE_DELAY_MS;
+      startedAtRef.current = Date.now();
+    },
+    [total],
+  );
 
   const goPrev = useCallback(() => {
     selectSlide(activeIndex - 1);
@@ -43,15 +46,14 @@ export function HeroSlider() {
     selectSlide(activeIndex + 1);
   }, [activeIndex, selectSlide]);
 
-  // Pause autoplay when hero leaves viewport (matching Revolution Slider viewPort outof:"pause")
+  // Pause autoplay when hero leaves viewport
   useEffect(() => {
     const el = sectionRef.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const entry = entries[0];
-        setInViewport(Boolean(entry?.isIntersecting));
+        setInViewport(Boolean(entries[0]?.isIntersecting));
       },
       { threshold: 0.2 },
     );
@@ -86,7 +88,7 @@ export function HeroSlider() {
     return () => window.clearTimeout(timer);
   }, [paused, activeIndex, slideKey, goNext]);
 
-  // Scroll parallax (matching Revolution Slider parallax type:"scroll", data-bgparallax="10")
+  // Scroll parallax on desktop (>=1024px) only so mobile/tablet images stay perfectly framed
   useEffect(() => {
     if (
       typeof window !== "undefined" &&
@@ -99,7 +101,11 @@ export function HeroSlider() {
 
     function updateParallax() {
       const el = sectionRef.current;
-      if (!el) return;
+      if (!el || window.innerWidth < 1024) {
+        setParallaxY(0);
+        rafId = null;
+        return;
+      }
       const rect = el.getBoundingClientRect();
       const progress = Math.max(-rect.height, Math.min(rect.height, -rect.top));
       setParallaxY(Math.round(progress * 0.24));
@@ -114,13 +120,15 @@ export function HeroSlider() {
 
     updateParallax();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
   }, []);
 
-  // Horizontal keyboard navigation (matching keyboardNavigation:"on")
+  // Keyboard arrow navigation when hero is visible
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (!inViewport) return;
@@ -131,11 +139,8 @@ export function HeroSlider() {
       ) {
         return;
       }
-      if (event.key === "ArrowLeft") {
-        goPrev();
-      } else if (event.key === "ArrowRight") {
-        goNext();
-      }
+      if (event.key === "ArrowLeft") goPrev();
+      else if (event.key === "ArrowRight") goNext();
     }
 
     window.addEventListener("keydown", handleKeyDown);
@@ -157,6 +162,7 @@ export function HeroSlider() {
     }
   }
 
+  const activeSlide = HERO_SLIDES[activeIndex];
   const prevSlide = HERO_SLIDES[(activeIndex - 1 + total) % total];
   const nextSlide = HERO_SLIDES[(activeIndex + 1) % total];
 
@@ -171,8 +177,132 @@ export function HeroSlider() {
       onTouchEnd={handleTouchEnd}
       className="group relative w-full overflow-hidden bg-white"
     >
-      {/* Heights matching official Revolution Slider responsiveLevels/gridheight: [600, 550, 500, 450] */}
-      <div className="relative h-[450px] w-full overflow-hidden sm:h-[500px] lg:h-[550px] xl:h-[600px]">
+      {/* MOBILE & TABLET (<1024px): Uncropped full-width 1920:875 banner + clean readable caption below */}
+      <div className="relative lg:hidden">
+        <div
+          className={`relative aspect-[1920/875] w-full overflow-hidden ${
+            activeSlide.theme === "dark" ? "bg-[#081016]" : "bg-[#dce3ea]"
+          }`}
+        >
+          {HERO_SLIDES.map((slide, index) => (
+            <div
+              key={`mobile-img-${slide.id}`}
+              aria-hidden={index !== activeIndex}
+              className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                index === activeIndex
+                  ? "z-10 opacity-100"
+                  : "pointer-events-none z-0 opacity-0"
+              }`}
+            >
+              <Image
+                src={slide.image}
+                alt={slide.imageAlt}
+                fill
+                sizes="100vw"
+                preload={index === 0}
+                className="object-contain object-center"
+              />
+            </div>
+          ))}
+
+          {/* Compact side touch arrows on mobile/tablet image */}
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous slide"
+            className="absolute left-2 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition-colors active:bg-brand-orange sm:left-3 sm:h-10 sm:w-10"
+          >
+            <ChevronLeftIcon className="h-4 w-4 sm:h-5 sm:w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next slide"
+            className="absolute right-2 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition-colors active:bg-brand-orange sm:right-3 sm:h-10 sm:w-10"
+          >
+            <ChevronRightIcon className="h-4 w-4 sm:h-5 sm:w-5" />
+          </button>
+        </div>
+
+        {/* Clean caption band matched to slide theme — never overlaps or breaks image */}
+        <div
+          className={`px-4 pb-10 pt-6 text-center transition-colors duration-500 sm:px-6 sm:pb-12 sm:pt-7 ${
+            activeSlide.theme === "dark"
+              ? "bg-brand-navy text-white"
+              : "bg-surface-light text-brand-navy"
+          }`}
+        >
+          <div key={`mobile-cap-${slideKey}`} className="mx-auto max-w-xl">
+            <div className="overflow-hidden">
+              <h1 className="hero-caption-drop text-[22px] font-extrabold leading-tight tracking-tight sm:text-3xl">
+                {activeSlide.titlePrefix}{" "}
+                <span
+                  className={
+                    activeSlide.theme === "dark"
+                      ? "text-[#4cb0ff]"
+                      : "text-brand-blue"
+                  }
+                >
+                  {activeSlide.titleHighlight}
+                </span>
+                {activeSlide.titleSuffix ? ` ${activeSlide.titleSuffix}` : null}
+              </h1>
+            </div>
+            <div className="mt-2.5 overflow-hidden">
+              <p
+                className={`hero-caption-drop-delayed text-[13px] font-medium leading-relaxed sm:text-[15px] ${
+                  activeSlide.theme === "dark"
+                    ? "text-white/90"
+                    : "text-slate-700"
+                }`}
+              >
+                {activeSlide.subtitle}
+              </p>
+            </div>
+            {activeSlide.id === "software-provider" && activeSlide.cta ? (
+              <div className="mt-4 overflow-hidden">
+                <div className="hero-caption-drop-btn inline-block">
+                  <Link
+                    href={activeSlide.cta.href}
+                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-orange to-brand-orange-hover px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-md"
+                  >
+                    {activeSlide.cta.label}
+                    <ArrowRightIcon className="h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
+            ) : null}
+          </div>
+
+          {/* Mobile dot pagination */}
+          <div
+            className="mt-5 flex items-center justify-center gap-2"
+            role="tablist"
+            aria-label="Hero slide pagination"
+          >
+            {HERO_SLIDES.map((slide, index) => (
+              <button
+                key={`mobile-dot-${slide.id}`}
+                type="button"
+                role="tab"
+                aria-selected={index === activeIndex}
+                aria-label={`Go to slide ${index + 1}`}
+                onClick={() => selectSlide(index)}
+                className={`h-2.5 cursor-pointer rounded-full transition-all duration-300 ${
+                  index === activeIndex
+                    ? "w-7 bg-brand-orange"
+                    : activeSlide.theme === "dark"
+                      ? "w-2.5 bg-white/40"
+                      : "w-2.5 bg-brand-navy/25"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* DESKTOP (>=1024px): Exact official Revolution Slider full-bleed parallax banner */}
+      <div className="relative hidden h-[550px] w-full overflow-hidden lg:block xl:h-[600px]">
         {HERO_SLIDES.map((slide, index) => {
           const isActive = index === activeIndex;
           const isLight = slide.theme === "light";
@@ -180,10 +310,10 @@ export function HeroSlider() {
 
           const positionClass =
             slide.align === "left"
-              ? "items-start justify-start pt-16 text-left sm:pt-24 lg:pt-[110px]"
+              ? "items-start justify-start pt-[110px] text-left"
               : slide.align === "right"
-                ? "items-center justify-start pt-16 text-center lg:items-start lg:pl-[46%] lg:pt-[110px] lg:text-left"
-                : "items-center justify-start pt-20 text-center sm:pt-28 lg:pt-[135px]";
+                ? "items-start justify-start pl-[46%] pt-[110px] text-left"
+                : "items-center justify-start pt-[135px] text-center";
 
           return (
             <div
@@ -212,7 +342,6 @@ export function HeroSlider() {
                 />
               </div>
 
-              {/* Subtle light readability scrim only on light slide 4 where artwork sits in center */}
               {slide.id === "domain-hosting-seo" ? (
                 <div
                   aria-hidden="true"
@@ -220,21 +349,22 @@ export function HeroSlider() {
                 />
               ) : null}
 
-              {/* Caption Layer container */}
+              {/* Caption Layer */}
               <div
-                className={`site-container relative z-10 flex h-full flex-col pb-16 lg:pb-24 ${positionClass}`}
+                className={`site-container relative z-10 flex h-full flex-col pb-24 ${positionClass}`}
               >
                 {isActive ? (
                   <div key={slideKey} className="max-w-[660px]">
-                    {/* Masked top-drop headline (y:[-100%] -> 0, 1500ms, Power3.easeInOut) */}
                     <div className="overflow-hidden">
-                      <h1
+                      <p
+                        role="heading"
+                        aria-level={1}
                         className={`hero-caption-drop font-extrabold leading-[1.2] tracking-tight ${
                           slide.id === "software-provider"
-                            ? "text-3xl sm:text-[42px] lg:text-[52px]"
+                            ? "text-[52px]"
                             : slide.id === "effective-website"
-                              ? "text-3xl sm:text-[40px] lg:text-[48px]"
-                              : "text-3xl sm:text-[36px] lg:text-[42px]"
+                              ? "text-[48px]"
+                              : "text-[42px]"
                         } ${isLight ? "text-black" : "text-white"}`}
                       >
                         {slide.titlePrefix}
@@ -247,13 +377,12 @@ export function HeroSlider() {
                           {slide.titleHighlight}
                         </span>
                         {slide.titleSuffix ? ` ${slide.titleSuffix}` : null}
-                      </h1>
+                      </p>
                     </div>
 
-                    {/* Masked top-drop subtitle */}
                     <div className="mt-4 overflow-hidden">
                       <p
-                        className={`hero-caption-drop-delayed text-[13px] font-semibold leading-relaxed sm:text-base lg:text-[17px] ${
+                        className={`hero-caption-drop-delayed text-[17px] font-semibold leading-relaxed ${
                           isLight ? "text-neutral-900" : "text-white/95"
                         }`}
                       >
@@ -261,13 +390,12 @@ export function HeroSlider() {
                       </p>
                     </div>
 
-                    {/* Official Slide 3 Read More button */}
                     {isOfficialReadMore && slide.cta ? (
                       <div className="mt-6 overflow-hidden">
                         <div className="hero-caption-drop-btn inline-block">
                           <Link
                             href={slide.cta.href}
-                            className="group/cta inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-orange to-brand-orange-hover px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-lg shadow-brand-orange/30 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-orange/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[13px]"
+                            className="group/cta inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-orange to-brand-orange-hover px-6 py-3 text-[13px] font-bold uppercase tracking-wider text-white shadow-lg shadow-brand-orange/30 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-orange/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                           >
                             {slide.cta.label}
                             <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
@@ -282,12 +410,12 @@ export function HeroSlider() {
           );
         })}
 
-        {/* Zeus-style arrows with hover thumbnail preview (hidden on mobile <600px, shown on hover) */}
+        {/* Zeus-style arrows with hover thumbnail preview */}
         <button
           type="button"
           onClick={goPrev}
           aria-label="Previous slide"
-          className="group/arrow absolute left-6 top-1/2 z-20 hidden h-[60px] w-[60px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/45 text-white opacity-0 transition-all duration-200 hover:bg-black/75 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex sm:group-hover:opacity-100 lg:top-[44%]"
+          className="group/arrow absolute left-6 top-[44%] z-20 flex h-[60px] w-[60px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/45 text-white opacity-0 transition-all duration-200 hover:bg-black/75 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white group-hover:opacity-100"
         >
           <ChevronLeftIcon className="relative z-10 h-6 w-6" />
           <span
@@ -309,7 +437,7 @@ export function HeroSlider() {
           type="button"
           onClick={goNext}
           aria-label="Next slide"
-          className="group/arrow absolute right-6 top-1/2 z-20 hidden h-[60px] w-[60px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/45 text-white opacity-0 transition-all duration-200 hover:bg-black/75 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex sm:group-hover:opacity-100 lg:top-[44%]"
+          className="group/arrow absolute right-6 top-[44%] z-20 flex h-[60px] w-[60px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/45 text-white opacity-0 transition-all duration-200 hover:bg-black/75 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white group-hover:opacity-100"
         >
           <ChevronRightIcon className="relative z-10 h-6 w-6" />
           <span
@@ -329,7 +457,7 @@ export function HeroSlider() {
 
         {/* Metis-style circular bullets with hover thumbnail preview */}
         <div
-          className="absolute bottom-7 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-2 transition-opacity duration-200 sm:flex sm:opacity-0 sm:group-hover:opacity-100 lg:bottom-24"
+          className="absolute bottom-24 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
           role="tablist"
           aria-label="Hero slide pagination"
         >
@@ -355,7 +483,6 @@ export function HeroSlider() {
                     isSelected ? "bg-brand-blue" : "bg-transparent"
                   }`}
                 />
-                {/* Metis thumbnail tooltip */}
                 <span
                   aria-hidden="true"
                   className="pointer-events-none invisible absolute bottom-6 left-1/2 h-11 w-20 -translate-x-1/2 overflow-hidden rounded border-2 border-white opacity-0 shadow-lg transition-all duration-150 group-hover/bullet:visible group-hover/bullet:opacity-100"
@@ -372,15 +499,15 @@ export function HeroSlider() {
             );
           })}
         </div>
+      </div>
 
-        {/* Official Revolution Slider 5px bottom timer bar: rgba(166, 216, 236, 1) */}
-        <div className="absolute bottom-0 left-0 right-0 z-20 h-[5px] bg-transparent">
-          <div
-            key={slideKey}
-            data-paused={paused ? "true" : "false"}
-            className="hero-timer-bar h-full w-full bg-[#a6d8ec]"
-          />
-        </div>
+      {/* Shared 5px official Revolution Slider timer bar */}
+      <div className="absolute bottom-0 left-0 right-0 z-20 h-[5px] bg-transparent">
+        <div
+          key={slideKey}
+          data-paused={paused ? "true" : "false"}
+          className="hero-timer-bar h-full w-full bg-[#a6d8ec]"
+        />
       </div>
     </section>
   );

@@ -26,7 +26,7 @@ export default function ContactPage() {
 
       {/* Hero-proportioned Exact Location Map */}
       <section aria-label="Office location map" className="relative w-full bg-slate-200">
-        <div className="relative h-[400px] w-full overflow-hidden sm:h-[460px] lg:h-[520px] xl:h-[560px]">
+        <div className="relative h-[300px] w-full overflow-hidden sm:h-[440px] lg:h-[520px] xl:h-[560px]">
           <iframe
             title="Gtech IT World, Bharti Nagar, Telipara, Chhattisgarh 495001 location map"
             src={CONTACT_MAP_EMBED_URL}
@@ -68,6 +68,32 @@ export default function ContactPage() {
                 </a>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Mobile Office Address Card below map (keeps map easy to pan on phones) */}
+        <div className="border-b border-slate-200 bg-white px-4 py-4 sm:hidden">
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-blue/10 text-brand-blue">
+              <MapPinIcon className="h-5 w-5" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-brand-orange">
+                Visit Our Office
+              </p>
+              <p className="text-xs font-semibold leading-snug text-brand-navy">
+                Gtech IT World, Bharti Nagar, Telipara, Chhattisgarh 495001
+              </p>
+            </div>
+            <a
+              href={CONTACT_MAP_DIRECTIONS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-orange px-3 py-1.5 text-[11px] font-bold uppercase text-white"
+            >
+              Open
+              <ExternalLinkIcon className="h-3 w-3" />
+            </a>
           </div>
         </div>
       </section>

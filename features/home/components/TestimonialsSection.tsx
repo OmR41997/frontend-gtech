@@ -39,15 +39,19 @@ export function TestimonialsSection() {
           />
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
           {TESTIMONIALS.map((item, index) => {
             const isHighlighted = index === highlightedIndex;
+            const spanLastOnTablet =
+              index === 2
+                ? "md:col-span-2 md:mx-auto md:w-full md:max-w-md lg:col-span-1 lg:max-w-none"
+                : "";
             return (
               <ScrollReveal
                 key={item.id}
                 variant="up"
                 delay={index * 80}
-                className="h-full"
+                className={`h-full ${spanLastOnTablet}`}
               >
                 <article
                   onClick={() => setHighlightedIndex(index)}

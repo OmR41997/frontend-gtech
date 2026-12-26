@@ -32,7 +32,7 @@ export default function ClientsPage() {
             />
           </ScrollReveal>
 
-          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-5">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 md:grid-cols-4 lg:grid-cols-5">
             {CLIENT_LOGOS.map((client, index) => (
               <ScrollReveal
                 key={client.id}

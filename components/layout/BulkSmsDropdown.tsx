@@ -60,7 +60,7 @@ export function BulkSmsDropdown() {
       {open ? (
         <div
           role="menu"
-          className="absolute right-0 z-50 mt-1.5 w-48 overflow-hidden rounded-xl border border-slate-200 bg-white py-1.5 text-left shadow-xl"
+          className="absolute left-1/2 z-50 mt-1.5 w-48 -translate-x-1/2 overflow-hidden rounded-xl border border-slate-200 bg-white py-1.5 text-left shadow-xl sm:left-auto sm:right-0 sm:translate-x-0"
         >
           {BULK_SMS_DEMOS.map((item) => (
             <a

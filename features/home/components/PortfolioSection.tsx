@@ -126,7 +126,7 @@ export function PortfolioSection() {
             <CloseIcon className="h-5 w-5" />
           </button>
 
-          {/* Left Navigation Button */}
+          {/* Left Navigation Button (desktop floating edge) */}
           <button
             type="button"
             onClick={(event) => {
@@ -134,7 +134,7 @@ export function PortfolioSection() {
               setSelectedIndex((selectedIndex - 1 + total) % total);
             }}
             aria-label="Previous image"
-            className="fixed left-3 top-1/2 z-50 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/10 text-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-brand-orange hover:bg-brand-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:left-6 sm:h-12 sm:w-12"
+            className="fixed left-6 top-1/2 z-50 hidden h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/10 text-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-brand-orange hover:bg-brand-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex"
           >
             <ChevronLeftIcon className="h-6 w-6" />
           </button>
@@ -142,7 +142,7 @@ export function PortfolioSection() {
           {/* Single floating image with zero white background wrapper */}
           <figure
             onClick={(event) => event.stopPropagation()}
-            className="relative flex max-h-[86vh] max-w-[90vw] flex-col items-center sm:max-w-[82vw]"
+            className="relative flex max-h-[86vh] w-full max-w-[94vw] flex-col items-center sm:w-auto sm:max-w-[82vw]"
           >
             <Image
               key={activeItem.id}
@@ -150,9 +150,9 @@ export function PortfolioSection() {
               alt={activeItem.title}
               width={1280}
               height={960}
-              className="h-auto max-h-[78vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
+              className="h-auto max-h-[70vh] w-auto max-w-full rounded-xl object-contain shadow-2xl sm:max-h-[78vh]"
             />
-            <figcaption className="mt-4 inline-flex items-center gap-3 rounded-full border border-white/15 bg-black/55 px-5 py-1.5 text-xs font-medium text-white backdrop-blur-md sm:text-sm">
+            <figcaption className="mt-4 inline-flex max-w-full flex-wrap items-center justify-center gap-2.5 rounded-full border border-white/15 bg-black/55 px-4 py-1.5 text-center text-xs font-medium text-white backdrop-blur-md sm:gap-3 sm:px-5 sm:text-sm">
               <span className="font-bold">{activeItem.title}</span>
               <span className="text-white/40" aria-hidden="true">
                 •
@@ -161,9 +161,29 @@ export function PortfolioSection() {
                 {selectedIndex + 1} / {total}
               </span>
             </figcaption>
+
+            {/* Mobile-only Prev/Next buttons below image so they never cover artwork */}
+            <div className="mt-4 flex items-center gap-3 sm:hidden">
+              <button
+                type="button"
+                onClick={() => setSelectedIndex((selectedIndex - 1 + total) % total)}
+                aria-label="Previous image"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/15 text-white backdrop-blur-md active:bg-brand-orange"
+              >
+                <ChevronLeftIcon className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedIndex((selectedIndex + 1) % total)}
+                aria-label="Next image"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/15 text-white backdrop-blur-md active:bg-brand-orange"
+              >
+                <ChevronRightIcon className="h-5 w-5" />
+              </button>
+            </div>
           </figure>
 
-          {/* Right Navigation Button */}
+          {/* Right Navigation Button (desktop floating edge) */}
           <button
             type="button"
             onClick={(event) => {
@@ -171,7 +191,7 @@ export function PortfolioSection() {
               setSelectedIndex((selectedIndex + 1) % total);
             }}
             aria-label="Next image"
-            className="fixed right-3 top-1/2 z-50 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/10 text-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-brand-orange hover:bg-brand-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-6 sm:h-12 sm:w-12"
+            className="fixed right-6 top-1/2 z-50 hidden h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/10 text-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-brand-orange hover:bg-brand-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex"
           >
             <ChevronRightIcon className="h-6 w-6" />
           </button>

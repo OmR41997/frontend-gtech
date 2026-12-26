@@ -109,7 +109,7 @@ export function HeaderNav() {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`relative inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-2.5 text-[12px] font-semibold leading-none tracking-[0.01em] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange xl:px-3 xl:text-[13px] ${
+                    className={`relative inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-2.5 text-[11.5px] font-semibold leading-none tracking-[0.01em] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange xl:px-3 xl:text-[13px] ${
                       active
                         ? "bg-white/10 text-white after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-[2.5px] after:rounded-full after:bg-brand-orange"
                         : "text-white/90 hover:bg-white/10 hover:text-white"
@@ -145,7 +145,7 @@ export function HeaderNav() {
 
                   {hasMegaMenu && item.megaMenu ? (
                     <div className="invisible absolute left-4 right-4 top-full z-50 translate-y-1.5 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 sm:left-6 sm:right-6 lg:left-8 lg:right-8">
-                      <div className="overflow-hidden rounded-b-xl border border-t-2 border-white/10 border-t-brand-orange bg-brand-navy/98 shadow-2xl backdrop-blur-md">
+                      <div className="max-h-[75vh] overflow-y-auto rounded-b-xl border border-t-2 border-white/10 border-t-brand-orange bg-brand-navy/98 shadow-2xl backdrop-blur-md">
                         <div className="grid grid-cols-3 divide-x divide-white/10 p-6">
                           {item.megaMenu.map((column) => (
                             <div
@@ -211,7 +211,7 @@ export function HeaderNav() {
 
         {/* Mobile Navigation Drawer */}
         {mobileOpen ? (
-          <div className="max-h-[calc(100vh-64px)] overflow-y-auto border-t border-white/15 pb-4 pt-2 lg:hidden">
+          <div className="max-h-[calc(100dvh-60px)] overflow-y-auto border-t border-white/15 pb-4 pt-2 lg:hidden">
             <ul className="space-y-1">
               {MAIN_NAV_ITEMS.map((item) => {
                 const subItems = item.children ?? [];

@@ -12,7 +12,7 @@ const HIGHLIGHTS = [
 
 export function AboutSection() {
   return (
-    <section id="about" className="relative bg-white py-20 lg:py-24">
+    <section id="about" className="relative bg-white py-14 sm:py-16 lg:py-24">
       <div className="site-container">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <ScrollReveal variant="left" className="lg:col-span-8">
@@ -35,7 +35,7 @@ export function AboutSection() {
             </p>
 
             {/* Quick Facts Strip */}
-            <div className="mt-6 grid grid-cols-3 gap-3 sm:max-w-lg">
+            <div className="mt-6 grid grid-cols-1 gap-3 min-[420px]:grid-cols-3 sm:max-w-lg">
               {HIGHLIGHTS.map((fact) => (
                 <div
                   key={fact.label}

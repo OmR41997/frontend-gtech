@@ -16,7 +16,7 @@ export function VisionMissionStrip() {
       className="relative z-20 -mt-0 bg-white pt-6 lg:-mt-20 lg:bg-transparent lg:pt-0"
     >
       <ScrollReveal variant="up" className="site-container">
-        <div className="grid grid-cols-1 items-stretch overflow-hidden rounded-2xl border border-white/15 shadow-[0_24px_55px_rgba(6,43,59,0.18)] md:grid-cols-3 md:divide-x md:divide-white/15">
+        <div className="grid grid-cols-1 items-stretch overflow-hidden rounded-2xl border border-white/15 shadow-[0_24px_55px_rgba(6,43,59,0.18)] md:grid-cols-2 lg:grid-cols-3 lg:divide-x lg:divide-white/15">
           {/* Our Vision */}
           <div className="flex h-full flex-col bg-gradient-to-br from-[#0f5b93] to-brand-blue-alt p-7 text-white sm:p-8">
             <span className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/20">
@@ -60,7 +60,7 @@ export function VisionMissionStrip() {
           </div>
 
           {/* Contact Us */}
-          <div className="flex h-full flex-col bg-gradient-to-br from-[#0f5b93] to-brand-blue-alt p-7 text-white sm:p-8">
+          <div className="flex h-full flex-col bg-gradient-to-br from-[#0f5b93] to-brand-blue-alt p-6 text-white sm:p-8 md:col-span-2 lg:col-span-1">
             <span className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/20">
               <MapPinIcon className="h-5 w-5" />
             </span>
@@ -68,11 +68,11 @@ export function VisionMissionStrip() {
               Contact Us
             </h2>
             <dl className="mt-3 space-y-2.5 text-sm text-white/90">
-              <div className="grid grid-cols-[72px_1fr] gap-2 border-b border-dashed border-white/20 pb-2.5">
+              <div className="grid grid-cols-1 gap-0.5 border-b border-dashed border-white/20 pb-2.5 sm:grid-cols-[72px_1fr] sm:gap-2">
                 <dt className="font-bold text-white">Address:</dt>
                 <dd>{SITE_INFO.shortAddress}</dd>
               </div>
-              <div className="grid grid-cols-[72px_1fr] gap-2 border-b border-dashed border-white/20 pb-2.5">
+              <div className="grid grid-cols-1 gap-0.5 border-b border-dashed border-white/20 pb-2.5 sm:grid-cols-[72px_1fr] sm:gap-2">
                 <dt className="font-bold text-white">Phone:</dt>
                 <dd>
                   <a href={SITE_INFO.primaryPhoneHref} className="hover:underline">
@@ -80,7 +80,7 @@ export function VisionMissionStrip() {
                   </a>
                 </dd>
               </div>
-              <div className="grid grid-cols-[72px_1fr] gap-2">
+              <div className="grid grid-cols-1 gap-0.5 sm:grid-cols-[72px_1fr] sm:gap-2">
                 <dt className="font-bold text-white">Email:</dt>
                 <dd className="break-all sm:break-normal">
                   <a

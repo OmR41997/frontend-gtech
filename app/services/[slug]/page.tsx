@@ -134,7 +134,7 @@ async function ServiceDetailContent({
 
                     <div className="space-y-3 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
                       {rowParagraphs.map((paragraph, pIdx) => (
-                        <p key={pIdx} className="text-justify">
+                        <p key={pIdx} className="text-left sm:text-justify">
                           {paragraph}
                         </p>
                       ))}
@@ -159,7 +159,7 @@ async function ServiceDetailContent({
                 {overflowParagraphs.length > 0 ? (
                   <ScrollReveal variant="up" className="space-y-3 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
                     {overflowParagraphs.map((paragraph, oIdx) => (
-                      <p key={oIdx} className="text-justify">
+                      <p key={oIdx} className="text-left sm:text-justify">
                         {paragraph}
                       </p>
                     ))}
