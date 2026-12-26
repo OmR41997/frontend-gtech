@@ -141,3 +141,44 @@ h6 {
 .animate-clients-marquee:hover {
   animation-play-state: paused;
 }
+
+@keyframes hero-mask-drop-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-progress-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.hero-caption-drop {
+  animation: hero-mask-drop-in 1.5s cubic-bezier(0.645, 0.045, 0.355, 1) both;
+}
+
+.hero-caption-drop-delayed {
+  animation: hero-mask-drop-in 1.5s cubic-bezier(0.645, 0.045, 0.355, 1) 0.18s both;
+}
+
+.hero-caption-drop-btn {
+  animation: hero-mask-drop-in 1.5s cubic-bezier(0.645, 0.045, 0.355, 1) 0.32s both;
+}
+
+.hero-timer-bar {
+  transform-origin: left center;
+  animation: hero-progress-fill 9s linear forwards;
+}
+
+.hero-timer-bar[data-paused="true"] {
+  animation-play-state: paused;
+}
