@@ -9,7 +9,7 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   CloseIcon,
-  ExpandImageIcon,
+  GalleryIcon,
 } from "@/components/shared/Icons";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 
@@ -34,8 +34,12 @@ export function PortfolioSection() {
       }
     }
 
+    document.body.style.overflow = "hidden";
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [selectedIndex, total]);
 
   return (
@@ -75,15 +79,12 @@ export function PortfolioSection() {
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
 
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-brand-navy/92 via-brand-blue/80 to-brand-blue/65 opacity-0 backdrop-blur-[1px] transition-opacity duration-250 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-brand-navy/92 via-brand-blue/80 to-brand-blue/65 opacity-0 backdrop-blur-[1px] transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-orange text-white shadow-lg transition-transform duration-200 group-hover:scale-110">
-                    <ExpandImageIcon className="h-5 w-5" />
+                    <GalleryIcon className="h-5 w-5" />
                   </span>
                   <span className="mt-2.5 px-3 text-center text-sm font-bold text-white">
                     {item.title}
-                  </span>
-                  <span className="mt-0.5 text-[11px] font-medium text-white/80">
-                    Click to preview
                   </span>
                 </div>
               </div>
@@ -94,80 +95,82 @@ export function PortfolioSection() {
         <div className="mt-10 flex justify-center">
           <Link
             href="/portfolio"
-            className="inline-flex items-center gap-2 rounded-full bg-brand-navy px-7 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-brand-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange sm:text-[13px]"
+            className="group/btn inline-flex items-center gap-2 rounded-full bg-brand-navy px-7 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-brand-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange sm:text-[13px]"
           >
             View More Projects
-            <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+            <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
           </Link>
         </div>
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Clean Single-Image Gallery Lightbox (no extra white frame/page behind image) */}
       {activeItem && selectedIndex !== null ? (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={activeItem.title}
           onClick={() => setSelectedIndex(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-brand-navy/90 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/88 p-4 backdrop-blur-sm sm:p-8"
         >
-          <div
-            onClick={(event) => event.stopPropagation()}
-            className="relative max-h-[90vh] w-full max-w-4xl overflow-auto rounded-2xl border border-white/15 bg-white p-4 shadow-2xl"
+          {/* Close Button */}
+          <button
+            type="button"
+            onClick={() => setSelectedIndex(null)}
+            aria-label="Close preview"
+            className="fixed right-4 top-4 z-50 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/10 text-white shadow-lg backdrop-blur-md transition-all hover:scale-105 hover:border-brand-orange hover:bg-brand-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-6 sm:top-6"
           >
-            <div className="mb-3 flex items-center justify-between px-1">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-brand-orange">
-                  Portfolio Preview
-                </p>
-                <h3 className="text-lg font-extrabold text-brand-navy">
-                  {activeItem.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedIndex(null)}
-                aria-label="Close preview"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-slate-100 text-slate-700 transition-colors hover:bg-brand-orange hover:text-white"
-              >
-                <CloseIcon className="h-5 w-5" />
-              </button>
-            </div>
+            <CloseIcon className="h-5 w-5" />
+          </button>
 
-            <div className="relative overflow-hidden rounded-xl bg-slate-100">
-              <Image
-                src={activeItem.fullImage}
-                alt={activeItem.title}
-                width={1280}
-                height={960}
-                className="h-auto w-full object-contain"
-              />
-            </div>
+          {/* Left Navigation Button */}
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              setSelectedIndex((selectedIndex - 1 + total) % total);
+            }}
+            aria-label="Previous image"
+            className="fixed left-3 top-1/2 z-50 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/10 text-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-brand-orange hover:bg-brand-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:left-6 sm:h-12 sm:w-12"
+          >
+            <ChevronLeftIcon className="h-6 w-6" />
+          </button>
 
-            <div className="mt-4 flex items-center justify-between px-1 text-xs font-semibold text-slate-600">
-              <button
-                type="button"
-                onClick={() =>
-                  setSelectedIndex((selectedIndex - 1 + total) % total)
-                }
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-300 px-4 py-1.5 text-brand-navy transition-colors hover:border-brand-blue hover:bg-brand-blue hover:text-white"
-              >
-                <ChevronLeftIcon className="h-3.5 w-3.5" />
-                Previous
-              </button>
-              <span>
+          {/* Single floating image with zero white background wrapper */}
+          <figure
+            onClick={(event) => event.stopPropagation()}
+            className="relative flex max-h-[86vh] max-w-[90vw] flex-col items-center sm:max-w-[82vw]"
+          >
+            <Image
+              key={activeItem.id}
+              src={activeItem.fullImage}
+              alt={activeItem.title}
+              width={1280}
+              height={960}
+              className="h-auto max-h-[78vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
+            />
+            <figcaption className="mt-4 inline-flex items-center gap-3 rounded-full border border-white/15 bg-black/55 px-5 py-1.5 text-xs font-medium text-white backdrop-blur-md sm:text-sm">
+              <span className="font-bold">{activeItem.title}</span>
+              <span className="text-white/40" aria-hidden="true">
+                •
+              </span>
+              <span className="text-white/85">
                 {selectedIndex + 1} / {total}
               </span>
-              <button
-                type="button"
-                onClick={() => setSelectedIndex((selectedIndex + 1) % total)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-300 px-4 py-1.5 text-brand-navy transition-colors hover:border-brand-blue hover:bg-brand-blue hover:text-white"
-              >
-                Next
-                <ChevronRightIcon className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
+            </figcaption>
+          </figure>
+
+          {/* Right Navigation Button */}
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              setSelectedIndex((selectedIndex + 1) % total);
+            }}
+            aria-label="Next image"
+            className="fixed right-3 top-1/2 z-50 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/10 text-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-brand-orange hover:bg-brand-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-6 sm:h-12 sm:w-12"
+          >
+            <ChevronRightIcon className="h-6 w-6" />
+          </button>
         </div>
       ) : null}
     </section>

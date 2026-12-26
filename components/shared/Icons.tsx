@@ -102,13 +102,12 @@ export function ArrowRightIcon({ className = "h-4 w-4" }: IconProps) {
   );
 }
 
-export function ExpandImageIcon({ className = "h-5 w-5" }: IconProps) {
+export function GalleryIcon({ className = "h-5 w-5" }: IconProps) {
   return (
     <svg className={`shrink-0 ${className}`} {...baseIconProps}>
-      <path d="M15 4h5v5" />
-      <path d="M9 20H4v-5" />
-      <path d="M20 4 14 10" />
-      <path d="M4 20l6-6" />
+      <rect x="3" y="4" width="18" height="16" rx="2.5" />
+      <circle cx="8.5" cy="9.5" r="1.5" />
+      <path d="m21 15.5-4.5-4.5a1.2 1.2 0 0 0-1.7 0L6 20" />
     </svg>
   );
 }
