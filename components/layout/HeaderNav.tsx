@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MAIN_NAV_ITEMS, SITE_INFO } from "@/constants/site";
@@ -64,15 +65,20 @@ export function HeaderNav() {
           aria-label="Main navigation"
           className="flex min-h-[54px] items-center justify-between gap-4"
         >
-          {/* Mobile Brand Label + Menu Toggle */}
+          {/* Mobile & Tablet Real Brand Logo + Menu Toggle */}
           <Link
             href="/"
-            className="flex items-center gap-2 py-2.5 text-sm font-bold tracking-wide text-white lg:hidden"
+            aria-label={`${SITE_INFO.name} home`}
+            className="flex shrink-0 items-center py-2 lg:hidden"
           >
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-brand-orange text-xs font-extrabold text-white">
-              G
-            </span>
-            <span>{SITE_INFO.name}</span>
+            <Image
+              src={SITE_INFO.logoFooterPath}
+              alt={SITE_INFO.name}
+              width={350}
+              height={80}
+              preload
+              className="h-9 w-auto sm:h-10"
+            />
           </Link>
 
           <button
