@@ -13,12 +13,20 @@ import {
 const SLIDE_DELAY_MS = 9000;
 const SWIPE_THRESHOLD_PX = 75;
 
+const SLIDE_BACKDROP_CLASS: Record<string, string> = {
+  "effective-website":
+    "bg-gradient-to-b from-[#c8d0db] via-[#dde3eb] to-[#f5f6f8]",
+  "security-products": "bg-[#010101]",
+  "software-provider": "bg-[#010204]",
+  "domain-hosting-seo":
+    "bg-gradient-to-r from-[#7e95a3] via-[#dfe3dc] to-[#869ca7]",
+};
+
 export function HeroSlider() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [slideKey, setSlideKey] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [inViewport, setInViewport] = useState(true);
-  const [parallaxY, setParallaxY] = useState(0);
 
   const sectionRef = useRef<HTMLElement>(null);
   const touchStartXRef = useRef<number | null>(null);
@@ -88,46 +96,6 @@ export function HeroSlider() {
     return () => window.clearTimeout(timer);
   }, [paused, activeIndex, slideKey, goNext]);
 
-  // Scroll parallax on desktop (>=1024px) only so mobile/tablet images stay perfectly framed
-  useEffect(() => {
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
-
-    let rafId: number | null = null;
-
-    function updateParallax() {
-      const el = sectionRef.current;
-      if (!el || window.innerWidth < 1024) {
-        setParallaxY(0);
-        rafId = null;
-        return;
-      }
-      const rect = el.getBoundingClientRect();
-      const progress = Math.max(-rect.height, Math.min(rect.height, -rect.top));
-      setParallaxY(Math.round(progress * 0.24));
-      rafId = null;
-    }
-
-    function onScroll() {
-      if (rafId === null) {
-        rafId = window.requestAnimationFrame(updateParallax);
-      }
-    }
-
-    updateParallax();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (rafId !== null) window.cancelAnimationFrame(rafId);
-    };
-  }, []);
-
   // Keyboard arrow navigation when hero is visible
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -181,7 +149,8 @@ export function HeroSlider() {
       <div className="relative lg:hidden">
         <div
           className={`relative aspect-[1920/875] w-full overflow-hidden ${
-            activeSlide.theme === "dark" ? "bg-[#081016]" : "bg-[#dce3ea]"
+            SLIDE_BACKDROP_CLASS[activeSlide.id] ??
+            (activeSlide.theme === "dark" ? "bg-[#081016]" : "bg-[#dce3ea]")
           }`}
         >
           {HERO_SLIDES.map((slide, index) => (
@@ -301,70 +270,64 @@ export function HeroSlider() {
         </div>
       </div>
 
-      {/* DESKTOP (>=1024px): Exact official Revolution Slider full-bleed parallax banner */}
-      <div className="relative hidden h-[550px] w-full overflow-hidden lg:block xl:h-[600px]">
+      {/* DESKTOP (>=1024px): Uncropped full-width 1920:875 banner preserving every image edge */}
+      <div className="relative hidden aspect-[1920/875] max-h-[875px] w-full overflow-hidden lg:block">
         {HERO_SLIDES.map((slide, index) => {
           const isActive = index === activeIndex;
           const isLight = slide.theme === "light";
           const isOfficialReadMore = slide.id === "software-provider";
+          const isSeoSlide = slide.id === "domain-hosting-seo";
+          const backdropClass =
+            SLIDE_BACKDROP_CLASS[slide.id] ??
+            (isLight ? "bg-[#dce3ea]" : "bg-[#081016]");
 
-          const positionClass =
-            slide.align === "left"
-              ? "items-start justify-start pt-[110px] text-left"
-              : slide.align === "right"
-                ? "items-start justify-start pl-[46%] pt-[110px] text-left"
-                : "items-center justify-start pt-[135px] text-center";
+          const captionWrapperClass =
+            slide.id === "effective-website"
+              ? "left-[5%] right-[48%] top-1/2 -translate-y-1/2 text-left xl:left-[6%] xl:right-[50%]"
+              : slide.id === "security-products"
+                ? "left-[33%] right-[33%] top-1/2 -translate-y-1/2 text-center"
+                : slide.id === "software-provider"
+                  ? "left-[49%] right-[5%] top-1/2 -translate-y-1/2 text-left xl:left-[50%] xl:right-[6%]"
+                  : "left-[34%] right-[35%] top-[36%] text-center";
 
           return (
             <div
               key={slide.id}
               aria-hidden={!isActive}
-              className={`absolute inset-0 transition-opacity duration-[1500ms] ease-in-out ${
+              className={`absolute inset-0 transition-opacity duration-[1500ms] ease-in-out ${backdropClass} ${
                 isActive
                   ? "z-10 opacity-100"
                   : "pointer-events-none z-0 opacity-0"
               }`}
             >
-              {/* Parallax background layer (data-bgparallax="10") */}
-              <div
-                className="absolute -inset-y-16 inset-x-0 will-change-transform"
-                style={{
-                  transform: `translate3d(0, ${parallaxY}px, 0)`,
-                }}
-              >
+              {/* Share the exact 1920:875 frame between image and caption so text never collides with artwork */}
+              <div className="relative mx-auto aspect-[1920/875] h-full max-w-[1920px]">
                 <Image
                   src={slide.image}
                   alt={slide.imageAlt}
                   fill
-                  sizes="100vw"
+                  sizes="(max-width: 1920px) 100vw, 1920px"
                   preload={index === 0}
-                  className="object-cover object-center"
+                  className="object-contain object-center"
                 />
-              </div>
 
-              {slide.id === "domain-hosting-seo" ? (
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-white/35"
-                />
-              ) : null}
-
-              {/* Caption Layer */}
-              <div
-                className={`site-container relative z-10 flex h-full flex-col pb-24 ${positionClass}`}
-              >
                 {isActive ? (
-                  <div key={slideKey} className="max-w-[660px]">
+                  <div
+                    key={slideKey}
+                    className={`absolute z-10 ${captionWrapperClass}`}
+                  >
                     <div className="overflow-hidden">
                       <p
                         role="heading"
                         aria-level={1}
-                        className={`hero-caption-drop font-extrabold leading-[1.2] tracking-tight ${
+                        className={`hero-caption-drop font-extrabold leading-[1.16] tracking-tight ${
                           slide.id === "software-provider"
-                            ? "text-[52px]"
+                            ? "text-[32px] xl:text-[42px] 2xl:text-[52px]"
                             : slide.id === "effective-website"
-                              ? "text-[48px]"
-                              : "text-[42px]"
+                              ? "text-[30px] xl:text-[40px] 2xl:text-[48px]"
+                              : isSeoSlide
+                                ? "text-[24px] xl:text-[32px] 2xl:text-[40px]"
+                                : "text-[26px] xl:text-[34px] 2xl:text-[42px]"
                         } ${isLight ? "text-black" : "text-white"}`}
                       >
                         {slide.titlePrefix}
@@ -380,22 +343,24 @@ export function HeroSlider() {
                       </p>
                     </div>
 
-                    <div className="mt-4 overflow-hidden">
+                    <div className="mt-3 overflow-hidden xl:mt-4">
                       <p
-                        className={`hero-caption-drop-delayed text-[17px] font-semibold leading-relaxed ${
-                          isLight ? "text-neutral-900" : "text-white/95"
-                        }`}
+                        className={`hero-caption-drop-delayed font-semibold leading-relaxed ${
+                          isSeoSlide
+                            ? "text-[13px] xl:text-[15px] 2xl:text-[17px]"
+                            : "text-[14px] xl:text-[16px] 2xl:text-[17px]"
+                        } ${isLight ? "text-neutral-900" : "text-white/95"}`}
                       >
                         {slide.subtitle}
                       </p>
                     </div>
 
                     {isOfficialReadMore && slide.cta ? (
-                      <div className="mt-6 overflow-hidden">
+                      <div className="mt-4 overflow-hidden xl:mt-6">
                         <div className="hero-caption-drop-btn inline-block">
                           <Link
                             href={slide.cta.href}
-                            className="group/cta inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-orange to-brand-orange-hover px-6 py-3 text-[13px] font-bold uppercase tracking-wider text-white shadow-lg shadow-brand-orange/30 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-orange/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                            className="group/cta inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-orange to-brand-orange-hover px-5 py-2.5 text-[12px] font-bold uppercase tracking-wider text-white shadow-lg shadow-brand-orange/30 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-orange/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white xl:px-6 xl:py-3 xl:text-[13px]"
                           >
                             {slide.cta.label}
                             <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
@@ -415,7 +380,7 @@ export function HeroSlider() {
           type="button"
           onClick={goPrev}
           aria-label="Previous slide"
-          className="group/arrow absolute left-6 top-[44%] z-20 flex h-[60px] w-[60px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/45 text-white opacity-0 transition-all duration-200 hover:bg-black/75 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white group-hover:opacity-100"
+          className="group/arrow absolute left-5 top-1/2 z-20 flex h-[52px] w-[52px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/45 text-white opacity-0 transition-all duration-200 hover:bg-black/75 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white group-hover:opacity-100 xl:left-6 xl:h-[60px] xl:w-[60px]"
         >
           <ChevronLeftIcon className="relative z-10 h-6 w-6" />
           <span
@@ -437,7 +402,7 @@ export function HeroSlider() {
           type="button"
           onClick={goNext}
           aria-label="Next slide"
-          className="group/arrow absolute right-6 top-[44%] z-20 flex h-[60px] w-[60px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/45 text-white opacity-0 transition-all duration-200 hover:bg-black/75 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white group-hover:opacity-100"
+          className="group/arrow absolute right-5 top-1/2 z-20 flex h-[52px] w-[52px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/45 text-white opacity-0 transition-all duration-200 hover:bg-black/75 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white group-hover:opacity-100 xl:right-6 xl:h-[60px] xl:w-[60px]"
         >
           <ChevronRightIcon className="relative z-10 h-6 w-6" />
           <span
@@ -457,7 +422,7 @@ export function HeroSlider() {
 
         {/* Metis-style circular bullets with hover thumbnail preview */}
         <div
-          className="absolute bottom-24 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+          className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
           role="tablist"
           aria-label="Hero slide pagination"
         >

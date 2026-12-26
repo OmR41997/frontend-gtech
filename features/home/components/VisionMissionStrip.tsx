@@ -13,7 +13,7 @@ export function VisionMissionStrip() {
     <section
       id="contact"
       aria-label="Vision, Mission, and Contact"
-      className="relative z-20 -mt-0 bg-white pt-6 lg:-mt-20 lg:bg-transparent lg:pt-0"
+      className="relative z-20 bg-white pt-6 lg:pt-8"
     >
       <ScrollReveal variant="up" className="site-container">
         <div className="grid grid-cols-1 items-stretch overflow-hidden rounded-2xl border border-white/15 shadow-[0_24px_55px_rgba(6,43,59,0.18)] md:grid-cols-2 lg:grid-cols-3 lg:divide-x lg:divide-white/15">
