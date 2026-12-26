@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -29,7 +30,34 @@ export async function generateMetadata({
   };
 }
 
-export default async function ServiceDetailPage({
+function ServiceDetailSkeleton() {
+  return (
+    <>
+      <section className="bg-brand-navy py-16 sm:py-20">
+        <div className="site-container flex flex-col items-center gap-3">
+          <div className="h-10 w-72 animate-pulse rounded-lg bg-white/15" />
+          <div className="h-4 w-52 animate-pulse rounded bg-white/10" />
+        </div>
+      </section>
+      <section className="bg-white py-16">
+        <div className="site-container grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="space-y-8 lg:col-span-9">
+            <div className="space-y-3">
+              <div className="h-8 w-64 animate-pulse rounded bg-slate-200" />
+              <div className="h-4 w-3/4 animate-pulse rounded bg-slate-100" />
+            </div>
+            <div className="h-[300px] w-full animate-pulse rounded-2xl bg-slate-100" />
+          </div>
+          <div className="lg:col-span-3">
+            <div className="h-80 w-full animate-pulse rounded-2xl bg-slate-100" />
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+async function ServiceDetailContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -42,7 +70,7 @@ export default async function ServiceDetailPage({
   }
 
   return (
-    <PageShell>
+    <>
       <PageBanner
         title={`${service.title} ${service.highlight}`}
         breadcrumbs={[
@@ -153,52 +181,65 @@ export default async function ServiceDetailPage({
             {/* Sidebar */}
             <aside className="lg:sticky lg:top-20 lg:col-span-3">
               <ScrollReveal variant="up" delay={100}>
-              <div className="rounded-2xl border border-slate-200/80 bg-surface-light p-5 shadow-xs">
-                <h3 className="mb-3 border-b-2 border-brand-blue pb-2 text-sm font-bold uppercase tracking-wide text-neutral-900">
-                  All Services
-                </h3>
-                <ul className="space-y-1 text-sm">
-                  {SERVICE_DETAILS.map((item) => {
-                    const active = item.slug === service.slug;
-                    return (
-                      <li key={item.slug}>
-                        <Link
-                          href={`/services/${item.slug}`}
-                          className={`block px-3 py-2 transition-colors ${
-                            active
-                              ? "bg-brand-blue font-semibold text-white"
-                              : "text-neutral-700 hover:bg-white hover:text-brand-blue"
-                          }`}
-                        >
-                          {item.title} {item.highlight}
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
+                <div className="rounded-2xl border border-slate-200/80 bg-surface-light p-5 shadow-xs">
+                  <h3 className="mb-3 border-b-2 border-brand-blue pb-2 text-sm font-bold uppercase tracking-wide text-neutral-900">
+                    All Services
+                  </h3>
+                  <ul className="space-y-1 text-sm">
+                    {SERVICE_DETAILS.map((item) => {
+                      const active = item.slug === service.slug;
+                      return (
+                        <li key={item.slug}>
+                          <Link
+                            href={`/services/${item.slug}`}
+                            className={`block rounded-lg px-3 py-2 transition-colors ${
+                              active
+                                ? "bg-brand-blue font-semibold text-white"
+                                : "text-neutral-700 hover:bg-white hover:text-brand-blue"
+                            }`}
+                          >
+                            {item.title} {item.highlight}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
 
-              <div className="mt-6 rounded-2xl bg-gradient-to-br from-brand-navy to-brand-blue p-6 text-white shadow-md">
-                <h3 className="text-sm font-bold uppercase tracking-wide">
-                  Need Assistance?
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-white/85">
-                  Speak directly with our Bilaspur team for custom estimates and
-                  live demos.
-                </p>
-                <a
-                  href={SITE_INFO.primaryPhoneHref}
-                  className="mt-3 block text-base font-bold text-brand-orange hover:underline"
-                >
-                  {SITE_INFO.primaryPhone}
-                </a>
-              </div>
+                <div className="mt-6 rounded-2xl bg-gradient-to-br from-brand-navy to-brand-blue p-6 text-white shadow-md">
+                  <h3 className="text-sm font-bold uppercase tracking-wide">
+                    Need Assistance?
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-white/85">
+                    Speak directly with our Bilaspur team for custom estimates
+                    and live demos.
+                  </p>
+                  <a
+                    href={SITE_INFO.primaryPhoneHref}
+                    className="mt-3 block text-base font-bold text-brand-orange hover:underline"
+                  >
+                    {SITE_INFO.primaryPhone}
+                  </a>
+                </div>
               </ScrollReveal>
             </aside>
           </div>
         </div>
       </section>
+    </>
+  );
+}
 
+export default function ServiceDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <PageShell>
+      <Suspense fallback={<ServiceDetailSkeleton />}>
+        <ServiceDetailContent params={params} />
+      </Suspense>
       <ClientsStrip />
     </PageShell>
   );
