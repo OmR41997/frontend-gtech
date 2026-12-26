@@ -153,6 +153,50 @@ h6 {
   }
 }
 
+@keyframes hero-bg-fade-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-bg-glide-left {
+  0% {
+    opacity: 0;
+    transform: translate3d(3.5%, 0, 0) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hero-bg-glide-right {
+  0% {
+    opacity: 0;
+    transform: translate3d(-3.5%, 0, 0) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hero-bg-rise-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 3%, 0) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 @keyframes hero-progress-fill {
   0% {
     transform: scaleX(0);
@@ -162,16 +206,32 @@ h6 {
   }
 }
 
+.hero-bg-enter-fade {
+  animation: hero-bg-fade-in 1.4s cubic-bezier(0.645, 0.045, 0.355, 1) both;
+}
+
+.hero-bg-enter-left {
+  animation: hero-bg-glide-left 1.4s cubic-bezier(0.645, 0.045, 0.355, 1) both;
+}
+
+.hero-bg-enter-right {
+  animation: hero-bg-glide-right 1.4s cubic-bezier(0.645, 0.045, 0.355, 1) both;
+}
+
+.hero-bg-enter-rise {
+  animation: hero-bg-rise-in 1.4s cubic-bezier(0.645, 0.045, 0.355, 1) both;
+}
+
 .hero-caption-drop {
-  animation: hero-mask-drop-in 1.5s cubic-bezier(0.645, 0.045, 0.355, 1) both;
+  animation: hero-mask-drop-in 1.5s cubic-bezier(0.645, 0.045, 0.355, 1) 0.25s both;
 }
 
 .hero-caption-drop-delayed {
-  animation: hero-mask-drop-in 1.5s cubic-bezier(0.645, 0.045, 0.355, 1) 0.18s both;
+  animation: hero-mask-drop-in 1.5s cubic-bezier(0.645, 0.045, 0.355, 1) 0.42s both;
 }
 
 .hero-caption-drop-btn {
-  animation: hero-mask-drop-in 1.5s cubic-bezier(0.645, 0.045, 0.355, 1) 0.32s both;
+  animation: hero-mask-drop-in 1.5s cubic-bezier(0.645, 0.045, 0.355, 1) 0.58s both;
 }
 
 .hero-timer-bar {
