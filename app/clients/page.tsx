@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageBanner } from "@/components/layout/PageBanner";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { ClientsStrip } from "@/features/home/components/ClientsStrip";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { CLIENT_LOGOS } from "@/constants/home";
@@ -23,18 +24,22 @@ export default function ClientsPage() {
 
       <section className="bg-surface-silver py-16">
         <div className="site-container">
-          <SectionHeading
-            prefix="Our Valuable"
-            highlight="Clients"
-            description="Our quality and service have helped us build sustaining and rewarding relationships with our esteemed clientele. Some of our partners include:"
-          />
+          <ScrollReveal variant="up">
+            <SectionHeading
+              prefix="Our Valuable"
+              highlight="Clients"
+              description="Our quality and service have helped us build sustaining and rewarding relationships with our esteemed clientele. Some of our partners include:"
+            />
+          </ScrollReveal>
 
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-5">
-            {CLIENT_LOGOS.map((client) => (
-              <div
+            {CLIENT_LOGOS.map((client, index) => (
+              <ScrollReveal
                 key={client.id}
-                className="flex aspect-[5/3] items-center justify-center rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-blue/30 hover:shadow-md"
+                variant="up"
+                delay={(index % 5) * 50}
               >
+                <div className="flex aspect-[5/3] items-center justify-center rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-blue/30 hover:shadow-md">
                 <Image
                   src={client.image}
                   alt={client.name}
@@ -42,7 +47,8 @@ export default function ClientsPage() {
                   height={120}
                   className="h-full w-full object-contain"
                 />
-              </div>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>

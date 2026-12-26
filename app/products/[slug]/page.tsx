@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageBanner } from "@/components/layout/PageBanner";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { ClientsStrip } from "@/features/home/components/ClientsStrip";
 import { CheckIcon } from "@/components/shared/Icons";
 import {
@@ -63,17 +64,19 @@ export default async function ProductDetailPage({
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
             {/* Main Content */}
             <div className="lg:col-span-9">
-              <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-surface-light p-4 shadow-xs">
-                <Image
-                  src={product.image}
-                  alt={product.name}
-                  width={900}
-                  height={560}
-                  className="mx-auto h-auto max-h-[460px] w-full object-contain"
-                />
-              </div>
+              <ScrollReveal variant="up">
+                <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-surface-light p-4 shadow-xs">
+                  <Image
+                    src={product.image}
+                    alt={product.name}
+                    width={900}
+                    height={560}
+                    className="mx-auto h-auto max-h-[460px] w-full object-contain"
+                  />
+                </div>
+              </ScrollReveal>
 
-              <div className="mt-8">
+              <ScrollReveal variant="up" delay={100} className="mt-8">
                 <span className="inline-block bg-brand-blue/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand-blue">
                   {product.category === "software"
                     ? "Software Product"
@@ -152,22 +155,23 @@ export default async function ProductDetailPage({
                 <div className="mt-8 flex flex-wrap gap-4 border-t border-neutral-200 pt-6">
                   <Link
                     href="/contact"
-                    className="bg-brand-orange px-6 py-3 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-brand-orange-hover"
+                    className="rounded-full bg-gradient-to-r from-brand-orange to-brand-orange-hover px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md sm:text-[13px]"
                   >
                     Enquire / Request Demo
                   </Link>
                   <Link
                     href="/products"
-                    className="border border-brand-blue px-6 py-3 text-sm font-semibold uppercase tracking-wide text-brand-blue transition-colors hover:bg-brand-blue hover:text-white"
+                    className="rounded-full border border-brand-blue/30 bg-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-brand-navy shadow-xs transition-all hover:border-brand-blue hover:bg-brand-blue hover:text-white sm:text-[13px]"
                   >
                     All Products
                   </Link>
                 </div>
-              </div>
+              </ScrollReveal>
             </div>
 
             {/* Sidebar */}
             <aside className="lg:sticky lg:top-20 lg:col-span-3">
+              <ScrollReveal variant="up" delay={100}>
               <div className="rounded-2xl border border-slate-200/80 bg-surface-light p-5 shadow-xs">
                 <h3 className="mb-3 border-b-2 border-brand-blue pb-2 text-sm font-bold uppercase tracking-wide text-neutral-900">
                   {product.category === "software"
@@ -194,6 +198,7 @@ export default async function ProductDetailPage({
                   })}
                 </ul>
               </div>
+              </ScrollReveal>
             </aside>
           </div>
         </div>

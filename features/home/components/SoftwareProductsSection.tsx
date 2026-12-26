@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SOFTWARE_PRODUCTS } from "@/constants/home";
 import { ArrowRightIcon } from "@/components/shared/Icons";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 
 export function SoftwareProductsSection() {
@@ -11,18 +12,23 @@ export function SoftwareProductsSection() {
       className="bg-surface-dots bg-surface-light py-20 lg:py-24"
     >
       <div className="site-container">
-        <SectionHeading
-          prefix="Our"
-          highlight="Products"
-          description="Ready-to-deploy management software built to streamline billing, inventory, academic administration, hospitality, and healthcare workflows."
-        />
+        <ScrollReveal variant="up">
+          <SectionHeading
+            prefix="Our"
+            highlight="Products"
+            description="Ready-to-deploy management software built to streamline billing, inventory, academic administration, hospitality, and healthcare workflows."
+          />
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 items-stretch gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {SOFTWARE_PRODUCTS.map((product) => (
-            <article
+          {SOFTWARE_PRODUCTS.map((product, index) => (
+            <ScrollReveal
               key={product.id}
-              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-blue/30 hover:shadow-xl hover:shadow-brand-navy/12"
+              variant="up"
+              delay={(index % 3) * 70}
+              className="h-full"
             >
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-blue/30 hover:shadow-xl hover:shadow-brand-navy/12">
               <div className="relative aspect-[650/413] w-full overflow-hidden bg-slate-100">
                 <Image
                   src={product.image}
@@ -51,6 +57,7 @@ export function SoftwareProductsSection() {
                 </Link>
               </div>
             </article>
+            </ScrollReveal>
           ))}
         </div>
       </div>

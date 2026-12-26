@@ -14,7 +14,7 @@ export function PageShell({ children }: PageShellProps) {
       <SiteHeader />
       {/* Rendered as a direct child of the full-page wrapper so sticky stays pinned past <header> */}
       <HeaderNav />
-      <main className="flex-1">{children}</main>
+      <main className="page-enter flex-1">{children}</main>
       <SiteFooter />
       <ScrollToTop />
     </div>

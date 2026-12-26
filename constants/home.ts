@@ -18,7 +18,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     titleHighlight: "Website with",
     titleSuffix: "an impact.",
     subtitle:
-      "We devote special care to design & coding so visitors enjoy a seamless experience when browsing on desktop, tablet, and mobile devices.",
+      "We devote special care on design & coding so that visitors have a seamless experience when browsing on desktop, iPad, and smartphones.",
     align: "left",
     theme: "light",
     cta: { label: "Explore Services", href: "/services" },
@@ -31,7 +31,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     titleHighlight: "Security",
     titleSuffix: "Products.",
     subtitle:
-      "We always provide our best services for our clients and strive to achieve lasting client trust and satisfaction.",
+      "We always provide our best services for our clients and always try to achieve our client's trust and satisfaction.",
     align: "center",
     theme: "dark",
     cta: { label: "View Security Range", href: "/products#hardware" },
@@ -44,7 +44,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     titleHighlight: "Product",
     titleSuffix: "Provider",
     subtitle:
-      "We deliver high-quality software products engineered to accelerate business growth with reliability and simplicity.",
+      "We provide high-quality software development products that accelerate the growth of your business with lasting reliability.",
     align: "right",
     theme: "dark",
     cta: { label: "Read More", href: "/products" },
@@ -56,7 +56,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     titlePrefix: "Domain & Hosting + SEO",
     titleHighlight: "at Reliable Rates",
     subtitle:
-      "Fast, secure, and reliable hosting that grows with your business and elevates your online visibility in minimal time.",
+      "Fast, secure, and reliable hosting that grows with your business & enhances its compatibility in minimum time.",
     align: "center",
     theme: "light",
     cta: { label: "Get in Touch", href: "/contact" },

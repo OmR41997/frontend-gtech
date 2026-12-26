@@ -23,17 +23,14 @@ export function PageBanner({ title, breadcrumbs }: PageBannerProps) {
         aria-hidden="true"
         className="object-cover object-center"
       />
-      <div
-        className="absolute inset-0 bg-gradient-to-r from-brand-navy/92 via-brand-navy/82 to-brand-blue/80"
-        aria-hidden="true"
-      />
-      <div className="bg-brand-grid absolute inset-0 opacity-50" aria-hidden="true" />
+      {/* Subtle tint so the official b1.jpg texture stays clearly visible while keeping text crisp */}
+      <div className="absolute inset-0 bg-black/15" aria-hidden="true" />
       <div className="site-container relative z-10 text-center">
-        <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[42px]">
+        <h1 className="text-3xl font-extrabold tracking-tight text-white drop-shadow-sm sm:text-4xl lg:text-[42px]">
           {title}
         </h1>
         <nav aria-label="Breadcrumb" className="mt-4">
-          <ol className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-medium text-white/90 backdrop-blur-sm sm:text-sm">
+          <ol className="inline-flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-white/90 sm:text-sm">
             <li>
               <Link href="/" className="transition-colors hover:text-brand-orange">
                 Home
@@ -43,7 +40,7 @@ export function PageBanner({ title, breadcrumbs }: PageBannerProps) {
               const isLast = index === breadcrumbs.length - 1;
               return (
                 <li key={crumb.label} className="inline-flex items-center gap-2">
-                  <span className="text-white/40" aria-hidden="true">
+                  <span className="text-white/50" aria-hidden="true">
                     /
                   </span>
                   {crumb.href && !isLast ? (

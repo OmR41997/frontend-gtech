@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { TESTIMONIALS, TESTIMONIALS_BG_IMAGE } from "@/constants/home";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export function TestimonialsSection() {
   const [highlightedIndex, setHighlightedIndex] = useState(1);
@@ -28,21 +29,28 @@ export function TestimonialsSection() {
       <div className="bg-brand-grid absolute inset-0 opacity-45" aria-hidden="true" />
 
       <div className="site-container relative z-10">
-        <SectionHeading
-          prefix="Clients"
-          highlight="Testimonial"
-          description="Trusted by businesses, educational institutes, and organizations across Chhattisgarh for dependable software and security delivery."
-          light
-          showDivider={false}
-        />
+        <ScrollReveal variant="up">
+          <SectionHeading
+            prefix="Clients"
+            highlight="Testimonial"
+            description="Trusted by businesses, educational institutes, and organizations across Chhattisgarh for dependable software and security delivery."
+            light
+            showDivider={false}
+          />
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
           {TESTIMONIALS.map((item, index) => {
             const isHighlighted = index === highlightedIndex;
             return (
-              <article
+              <ScrollReveal
                 key={item.id}
-                onClick={() => setHighlightedIndex(index)}
+                variant="up"
+                delay={index * 80}
+                className="h-full"
+              >
+                <article
+                  onClick={() => setHighlightedIndex(index)}
                 className={`relative flex h-full cursor-pointer flex-col items-center rounded-2xl border bg-white p-8 text-center transition-all duration-300 ${
                   isHighlighted
                     ? "border-brand-orange shadow-2xl ring-2 ring-brand-orange/70"
@@ -85,6 +93,7 @@ export function TestimonialsSection() {
                   </p>
                 </div>
               </article>
+              </ScrollReveal>
             );
           })}
         </div>

@@ -6,6 +6,7 @@ import {
   MapPinIcon,
   TargetIcon,
 } from "@/components/shared/Icons";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export function VisionMissionStrip() {
   return (
@@ -14,7 +15,7 @@ export function VisionMissionStrip() {
       aria-label="Vision, Mission, and Contact"
       className="relative z-20 -mt-0 bg-white pt-6 lg:-mt-20 lg:bg-transparent lg:pt-0"
     >
-      <div className="site-container">
+      <ScrollReveal variant="up" className="site-container">
         <div className="grid grid-cols-1 items-stretch overflow-hidden rounded-2xl border border-white/15 shadow-[0_24px_55px_rgba(6,43,59,0.18)] md:grid-cols-3 md:divide-x md:divide-white/15">
           {/* Our Vision */}
           <div className="flex h-full flex-col bg-gradient-to-br from-[#0f5b93] to-brand-blue-alt p-7 text-white sm:p-8">
@@ -93,7 +94,7 @@ export function VisionMissionStrip() {
             </dl>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

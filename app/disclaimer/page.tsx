@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageBanner } from "@/components/layout/PageBanner";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { SITE_INFO } from "@/constants/site";
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export default function DisclaimerPage() {
       <PageBanner title="Disclaimer" breadcrumbs={[{ label: "Disclaimer" }]} />
 
       <section className="bg-white py-16">
-        <div className="mx-auto w-full max-w-4xl space-y-6 px-4 text-sm leading-relaxed text-neutral-700 sm:px-6 sm:text-[15px] lg:px-8">
+        <ScrollReveal variant="up" className="mx-auto w-full max-w-4xl space-y-6 px-4 text-sm leading-relaxed text-neutral-700 sm:px-6 sm:text-[15px] lg:px-8">
           <p>
             The information presented on this website is published in good faith
             for general informational purposes regarding the software, web,
@@ -40,7 +41,7 @@ export default function DisclaimerPage() {
             </a>{" "}
             to confirm current details before placing an order.
           </p>
-        </div>
+        </ScrollReveal>
       </section>
     </PageShell>
   );

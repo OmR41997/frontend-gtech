@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SERVICES } from "@/constants/home";
 import { ArrowRightIcon, ServiceIcon } from "@/components/shared/Icons";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 
 export function ServicesSection() {
@@ -10,20 +11,25 @@ export function ServicesSection() {
       className="bg-surface-dots bg-surface-silver py-20 lg:py-24"
     >
       <div className="site-container">
-        <SectionHeading
-          prefix="Our"
-          highlight="Services"
-          description="We help you reinvent products, experiences and business models to create new value, differentiation and revenue in the digital economy!"
-        />
+        <ScrollReveal variant="up">
+          <SectionHeading
+            prefix="Our"
+            highlight="Services"
+            description="We help you reinvent products, experiences and business models to create new value, differentiation and revenue in the digital economy!"
+          />
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((service) => {
+          {SERVICES.map((service, index) => {
             const isBlue = service.accent === "blue";
             return (
-              <article
+              <ScrollReveal
                 key={service.id}
-                className="group relative flex h-full flex-col items-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-8 text-center shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-transparent hover:bg-gradient-to-br hover:from-brand-navy hover:to-brand-blue hover:shadow-xl hover:shadow-brand-navy/20"
+                variant="up"
+                delay={(index % 3) * 70}
+                className="h-full"
               >
+                <article className="group relative flex h-full flex-col items-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-8 text-center shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-transparent hover:bg-gradient-to-br hover:from-brand-navy hover:to-brand-blue hover:shadow-xl hover:shadow-brand-navy/20">
                 <div
                   className={`flex h-16 w-16 items-center justify-center rounded-2xl transition-all duration-300 group-hover:scale-105 group-hover:bg-white/15 group-hover:text-white ${
                     isBlue
@@ -50,7 +56,8 @@ export function ServicesSection() {
                   Learn More
                   <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
-              </article>
+                </article>
+              </ScrollReveal>
             );
           })}
         </div>

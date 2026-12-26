@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageBanner } from "@/components/layout/PageBanner";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { ClientsStrip } from "@/features/home/components/ClientsStrip";
 import { CheckIcon } from "@/components/shared/Icons";
 import { SectionHeading } from "@/components/shared/SectionHeading";
@@ -22,21 +23,27 @@ export default function IndustriesPage() {
 
       <section className="bg-white py-16">
         <div className="site-container">
-          <SectionHeading
-            prefix="Industries"
-            highlight="We Serve"
-            description="Practical software suites, responsive websites, and security hardware customized for key business sectors."
-          />
+          <ScrollReveal variant="up">
+            <SectionHeading
+              prefix="Industries"
+              highlight="We Serve"
+              description="Practical software suites, responsive websites, and security hardware customized for key business sectors."
+            />
+          </ScrollReveal>
 
           <div className="space-y-12">
             {INDUSTRIES.map((industry, idx) => {
               const reverse = idx % 2 === 1;
               return (
-                <article
+                <ScrollReveal
                   key={industry.id}
-                  id={industry.id}
-                  className="grid scroll-mt-24 grid-cols-1 items-center gap-8 rounded-2xl border border-slate-200/80 bg-surface-light p-6 shadow-xs transition-shadow hover:shadow-md md:grid-cols-12 md:p-8"
+                  variant={reverse ? "right" : "left"}
+                  delay={50}
                 >
+                  <article
+                    id={industry.id}
+                    className="grid scroll-mt-24 grid-cols-1 items-center gap-8 rounded-2xl border border-slate-200/80 bg-surface-light p-6 shadow-xs transition-shadow hover:shadow-md md:grid-cols-12 md:p-8"
+                  >
                   <div
                     className={`md:col-span-5 ${
                       reverse ? "md:order-2" : "md:order-1"
@@ -82,6 +89,7 @@ export default function IndustriesPage() {
                     </Link>
                   </div>
                 </article>
+                </ScrollReveal>
               );
             })}
           </div>

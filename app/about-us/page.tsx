@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageBanner } from "@/components/layout/PageBanner";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { ClientsStrip } from "@/features/home/components/ClientsStrip";
 import { PROCESS_STEPS } from "@/constants/home";
 import { SITE_INFO } from "@/constants/site";
@@ -20,7 +21,7 @@ export default function AboutUsPage() {
       <section className="bg-white py-16">
         <div className="site-container">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-8">
+            <ScrollReveal variant="left" className="lg:col-span-8">
               <h2 className="text-2xl font-bold uppercase tracking-wide text-neutral-900 sm:text-3xl">
                 About <span className="text-brand-blue">Us</span>
               </h2>
@@ -65,9 +66,13 @@ export default function AboutUsPage() {
                   </p>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
-            <div className="flex justify-center lg:col-span-4">
+            <ScrollReveal
+              variant="right"
+              delay={120}
+              className="flex justify-center lg:col-span-4"
+            >
               <Image
                 src="/assets/images/about/dc3.png"
                 alt="Gtech It World software and web technology solutions"
@@ -75,11 +80,11 @@ export default function AboutUsPage() {
                 height={560}
                 className="h-auto w-full max-w-[380px]"
               />
-            </div>
+            </ScrollReveal>
           </div>
 
           {/* Development Process */}
-          <div className="mt-14 border-t border-neutral-200 pt-12">
+          <ScrollReveal variant="up" className="mt-14 border-t border-neutral-200 pt-12">
             <h2 className="text-center text-2xl font-bold uppercase tracking-wide text-neutral-900">
               How We <span className="text-brand-blue">Work</span>
             </h2>
@@ -115,7 +120,7 @@ export default function AboutUsPage() {
                 Start a Project With Us
               </Link>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 

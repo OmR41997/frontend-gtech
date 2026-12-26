@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageBanner } from "@/components/layout/PageBanner";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { SITE_INFO } from "@/constants/site";
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export default function PrivacyPolicyPage() {
       />
 
       <section className="bg-white py-16">
-        <div className="mx-auto w-full max-w-4xl space-y-6 px-4 text-sm leading-relaxed text-neutral-700 sm:px-6 sm:text-[15px] lg:px-8">
+        <ScrollReveal variant="up" className="mx-auto w-full max-w-4xl space-y-6 px-4 text-sm leading-relaxed text-neutral-700 sm:px-6 sm:text-[15px] lg:px-8">
           <p>
             {SITE_INFO.legalName} respects your privacy and is committed to
             protecting personal details shared when inquiring about our
@@ -50,7 +51,7 @@ export default function PrivacyPolicyPage() {
               .
             </p>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
     </PageShell>
   );

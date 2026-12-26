@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageBanner } from "@/components/layout/PageBanner";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { ClientsStrip } from "@/features/home/components/ClientsStrip";
 import { ArrowRightIcon, ServiceIcon } from "@/components/shared/Icons";
 import { SectionHeading } from "@/components/shared/SectionHeading";
@@ -21,18 +22,23 @@ export default function ServicesPage() {
 
       <section className="bg-surface-silver py-16">
         <div className="site-container">
-          <SectionHeading
-            prefix="Our"
-            highlight="Services"
-            description="End-to-end digital, software, connectivity, and marketing services designed to help businesses grow reliably."
-          />
+          <ScrollReveal variant="up">
+            <SectionHeading
+              prefix="Our"
+              highlight="Services"
+              description="End-to-end digital, software, connectivity, and marketing services designed to help businesses grow reliably."
+            />
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICE_DETAILS.map((service, index) => (
-              <article
+              <ScrollReveal
                 key={service.slug}
-                className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-transparent hover:bg-gradient-to-br hover:from-brand-navy hover:to-brand-blue hover:shadow-xl hover:shadow-brand-navy/20"
+                variant="up"
+                delay={(index % 3) * 70}
+                className="h-full"
               >
+                <article className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-transparent hover:bg-gradient-to-br hover:from-brand-navy hover:to-brand-blue hover:shadow-xl hover:shadow-brand-navy/20">
                 <div>
                   <div
                     className={`transition-colors group-hover:text-white ${
@@ -58,7 +64,8 @@ export default function ServicesPage() {
                   Read Details
                   <ArrowRightIcon className="h-4 w-4" />
                 </Link>
-              </article>
+                </article>
+              </ScrollReveal>
             ))}
           </div>
         </div>

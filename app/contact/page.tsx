@@ -1,8 +1,17 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageBanner } from "@/components/layout/PageBanner";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import {
+  ExternalLinkIcon,
+  MapPinIcon,
+  PhoneIcon,
+} from "@/components/shared/Icons";
 import { ContactForm } from "@/features/contact/components/ContactForm";
-import { CONTACT_MAP_EMBED_URL } from "@/constants/pages";
+import {
+  CONTACT_MAP_DIRECTIONS_URL,
+  CONTACT_MAP_EMBED_URL,
+} from "@/constants/pages";
 import { SITE_INFO } from "@/constants/site";
 
 export const metadata: Metadata = {
@@ -15,80 +24,126 @@ export default function ContactPage() {
     <PageShell>
       <PageBanner title="Contact Us" breadcrumbs={[{ label: "Contact Us" }]} />
 
-      {/* Google Map */}
-      <div className="w-full bg-neutral-200">
-        <iframe
-          title="Gtech It World location map"
-          src={CONTACT_MAP_EMBED_URL}
-          className="h-[310px] w-full border-0"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          allowFullScreen
-        />
-      </div>
+      {/* Hero-proportioned Exact Location Map */}
+      <section aria-label="Office location map" className="relative w-full bg-slate-200">
+        <div className="relative h-[400px] w-full overflow-hidden sm:h-[460px] lg:h-[520px] xl:h-[560px]">
+          <iframe
+            title="Gtech IT World, Bharti Nagar, Telipara, Chhattisgarh 495001 location map"
+            src={CONTACT_MAP_EMBED_URL}
+            className="h-full w-full border-0"
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+
+          {/* Subtle bottom fade into page section */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-brand-navy/20 to-transparent"
+          />
+
+          {/* Floating location card aligned to global site grid */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-5 z-10 hidden sm:block">
+            <div className="site-container">
+              <div className="pointer-events-auto inline-flex max-w-md items-center gap-4 rounded-2xl border border-white/60 bg-white/95 p-4 shadow-xl shadow-brand-navy/15 backdrop-blur-md">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-blue/10 text-brand-blue">
+                  <MapPinIcon className="h-5 w-5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-brand-orange">
+                    Visit Our Office
+                  </p>
+                  <p className="mt-0.5 text-xs font-semibold leading-snug text-brand-navy">
+                    Gtech IT World, Bharti Nagar, Telipara, Chhattisgarh 495001
+                  </p>
+                </div>
+                <a
+                  href={CONTACT_MAP_DIRECTIONS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-r from-brand-orange to-brand-orange-hover px-3.5 py-2 text-[11px] font-bold uppercase tracking-wide text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+                >
+                  Open
+                  <ExternalLinkIcon className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Contact Info & Form */}
-      <section className="bg-surface-light py-16">
+      <section className="bg-surface-light py-16 lg:py-20">
         <div className="site-container">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <h2 className="border-b-2 border-brand-blue pb-2 text-2xl font-bold text-neutral-900">
+            <ScrollReveal variant="left" className="lg:col-span-5">
+              <h2 className="border-b-2 border-brand-blue pb-2.5 text-2xl font-extrabold text-brand-navy">
                 Contact Info
               </h2>
               <ul className="mt-6 space-y-4">
-                <li className="rounded-2xl border border-slate-200/80 border-l-4 border-l-brand-blue bg-white p-5 shadow-xs">
-                  <h3 className="text-sm font-bold uppercase tracking-wide text-brand-blue">
-                    Address
-                  </h3>
-                  <p className="mt-1 text-sm text-neutral-700">
-                    {SITE_INFO.address}
-                  </p>
+                <li className="flex items-start gap-3.5 rounded-2xl border border-slate-200/80 border-l-4 border-l-brand-blue bg-white p-5 shadow-xs">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-blue/10 text-brand-blue">
+                    <MapPinIcon className="h-4.5 w-4.5" />
+                  </span>
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-brand-blue">
+                      Address
+                    </h3>
+                    <p className="mt-1 text-sm text-slate-700">
+                      {SITE_INFO.address}
+                    </p>
+                  </div>
                 </li>
-                <li className="rounded-2xl border border-slate-200/80 border-l-4 border-l-brand-orange bg-white p-5 shadow-xs">
-                  <h3 className="text-sm font-bold uppercase tracking-wide text-brand-orange">
-                    Mobile
-                  </h3>
-                  <p className="mt-1 text-sm text-neutral-700">
-                    <a
-                      href={SITE_INFO.primaryPhoneHref}
-                      className="hover:text-brand-blue hover:underline"
-                    >
-                      {SITE_INFO.phones}
-                    </a>
-                  </p>
+                <li className="flex items-start gap-3.5 rounded-2xl border border-slate-200/80 border-l-4 border-l-brand-orange bg-white p-5 shadow-xs">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-orange/10 text-brand-orange">
+                    <PhoneIcon className="h-4.5 w-4.5" />
+                  </span>
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-brand-orange">
+                      Mobile
+                    </h3>
+                    <p className="mt-1 text-sm text-slate-700">
+                      <a
+                        href={SITE_INFO.primaryPhoneHref}
+                        className="hover:text-brand-blue hover:underline"
+                      >
+                        {SITE_INFO.phones}
+                      </a>
+                    </p>
+                  </div>
                 </li>
                 <li className="rounded-2xl border border-slate-200/80 border-l-4 border-l-brand-blue bg-white p-5 shadow-xs">
-                  <h3 className="text-sm font-bold uppercase tracking-wide text-brand-blue">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-brand-blue">
                     Email
                   </h3>
-                  <p className="mt-1 text-sm text-neutral-700">
+                  <p className="mt-1 text-sm text-slate-700">
                     <a
                       href={`mailto:${SITE_INFO.primaryEmail}`}
-                      className="hover:text-brand-blue hover:underline"
+                      className="break-words hover:text-brand-blue hover:underline"
                     >
                       {SITE_INFO.emails}
                     </a>
                   </p>
                 </li>
                 <li className="rounded-2xl border border-slate-200/80 border-l-4 border-l-brand-orange bg-white p-5 shadow-xs">
-                  <h3 className="text-sm font-bold uppercase tracking-wide text-brand-orange">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-brand-orange">
                     Website
                   </h3>
-                  <p className="mt-1 text-sm text-neutral-700">
+                  <p className="mt-1 text-sm text-slate-700">
                     {SITE_INFO.website}
                   </p>
                 </li>
               </ul>
-            </div>
+            </ScrollReveal>
 
-            <div className="lg:col-span-6">
-              <h2 className="border-b-2 border-brand-orange pb-2 text-2xl font-bold text-neutral-900">
+            <ScrollReveal variant="right" delay={100} className="lg:col-span-7">
+              <h2 className="border-b-2 border-brand-orange pb-2.5 text-2xl font-extrabold text-brand-navy">
                 Interested in discussing?
               </h2>
-              <div className="mt-6">
+              <div className="mt-6 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
                 <ContactForm />
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>

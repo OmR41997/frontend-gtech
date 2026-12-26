@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageBanner } from "@/components/layout/PageBanner";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { ClientsStrip } from "@/features/home/components/ClientsStrip";
 import { CareerForm } from "@/features/career/components/CareerForm";
 import { JOB_OPENINGS } from "@/constants/pages";
@@ -24,7 +25,7 @@ export default function CareerPage() {
         <div className="site-container">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
             {/* Application Form */}
-            <div className="lg:col-span-6">
+            <ScrollReveal variant="left" className="lg:col-span-6">
               <h2 className="border-b-2 border-brand-orange pb-2 text-lg font-bold text-neutral-900">
                 Fill out this form and one of our representatives will contact
                 you as soon as possible!
@@ -32,10 +33,10 @@ export default function CareerPage() {
               <div className="mt-6">
                 <CareerForm />
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* Current Openings */}
-            <div className="lg:col-span-6">
+            <ScrollReveal variant="right" delay={100} className="lg:col-span-6">
               <h2 className="border-b-2 border-brand-blue pb-2 text-2xl font-bold text-neutral-900">
                 Current Openings
               </h2>
@@ -71,7 +72,7 @@ export default function CareerPage() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>

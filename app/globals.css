@@ -182,3 +182,58 @@ h6 {
 .hero-timer-bar[data-paused="true"] {
   animation-play-state: paused;
 }
+
+/* Smooth, calm, non-irritating page arrival and scroll-reveal animations */
+@keyframes page-gentle-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-enter {
+  animation: page-gentle-enter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-duration: 0.68s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal[data-variant="up"] {
+  transform: translate3d(0, 20px, 0);
+}
+
+.scroll-reveal[data-variant="left"] {
+  transform: translate3d(-22px, 0, 0);
+}
+
+.scroll-reveal[data-variant="right"] {
+  transform: translate3d(22px, 0, 0);
+}
+
+.scroll-reveal[data-variant="fade"] {
+  transform: none;
+}
+
+.scroll-reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

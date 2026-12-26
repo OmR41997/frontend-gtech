@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ABOUT_HIGHLIGHT_IMAGE, PROCESS_STEPS } from "@/constants/home";
 import { ArrowRightIcon } from "@/components/shared/Icons";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const HIGHLIGHTS = [
   { label: "ISO 9001:2015", detail: "Certified Quality" },
@@ -14,21 +15,23 @@ export function AboutSection() {
     <section id="about" className="relative bg-white py-20 lg:py-24">
       <div className="site-container">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-8">
+          <ScrollReveal variant="left" className="lg:col-span-8">
             <h2 className="text-3xl font-extrabold tracking-tight text-brand-navy sm:text-[36px]">
               About <span className="text-brand-blue">Gtech It World</span>
             </h2>
             <p className="mt-2.5 text-base font-semibold text-slate-700 sm:text-lg">
-              Our goal has always been to help clients grow their business
-              using dependable, tailored solutions.
+              Our goal has always been to serve our clients to grow their
+              business using our unique solutions.
             </p>
             <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-[15.5px]">
               GTECH IT WORLD is a software company in Bilaspur working on
-              extensive projects in Software Development, Website Designing, Web
-              Development, Mobile Application Development, CCTV Camera
-              Installations, and business IT solutions. Our professionals are
-              committed to delivering creative, high-quality work with a fast
-              turnaround time across web and software technology.
+              extensive projects in Software Development, Website Designing,
+              Website Development, Mobile Application Development, CCTV Camera
+              Installations, and all other software development solutions. Our
+              Website and Mobile Development professionals are committed to
+              delivering work that pushes the limits of creativity with a quick
+              turnaround time and utmost quality. We provide all kinds of
+              services related to web and software technology.
             </p>
 
             {/* Quick Facts Strip */}
@@ -91,9 +94,13 @@ export function AboutSection() {
                 <ArrowRightIcon className="h-4 w-4" />
               </Link>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="flex justify-center lg:col-span-4">
+          <ScrollReveal
+            variant="right"
+            delay={120}
+            className="flex justify-center lg:col-span-4"
+          >
             <div className="relative w-full max-w-[390px] overflow-hidden rounded-3xl border border-slate-200/80 bg-gradient-to-br from-surface-light via-white to-brand-blue/[0.06] p-6 shadow-xl shadow-brand-navy/[0.06]">
               <Image
                 src={ABOUT_HIGHLIGHT_IMAGE}
@@ -103,7 +110,7 @@ export function AboutSection() {
                 className="h-auto w-full object-contain"
               />
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

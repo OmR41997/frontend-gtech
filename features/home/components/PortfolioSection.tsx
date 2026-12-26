@@ -12,6 +12,7 @@ import {
   GalleryIcon,
 } from "@/components/shared/Icons";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export function PortfolioSection() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -45,18 +46,20 @@ export function PortfolioSection() {
   return (
     <section id="portfolio" className="bg-white py-20 lg:py-24">
       <div className="site-container">
-        <SectionHeading
-          prefix="Our"
-          highlight="Portfolio"
-          description="We believe in building lasting client relationships through transparent teamwork, clean execution, and measurable digital outcomes."
-        />
+        <ScrollReveal variant="up">
+          <SectionHeading
+            prefix="Our"
+            highlight="Portfolio"
+            description="We believe in offering services for building relationships rather than for making money. Clients can see crystal-clear teamwork and proceedings right after the project starts!"
+          />
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {PORTFOLIO_ITEMS.map((item, index) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setSelectedIndex(index)}
+            <ScrollReveal key={item.id} variant="up" delay={(index % 4) * 60}>
+              <button
+                type="button"
+                onClick={() => setSelectedIndex(index)}
               aria-label={`View full preview of ${item.title}`}
               className="group relative flex w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/30 hover:shadow-xl hover:shadow-brand-navy/12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
             >
@@ -89,6 +92,7 @@ export function PortfolioSection() {
                 </div>
               </div>
             </button>
+          </ScrollReveal>
           ))}
         </div>
 

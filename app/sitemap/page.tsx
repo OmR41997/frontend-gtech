@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageBanner } from "@/components/layout/PageBanner";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { HARDWARE_CATALOG, SOFTWARE_CATALOG } from "@/constants/products";
 import { SERVICE_DETAILS } from "@/constants/services";
 import { SITE_INFO } from "@/constants/site";
@@ -31,7 +32,7 @@ export default function SitemapPage() {
       <PageBanner title="Sitemap" breadcrumbs={[{ label: "Sitemap" }]} />
 
       <section className="bg-white py-16">
-        <div className="site-container">
+        <ScrollReveal variant="up" className="site-container">
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <h2 className="mb-3 border-b-2 border-brand-blue pb-2 text-base font-bold uppercase text-neutral-900">
@@ -107,7 +108,7 @@ export default function SitemapPage() {
               </ul>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
     </PageShell>
   );

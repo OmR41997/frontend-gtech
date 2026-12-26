@@ -10,6 +10,7 @@ import {
   ChevronRightIcon,
 } from "@/components/shared/Icons";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const AUTO_SLIDE_MS = 3200;
 
@@ -77,13 +78,15 @@ export function SecurityProductsCarousel() {
       className="bg-gradient-to-b from-surface-muted/70 via-surface-light to-white py-20 lg:py-24"
     >
       <div className="site-container">
-        <SectionHeading
-          prefix="Our Security"
-          highlight="Products"
-          description="When your security solutions automatically coordinate, communicate, and share intelligence, you gain faster, smarter threat detection and response!"
-        />
+        <ScrollReveal variant="up">
+          <SectionHeading
+            prefix="Our Security"
+            highlight="Products"
+            description="When your security solutions automatically coordinate, communicate, and share threat intelligence with each other, you gain faster, more proactive, and smarter threat detection and incident response!"
+          />
+        </ScrollReveal>
 
-        <div className="relative">
+        <ScrollReveal variant="up" delay={100} className="relative">
           <div className="mb-5 flex items-center justify-between gap-4">
             <Link
               href="/products#hardware"
@@ -175,7 +178,7 @@ export function SecurityProductsCarousel() {
               ))}
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );
