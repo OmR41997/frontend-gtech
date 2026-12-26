@@ -20,7 +20,7 @@ export default function ServicesPage() {
     <PageShell>
       <PageBanner title="Our Services" breadcrumbs={[{ label: "Services" }]} />
 
-      <section className="bg-surface-silver py-16">
+      <section className="bg-surface-silver py-12 lg:py-14">
         <div className="site-container">
           <ScrollReveal variant="up">
             <SectionHeading
