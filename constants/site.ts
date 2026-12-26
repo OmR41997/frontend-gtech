@@ -19,7 +19,7 @@ export const SITE_INFO = {
   address:
     "Shop no. 215, Landmark Complex, Karbala Road, Old Bus Stand, Bilaspur (CG), 495001",
   shortAddress:
-    "Shop no. 215, Landmark Complex, Karbala Road, Old Bus Stand, Bilaspur {CG}",
+    "Shop no. 215, Landmark Complex, Karbala Road, Old Bus Stand, Bilaspur (CG)",
   website: "www.gtechitworld.com",
   copyright: "Copyright ©2026 GTECH IT WORLD. All Rights Reserved",
   utilitySoftwareHref: "/utility",

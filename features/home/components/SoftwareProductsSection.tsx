@@ -31,9 +31,6 @@ export function SoftwareProductsSection() {
                   height={413}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <span className="absolute left-3.5 top-3.5 rounded-full bg-brand-navy/85 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
-                  Software Suite
-                </span>
               </div>
 
               <div className="flex flex-1 flex-col justify-between p-6">
