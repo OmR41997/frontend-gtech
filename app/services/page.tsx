@@ -31,7 +31,7 @@ export default function ServicesPage() {
             {SERVICE_DETAILS.map((service, index) => (
               <article
                 key={service.slug}
-                className="group flex h-full flex-col justify-between bg-white p-8 shadow-sm transition-colors duration-200 hover:bg-brand-blue"
+                className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-transparent hover:bg-gradient-to-br hover:from-brand-navy hover:to-brand-blue hover:shadow-xl hover:shadow-brand-navy/20"
               >
                 <div>
                   <div

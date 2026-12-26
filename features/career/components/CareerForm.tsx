@@ -33,7 +33,7 @@ export function CareerForm() {
     return (
       <div
         role="status"
-        className="border-l-4 border-brand-blue bg-white p-6 shadow-sm"
+        className="rounded-2xl border-l-4 border-brand-blue bg-white p-6 shadow-md"
       >
         <h3 className="text-lg font-bold text-brand-blue">
           Application details captured for {role}
@@ -86,7 +86,7 @@ export function CareerForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Enter Name"
-            className="w-full border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 focus:border-brand-blue focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-brand-navy transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
           />
         </div>
 
@@ -104,7 +104,7 @@ export function CareerForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Enter Email"
-            className="w-full border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 focus:border-brand-blue focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-brand-navy transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
           />
         </div>
       </div>
@@ -123,7 +123,7 @@ export function CareerForm() {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="Enter Phone"
-            className="w-full border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 focus:border-brand-blue focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-brand-navy transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
           />
         </div>
 
@@ -140,7 +140,7 @@ export function CareerForm() {
             value={address}
             onChange={(e) => setAddress(e.target.value)}
             placeholder="Enter Address"
-            className="w-full border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 focus:border-brand-blue focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-brand-navy transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
           />
         </div>
       </div>
@@ -158,7 +158,7 @@ export function CareerForm() {
             type="file"
             accept=".pdf,.doc,.docx"
             onChange={(e) => setFileName(e.target.files?.[0]?.name ?? null)}
-            className="w-full border border-neutral-300 bg-white px-3 py-2 text-xs text-neutral-700 file:mr-3 file:cursor-pointer file:border-0 file:bg-brand-blue file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-700 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-brand-blue file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-brand-blue-deep"
           />
         </div>
 
@@ -174,7 +174,7 @@ export function CareerForm() {
             required
             value={role}
             onChange={(e) => setRole(e.target.value)}
-            className="w-full border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 focus:border-brand-blue focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-brand-navy transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
           >
             <option value="">- Select Your Post -</option>
             {JOB_OPENINGS.map((job) => (
@@ -205,7 +205,7 @@ export function CareerForm() {
 
       <button
         type="submit"
-        className="cursor-pointer bg-brand-blue px-6 py-2.5 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-brand-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+        className="cursor-pointer rounded-full bg-gradient-to-r from-brand-navy to-brand-blue px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:from-brand-orange hover:to-brand-orange-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:text-[13px]"
       >
         Submit Application
       </button>

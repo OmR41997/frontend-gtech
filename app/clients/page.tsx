@@ -33,7 +33,7 @@ export default function ClientsPage() {
             {CLIENT_LOGOS.map((client) => (
               <div
                 key={client.id}
-                className="flex aspect-[5/3] items-center justify-center border border-neutral-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
+                className="flex aspect-[5/3] items-center justify-center rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-blue/30 hover:shadow-md"
               >
                 <Image
                   src={client.image}

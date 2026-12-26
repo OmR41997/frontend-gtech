@@ -36,7 +36,7 @@ export default function ContactPage() {
                 Contact Info
               </h2>
               <ul className="mt-6 space-y-4">
-                <li className="border-l-4 border-brand-blue bg-white p-5 shadow-sm">
+                <li className="rounded-2xl border border-slate-200/80 border-l-4 border-l-brand-blue bg-white p-5 shadow-xs">
                   <h3 className="text-sm font-bold uppercase tracking-wide text-brand-blue">
                     Address
                   </h3>
@@ -44,7 +44,7 @@ export default function ContactPage() {
                     {SITE_INFO.address}
                   </p>
                 </li>
-                <li className="border-l-4 border-brand-orange bg-white p-5 shadow-sm">
+                <li className="rounded-2xl border border-slate-200/80 border-l-4 border-l-brand-orange bg-white p-5 shadow-xs">
                   <h3 className="text-sm font-bold uppercase tracking-wide text-brand-orange">
                     Mobile
                   </h3>
@@ -57,7 +57,7 @@ export default function ContactPage() {
                     </a>
                   </p>
                 </li>
-                <li className="border-l-4 border-brand-blue bg-white p-5 shadow-sm">
+                <li className="rounded-2xl border border-slate-200/80 border-l-4 border-l-brand-blue bg-white p-5 shadow-xs">
                   <h3 className="text-sm font-bold uppercase tracking-wide text-brand-blue">
                     Email
                   </h3>
@@ -70,7 +70,7 @@ export default function ContactPage() {
                     </a>
                   </p>
                 </li>
-                <li className="border-l-4 border-brand-orange bg-white p-5 shadow-sm">
+                <li className="rounded-2xl border border-slate-200/80 border-l-4 border-l-brand-orange bg-white p-5 shadow-xs">
                   <h3 className="text-sm font-bold uppercase tracking-wide text-brand-orange">
                     Website
                   </h3>

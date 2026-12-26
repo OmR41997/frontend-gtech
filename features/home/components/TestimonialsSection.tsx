@@ -11,7 +11,7 @@ export function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden py-16 lg:py-20"
+      className="relative overflow-hidden py-20 lg:py-24"
     >
       <Image
         src={TESTIMONIALS_BG_IMAGE}
@@ -21,11 +21,16 @@ export function TestimonialsSection() {
         aria-hidden="true"
         className="object-cover object-bottom"
       />
-      <div className="absolute inset-0 bg-brand-blue/90" aria-hidden="true" />
+      <div
+        className="absolute inset-0 bg-gradient-to-br from-brand-navy/93 via-brand-blue/90 to-brand-blue-deep/93"
+        aria-hidden="true"
+      />
+      <div className="bg-brand-grid absolute inset-0 opacity-45" aria-hidden="true" />
 
       <div className="site-container relative z-10">
         <SectionHeading
-          prefix="Clients Testimonial"
+          prefix="Clients"
+          highlight="Testimonial"
           description="Trusted by businesses, educational institutes, and organizations across Chhattisgarh for dependable software and security delivery."
           light
           showDivider={false}
@@ -37,37 +42,55 @@ export function TestimonialsSection() {
             return (
               <article
                 key={item.id}
-                className={`flex h-full flex-col items-center bg-white p-7 text-center transition-shadow duration-200 ${
+                onClick={() => setHighlightedIndex(index)}
+                className={`relative flex h-full cursor-pointer flex-col items-center rounded-2xl border bg-white p-8 text-center transition-all duration-300 ${
                   isHighlighted
-                    ? "shadow-2xl ring-2 ring-brand-orange"
-                    : "shadow-lg"
+                    ? "border-brand-orange shadow-2xl ring-2 ring-brand-orange/70"
+                    : "border-white/20 shadow-lg hover:border-brand-orange/50 hover:shadow-xl"
                 }`}
               >
-                <div className="mb-5 overflow-hidden rounded-full border-4 border-neutral-100 shadow-sm">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-6 top-4 font-serif text-6xl leading-none text-brand-blue/10"
+                >
+                  &ldquo;
+                </span>
+
+                <div
+                  className={`mb-5 overflow-hidden rounded-full p-1 transition-colors ${
+                    isHighlighted
+                      ? "bg-gradient-to-tr from-brand-orange to-brand-blue"
+                      : "bg-slate-200"
+                  }`}
+                >
                   <Image
                     src={item.avatar}
                     alt={item.author}
                     width={96}
                     height={96}
-                    className="h-24 w-24 object-cover"
+                    className="h-20 w-20 rounded-full border-2 border-white object-cover"
                   />
                 </div>
-                <p className="mb-5 text-sm leading-relaxed text-neutral-600">
+
+                <p className="mb-6 text-sm leading-relaxed text-slate-600">
                   &ldquo;{item.quote}&rdquo;
                 </p>
-                <h3 className="mt-auto text-base font-bold text-brand-blue">
-                  {item.author}
-                </h3>
-                <p className="text-xs font-medium uppercase tracking-wide text-neutral-500">
-                  {item.role}
-                </p>
+
+                <div className="mt-auto border-t border-slate-100 pt-4 w-full">
+                  <h3 className="text-[15.5px] font-extrabold text-brand-navy">
+                    {item.author}
+                  </h3>
+                  <p className="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-brand-blue">
+                    {item.role}
+                  </p>
+                </div>
               </article>
             );
           })}
         </div>
 
         <div
-          className="mt-8 flex justify-center gap-2"
+          className="mt-9 flex justify-center gap-2"
           role="tablist"
           aria-label="Highlight testimonial"
         >
@@ -79,8 +102,10 @@ export function TestimonialsSection() {
               aria-selected={index === highlightedIndex}
               aria-label={`Highlight testimonial ${index + 1}`}
               onClick={() => setHighlightedIndex(index)}
-              className={`h-3 w-3 cursor-pointer rounded-full border border-white transition-colors ${
-                index === highlightedIndex ? "bg-brand-orange" : "bg-transparent hover:bg-white/40"
+              className={`h-2.5 cursor-pointer rounded-full transition-all duration-300 ${
+                index === highlightedIndex
+                  ? "w-8 bg-brand-orange"
+                  : "w-2.5 bg-white/45 hover:bg-white/80"
               }`}
             />
           ))}

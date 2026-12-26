@@ -33,13 +33,13 @@ export default function TestimonialsPage() {
           <div className="mt-6 flex flex-wrap justify-center gap-4">
             <Link
               href="/contact"
-              className="bg-brand-orange px-6 py-3 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-brand-orange-hover"
+              className="rounded-full bg-gradient-to-r from-brand-orange to-brand-orange-hover px-7 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md sm:text-[13px]"
             >
               Contact Us
             </Link>
             <Link
               href="/portfolio"
-              className="border border-brand-blue px-6 py-3 text-sm font-semibold uppercase tracking-wide text-brand-blue transition-colors hover:bg-brand-blue hover:text-white"
+              className="rounded-full border border-brand-blue/30 bg-white px-7 py-3 text-xs font-bold uppercase tracking-wider text-brand-navy shadow-xs transition-all hover:border-brand-blue hover:bg-brand-blue hover:text-white sm:text-[13px]"
             >
               View Portfolio
             </Link>

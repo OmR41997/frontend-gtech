@@ -4,7 +4,7 @@ import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { ClientsStrip } from "@/features/home/components/ClientsStrip";
-import { DoubleAngleRightIcon } from "@/components/shared/Icons";
+import { DownloadIcon } from "@/components/shared/Icons";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { UTILITY_DOWNLOADS } from "@/constants/pages";
 import { SITE_INFO } from "@/constants/site";
@@ -35,7 +35,7 @@ export default function UtilityPage() {
             {UTILITY_DOWNLOADS.map((utility) => (
               <article
                 key={utility.id}
-                className="flex h-full flex-col overflow-hidden border-2 border-neutral-200 bg-white shadow-sm transition-shadow hover:shadow-md"
+                className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/30 hover:shadow-xl"
               >
                 <div className="aspect-[500/642] w-full overflow-hidden bg-neutral-100">
                   <Image
@@ -59,8 +59,8 @@ export default function UtilityPage() {
                     href={utility.href}
                     className="mt-4 inline-flex w-full items-center justify-center gap-1.5 bg-brand-blue px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-white transition-colors hover:bg-brand-orange"
                   >
+                    <DownloadIcon className="h-4 w-4" />
                     Request Link
-                    <DoubleAngleRightIcon className="h-3 w-3" />
                   </Link>
                 </div>
               </article>

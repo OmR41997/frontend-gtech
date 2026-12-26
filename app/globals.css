@@ -2,18 +2,18 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #222222;
+  --foreground: #14222c;
   --brand-blue: #1672b5;
   --brand-blue-alt: #157eca;
-  --brand-blue-deep: #105a90;
+  --brand-blue-deep: #0f568a;
   --brand-orange: #f36438;
   --brand-orange-hover: #df5226;
   --brand-navy: #062b3b;
-  --surface-light: #f7f7f7;
-  --surface-silver: #f1f1f1;
-  --surface-muted: #dddddd;
-  --footer-dark: #111111;
-  --footer-darker: #222222;
+  --surface-light: #f6f9fc;
+  --surface-silver: #eef3f8;
+  --surface-muted: #e6edf4;
+  --footer-dark: #071923;
+  --footer-darker: #041017;
 }
 
 @theme inline {
@@ -54,6 +54,11 @@ html {
   }
 }
 
+::selection {
+  background: var(--brand-blue);
+  color: #ffffff;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -91,6 +96,33 @@ h6 {
       padding-inline: 2rem;
     }
   }
+
+  .bg-brand-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .bg-surface-dots {
+    background-image: radial-gradient(rgba(22, 114, 181, 0.09) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .marquee-fade-mask {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 6%,
+      black 94%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 6%,
+      black 94%,
+      transparent 100%
+    );
+  }
 }
 
 @keyframes marquee {
@@ -103,7 +135,7 @@ h6 {
 }
 
 .animate-clients-marquee {
-  animation: marquee 28s linear infinite;
+  animation: marquee 30s linear infinite;
 }
 
 .animate-clients-marquee:hover {

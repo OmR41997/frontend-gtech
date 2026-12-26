@@ -43,7 +43,7 @@ export default function CareerPage() {
                 {JOB_OPENINGS.map((job) => (
                   <li
                     key={job.id}
-                    className="border-l-4 border-brand-blue bg-white p-5 shadow-sm"
+                    className="rounded-2xl border border-slate-200/80 border-l-4 border-l-brand-blue bg-white p-5 shadow-xs transition-shadow hover:shadow-md"
                   >
                     <h3 className="text-base font-bold text-brand-blue">
                       {job.title}

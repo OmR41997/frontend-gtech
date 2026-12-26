@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { ClientsStrip } from "@/features/home/components/ClientsStrip";
+import { CheckIcon } from "@/components/shared/Icons";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { INDUSTRIES } from "@/constants/pages";
 import { SITE_INFO } from "@/constants/site";
@@ -34,7 +35,7 @@ export default function IndustriesPage() {
                 <article
                   key={industry.id}
                   id={industry.id}
-                  className="grid scroll-mt-24 grid-cols-1 items-center gap-8 border border-neutral-200 bg-surface-light p-6 md:grid-cols-12 md:p-8"
+                  className="grid scroll-mt-24 grid-cols-1 items-center gap-8 rounded-2xl border border-slate-200/80 bg-surface-light p-6 shadow-xs transition-shadow hover:shadow-md md:grid-cols-12 md:p-8"
                 >
                   <div
                     className={`md:col-span-5 ${
@@ -66,10 +67,9 @@ export default function IndustriesPage() {
                     <ul className="mt-4 space-y-2 text-sm text-neutral-800">
                       {industry.solutions.map((solution) => (
                         <li key={solution} className="flex items-start gap-2.5">
-                          <span
-                            className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-orange"
-                            aria-hidden="true"
-                          />
+                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue">
+                            <CheckIcon className="h-3 w-3" />
+                          </span>
                           <span>{solution}</span>
                         </li>
                       ))}

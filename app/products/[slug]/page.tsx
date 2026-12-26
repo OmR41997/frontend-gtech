@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { ClientsStrip } from "@/features/home/components/ClientsStrip";
+import { CheckIcon } from "@/components/shared/Icons";
 import {
   HARDWARE_CATALOG,
   PRODUCT_DETAILS,
@@ -62,7 +63,7 @@ export default async function ProductDetailPage({
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
             {/* Main Content */}
             <div className="lg:col-span-9">
-              <div className="overflow-hidden border border-neutral-200 bg-surface-light p-3">
+              <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-surface-light p-4 shadow-xs">
                 <Image
                   src={product.image}
                   alt={product.name}
@@ -91,10 +92,9 @@ export default async function ProductDetailPage({
                 <ul className="mt-3 space-y-2 text-sm text-neutral-800">
                   {product.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-2.5">
-                      <span
-                        className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-orange"
-                        aria-hidden="true"
-                      />
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue">
+                        <CheckIcon className="h-3 w-3" />
+                      </span>
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -168,7 +168,7 @@ export default async function ProductDetailPage({
 
             {/* Sidebar */}
             <aside className="lg:sticky lg:top-20 lg:col-span-3">
-              <div className="border border-neutral-200 bg-surface-light p-5">
+              <div className="rounded-2xl border border-slate-200/80 bg-surface-light p-5 shadow-xs">
                 <h3 className="mb-3 border-b-2 border-brand-blue pb-2 text-sm font-bold uppercase tracking-wide text-neutral-900">
                   {product.category === "software"
                     ? "Software Products"

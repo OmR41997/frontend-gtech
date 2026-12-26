@@ -19,10 +19,10 @@ export function SectionHeading({
   showDivider = true,
 }: SectionHeadingProps) {
   return (
-    <div className="mx-auto mb-10 max-w-2xl text-center">
+    <div className="mx-auto mb-12 max-w-2xl text-center">
       <h2
-        className={`text-2xl font-bold uppercase tracking-wide sm:text-3xl ${
-          light ? "text-white" : "text-neutral-900"
+        className={`text-3xl font-extrabold tracking-tight sm:text-[34px] ${
+          light ? "text-white" : "text-brand-navy"
         }`}
       >
         {prefix}{" "}
@@ -33,21 +33,39 @@ export function SectionHeading({
         ) : null}
         {suffix ? ` ${suffix}` : null}
       </h2>
+
       {showDivider ? (
-        <div className="my-3 flex justify-center">
+        <div className="my-3.5 flex items-center justify-center gap-3">
+          <span
+            className={`h-px w-10 ${
+              light
+                ? "bg-gradient-to-r from-transparent to-white/40"
+                : "bg-gradient-to-r from-transparent to-brand-blue/35"
+            }`}
+            aria-hidden="true"
+          />
           <Image
             src={SITE_INFO.titleIconPath}
             alt=""
             width={66}
             height={20}
-            className="h-5 w-[66px]"
+            className="h-4 w-auto opacity-90"
+            aria-hidden="true"
+          />
+          <span
+            className={`h-px w-10 ${
+              light
+                ? "bg-gradient-to-l from-transparent to-white/40"
+                : "bg-gradient-to-l from-transparent to-brand-blue/35"
+            }`}
             aria-hidden="true"
           />
         </div>
       ) : null}
+
       <p
-        className={`mt-2 text-sm leading-relaxed sm:text-[15px] ${
-          light ? "text-white/90" : "text-neutral-600"
+        className={`mt-2 text-sm leading-relaxed sm:text-[15.5px] ${
+          light ? "text-white/85" : "text-slate-600"
         }`}
       >
         {description}

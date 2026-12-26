@@ -48,7 +48,7 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="border-l-4 border-brand-blue bg-white p-6 shadow-sm"
+        className="rounded-2xl border-l-4 border-brand-blue bg-white p-6 shadow-md"
       >
         <h4 className="text-lg font-bold text-brand-blue">
           Thank you, {values.name}!
@@ -109,7 +109,7 @@ export function ContactForm() {
             value={values.name}
             onChange={(e) => setValues({ ...values, name: e.target.value })}
             placeholder="Enter Name"
-            className="w-full border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 focus:border-brand-blue focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-brand-navy transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
           />
         </div>
 
@@ -128,7 +128,7 @@ export function ContactForm() {
             value={values.email}
             onChange={(e) => setValues({ ...values, email: e.target.value })}
             placeholder="Enter Email"
-            className="w-full border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 focus:border-brand-blue focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-brand-navy transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
           />
         </div>
       </div>
@@ -148,7 +148,7 @@ export function ContactForm() {
             value={values.phone}
             onChange={(e) => setValues({ ...values, phone: e.target.value })}
             placeholder="Enter Phone"
-            className="w-full border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 focus:border-brand-blue focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-brand-navy transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
           />
         </div>
 
@@ -167,7 +167,7 @@ export function ContactForm() {
             value={values.address}
             onChange={(e) => setValues({ ...values, address: e.target.value })}
             placeholder="Enter Address"
-            className="w-full border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 focus:border-brand-blue focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-brand-navy transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
           />
         </div>
       </div>
@@ -193,14 +193,14 @@ export function ContactForm() {
       <div className="flex flex-wrap gap-3">
         <button
           type="submit"
-          className="cursor-pointer bg-brand-blue px-6 py-2.5 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-brand-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+          className="cursor-pointer rounded-full bg-gradient-to-r from-brand-navy to-brand-blue px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:from-brand-orange hover:to-brand-orange-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:text-[13px]"
         >
           Send Your Message
         </button>
         <button
           type="button"
           onClick={handleReset}
-          className="cursor-pointer border border-neutral-300 bg-white px-5 py-2.5 text-sm font-semibold text-neutral-700 transition-colors hover:border-neutral-500"
+          className="cursor-pointer rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-700 transition-colors hover:border-brand-navy hover:text-brand-navy sm:text-[13px]"
         >
           Reset
         </button>

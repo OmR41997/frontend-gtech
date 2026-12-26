@@ -152,11 +152,7 @@ export function HeaderNav() {
                               key={column.heading}
                               className="px-5 first:pl-0 last:pr-0"
                             >
-                              <p className="mb-3 flex items-center gap-2 border-b border-white/15 pb-2 text-xs font-bold uppercase tracking-wider text-brand-orange">
-                                <span
-                                  className="h-1.5 w-1.5 rounded-full bg-brand-orange"
-                                  aria-hidden="true"
-                                />
+                              <p className="mb-3 border-b border-white/15 pb-2 text-xs font-bold uppercase tracking-wider text-brand-orange">
                                 {column.heading}
                               </p>
                               <ul className="space-y-0.5">

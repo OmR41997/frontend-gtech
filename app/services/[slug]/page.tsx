@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { ClientsStrip } from "@/features/home/components/ClientsStrip";
+import { CheckIcon } from "@/components/shared/Icons";
 import { SERVICE_DETAILS, getServiceBySlug } from "@/constants/services";
 import { SITE_INFO } from "@/constants/site";
 
@@ -108,10 +109,9 @@ export default async function ServiceDetailPage({
                         <ul className="mt-4 space-y-2 text-sm text-neutral-800">
                           {section.bullets.map((bullet) => (
                             <li key={bullet} className="flex items-start gap-2.5">
-                              <span
-                                className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-orange"
-                                aria-hidden="true"
-                              />
+                              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue">
+                                <CheckIcon className="h-3 w-3" />
+                              </span>
                               <span>{bullet}</span>
                             </li>
                           ))}
@@ -144,7 +144,7 @@ export default async function ServiceDetailPage({
 
             {/* Sidebar */}
             <aside className="lg:sticky lg:top-20 lg:col-span-3">
-              <div className="border border-neutral-200 bg-surface-light p-5">
+              <div className="rounded-2xl border border-slate-200/80 bg-surface-light p-5 shadow-xs">
                 <h3 className="mb-3 border-b-2 border-brand-blue pb-2 text-sm font-bold uppercase tracking-wide text-neutral-900">
                   All Services
                 </h3>
@@ -169,7 +169,7 @@ export default async function ServiceDetailPage({
                 </ul>
               </div>
 
-              <div className="mt-6 bg-brand-navy p-5 text-white">
+              <div className="mt-6 rounded-2xl bg-gradient-to-br from-brand-navy to-brand-blue p-6 text-white shadow-md">
                 <h3 className="text-sm font-bold uppercase tracking-wide">
                   Need Assistance?
                 </h3>

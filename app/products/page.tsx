@@ -4,7 +4,7 @@ import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { ClientsStrip } from "@/features/home/components/ClientsStrip";
-import { DoubleAngleRightIcon } from "@/components/shared/Icons";
+import { ArrowRightIcon } from "@/components/shared/Icons";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { HARDWARE_CATALOG, SOFTWARE_CATALOG } from "@/constants/products";
 import { SITE_INFO } from "@/constants/site";
@@ -33,7 +33,7 @@ export default function ProductsPage() {
             {SOFTWARE_CATALOG.map((product) => (
               <article
                 key={product.slug}
-                className="group flex h-full flex-col overflow-hidden border border-neutral-200 bg-white shadow-sm transition-shadow hover:shadow-md"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/30 hover:shadow-xl hover:shadow-brand-navy/10"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden bg-neutral-100">
                   <Image
@@ -63,7 +63,7 @@ export default function ProductsPage() {
                     className="mt-4 inline-flex w-full items-center justify-center gap-1.5 bg-brand-blue px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-orange"
                   >
                     View Details
-                    <DoubleAngleRightIcon className="h-3 w-3" />
+                    <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                   </Link>
                 </div>
               </article>
@@ -85,7 +85,7 @@ export default function ProductsPage() {
             {HARDWARE_CATALOG.map((product) => (
               <article
                 key={product.slug}
-                className="group flex h-full flex-col overflow-hidden bg-white shadow-sm transition-shadow hover:shadow-md"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/30 hover:shadow-xl hover:shadow-brand-navy/10"
               >
                 <div className="aspect-square w-full overflow-hidden bg-neutral-100">
                   <Image
@@ -110,7 +110,7 @@ export default function ProductsPage() {
                     className="mt-3 inline-flex items-center justify-center gap-1 text-xs font-semibold text-brand-blue hover:text-brand-orange"
                   >
                     View Specifications
-                    <DoubleAngleRightIcon className="h-3 w-3" />
+                    <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                   </Link>
                 </div>
               </article>

@@ -44,7 +44,7 @@ export default function AboutUsPage() {
               </p>
 
               <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
-                <div className="border-l-4 border-brand-blue bg-surface-light p-5">
+                <div className="rounded-2xl border border-slate-200/80 border-l-4 border-l-brand-blue bg-surface-light p-6 shadow-xs">
                   <h3 className="text-base font-bold uppercase text-brand-blue">
                     Our Vision
                   </h3>
@@ -54,7 +54,7 @@ export default function AboutUsPage() {
                     preferred business solution provider.
                   </p>
                 </div>
-                <div className="border-l-4 border-brand-orange bg-surface-light p-5">
+                <div className="rounded-2xl border border-slate-200/80 border-l-4 border-l-brand-orange bg-surface-light p-6 shadow-xs">
                   <h3 className="text-base font-bold uppercase text-brand-orange">
                     Our Mission
                   </h3>
@@ -87,7 +87,7 @@ export default function AboutUsPage() {
               {PROCESS_STEPS.map((step) => (
                 <div
                   key={step.id}
-                  className="flex h-full flex-col items-center border border-neutral-200 bg-surface-light p-6 text-center"
+                  className="flex h-full flex-col items-center rounded-2xl border border-slate-200/80 bg-surface-light p-6 text-center shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-blue/30 hover:shadow-md"
                 >
                   <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-brand-blue p-2.5">
                     <Image
@@ -110,7 +110,7 @@ export default function AboutUsPage() {
             <div className="mt-10 text-center">
               <Link
                 href="/contact"
-                className="inline-block bg-brand-orange px-6 py-3 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-brand-orange-hover"
+                className="inline-block rounded-full bg-gradient-to-r from-brand-orange to-brand-orange-hover px-7 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md sm:text-[13px]"
               >
                 Start a Project With Us
               </Link>
