@@ -195,7 +195,7 @@ export function CareerForm() {
         </label>
         <textarea
           id="career-message"
-          rows={4}
+          rows={5}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell us briefly about your experience"
