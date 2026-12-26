@@ -1,0 +1,54 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { PageShell } from "@/components/layout/PageShell";
+import { PageBanner } from "@/components/layout/PageBanner";
+import { ClientsStrip } from "@/features/home/components/ClientsStrip";
+import { SectionHeading } from "@/components/shared/SectionHeading";
+import { CLIENT_LOGOS } from "@/constants/home";
+import { SITE_INFO } from "@/constants/site";
+
+export const metadata: Metadata = {
+  title: `Our Clientele | ${SITE_INFO.name}`,
+  description:
+    "Organizations, brands, and partners who trust Gtech It World for software, web, and security solutions.",
+};
+
+export default function ClientsPage() {
+  return (
+    <PageShell>
+      <PageBanner
+        title="Our Clientele"
+        breadcrumbs={[{ label: "Our Clientele" }]}
+      />
+
+      <section className="bg-surface-silver py-16">
+        <div className="site-container">
+          <SectionHeading
+            prefix="Our Valuable"
+            highlight="Clients"
+            description="Our quality and service have helped us build sustaining and rewarding relationships with our esteemed clientele. Some of our partners include:"
+          />
+
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-5">
+            {CLIENT_LOGOS.map((client) => (
+              <div
+                key={client.id}
+                className="flex aspect-[5/3] items-center justify-center border border-neutral-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
+              >
+                <Image
+                  src={client.image}
+                  alt={client.name}
+                  width={200}
+                  height={120}
+                  className="h-full w-full object-contain"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ClientsStrip />
+    </PageShell>
+  );
+}
