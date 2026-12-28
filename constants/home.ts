@@ -11,55 +11,56 @@ import type {
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
-    id: "effective-website",
-    image: "/assets/images/bg/bg11.jpg",
-    imageAlt: "Gtech It World software development lifecycle diagram",
-    titlePrefix: "We Make an Effective",
-    titleHighlight: "Website with",
-    titleSuffix: "an impact.",
+    id: "custom-software",
+    image: "/assets/images/hero/hero-software.jpg",
+    imageAlt:
+      "Software engineers collaborating at dual widescreen monitors in a modern office",
+    titlePrefix: "Software Built Around",
+    titleHighlight: "Your Business",
     subtitle:
-      "We devote special care on design & coding so that visitors have a seamless experience when browsing on desktop, iPad, and smartphones.",
+      "Custom software solutions designed to simplify operations and support business growth.",
     align: "left",
-    theme: "light",
-    cta: { label: "Explore Services", href: "/services" },
-  },
-  {
-    id: "security-products",
-    image: "/assets/images/bg/bg7.jpg",
-    imageAlt: "Biometric machines, CCTV cameras, power supply, and video door phones",
-    titlePrefix: "We Provide all kinds of",
-    titleHighlight: "Security",
-    titleSuffix: "Products.",
-    subtitle:
-      "We always provide our best services for our clients and always try to achieve our client's trust and satisfaction.",
-    align: "center",
     theme: "dark",
-    cta: { label: "View Security Range", href: "/products#hardware" },
+    cta: { label: "Explore Software Solutions", href: "/products#software" },
   },
   {
-    id: "software-provider",
-    image: "/assets/images/bg/bg10.jpg",
-    imageAlt: "Gtech It World software product suite overview",
-    titlePrefix: "Excellent Software",
-    titleHighlight: "Product",
-    titleSuffix: "Provider",
+    id: "web-development",
+    image: "/assets/images/hero/hero-web.jpg",
+    imageAlt:
+      "Modern laptop displaying a responsive website layout on an oak desk",
+    titlePrefix: "Web Experiences That Work",
+    titleHighlight: "for Your Business",
     subtitle:
-      "We provide high-quality software development products that accelerate the growth of your business with lasting reliability.",
-    align: "right",
+      "Modern, responsive websites designed for performance, usability, and business growth.",
+    align: "left",
     theme: "dark",
-    cta: { label: "Read More", href: "/products" },
+    cta: { label: "Explore Web Development", href: "/services/web-development" },
   },
   {
-    id: "domain-hosting-seo",
-    image: "/assets/images/bg/bg5.jpg",
-    imageAlt: "Domain registration, web hosting server, and SEO optimization diagram",
-    titlePrefix: "Domain & Hosting + SEO",
-    titleHighlight: "at Reliable Rates",
+    id: "mobile-development",
+    image: "/assets/images/hero/hero-mobile.jpg",
+    imageAlt:
+      "Smartphone presenting a clean mobile application interface on a dark desk",
+    titlePrefix: "Powerful Mobile Apps",
+    titleHighlight: "for Modern Businesses",
     subtitle:
-      "Fast, secure, and reliable hosting that grows with your business & enhances its compatibility in minimum time.",
-    align: "center",
-    theme: "light",
-    cta: { label: "Get in Touch", href: "/contact" },
+      "Intuitive mobile applications designed to connect businesses with their customers.",
+    align: "left",
+    theme: "dark",
+    cta: { label: "Explore Mobile Solutions", href: "/services/mobile-development" },
+  },
+  {
+    id: "security-solutions",
+    image: "/assets/images/hero/hero-security.jpg",
+    imageAlt:
+      "Commercial office corridor equipped with mounted dome and bullet CCTV cameras",
+    titlePrefix: "Reliable Security",
+    titleHighlight: "for What Matters Most",
+    subtitle:
+      "Professional surveillance and security solutions for businesses and institutions.",
+    align: "left",
+    theme: "dark",
+    cta: { label: "Explore Security Solutions", href: "/products#hardware" },
   },
 ];
 
@@ -98,7 +99,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
 ];
 
-export const ABOUT_HIGHLIGHT_IMAGE = "/assets/images/about/dc2.png";
+export const ABOUT_HIGHLIGHT_IMAGE = "/assets/images/about/agency-studio.jpg";
 
 export const SERVICES: ServiceItem[] = [
   {

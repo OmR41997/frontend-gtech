@@ -22,7 +22,7 @@ export function HeaderNav() {
 
   useEffect(() => {
     function handleScroll() {
-      setIsScrolled(window.scrollY > 110);
+      setIsScrolled(window.scrollY > 36);
     }
 
     handleScroll();
@@ -46,178 +46,182 @@ export function HeaderNav() {
 
   return (
     <div
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-        isScrolled
-          ? "border-b border-white/10 bg-brand-navy/95 shadow-[0_10px_30px_rgba(6,43,59,0.32)] backdrop-blur-md"
-          : "bg-brand-navy shadow-md"
+      className={`sticky top-0 z-50 w-full border-b border-border bg-white transition-shadow duration-200 ${
+        isScrolled ? "shadow-[0_4px_20px_rgba(27,36,46,0.08)]" : ""
       }`}
     >
-      {/* Subtle top brand gradient bar */}
-      <div
-        aria-hidden="true"
-        className={`h-[2px] w-full bg-gradient-to-r from-brand-blue via-brand-orange to-brand-blue transition-opacity duration-300 ${
-          isScrolled ? "opacity-100" : "opacity-60"
-        }`}
-      />
-
       <div className="site-container relative">
         <nav
           aria-label="Main navigation"
-          className="flex min-h-[54px] items-center justify-between gap-4"
+          className="flex h-[70px] items-center justify-between gap-4 lg:h-[78px]"
         >
-          {/* Mobile & Tablet Real Brand Logo + Menu Toggle */}
+          {/* Original Company Logo */}
           <Link
             href="/"
             aria-label={`${SITE_INFO.name} home`}
-            className="flex shrink-0 items-center py-2 lg:hidden"
+            className="flex shrink-0 items-center transition-opacity hover:opacity-90"
           >
             <Image
-              src={SITE_INFO.logoFooterPath}
+              src={SITE_INFO.logoPath}
               alt={SITE_INFO.name}
               width={350}
               height={80}
               preload
-              className="h-9 w-auto sm:h-10"
+              className="h-8 w-auto max-w-[185px] object-contain sm:h-10 sm:max-w-none lg:h-[46px]"
             />
           </Link>
 
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-label={
-              mobileOpen ? "Close navigation menu" : "Open navigation menu"
-            }
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange lg:hidden"
-          >
-            <span>{mobileOpen ? "Close" : "Menu"}</span>
-            {mobileOpen ? (
-              <CloseIcon className="h-4 w-4" />
-            ) : (
-              <MenuIcon className="h-4 w-4" />
-            )}
-          </button>
-
           {/* Desktop Navigation */}
-          <ul className="hidden flex-1 flex-nowrap items-center justify-between gap-0.5 lg:flex xl:justify-start xl:gap-1">
-            {MAIN_NAV_ITEMS.map((item) => {
-              const hasDropdown = Boolean(item.children?.length);
-              const hasMegaMenu = Boolean(item.megaMenu?.length);
-              const active = isActiveRoute(item.href);
+          <ul className="hidden flex-nowrap items-center gap-0.5 lg:flex">
+            {MAIN_NAV_ITEMS.filter((item) => item.href !== "/contact").map(
+              (item) => {
+                const hasDropdown = Boolean(item.children?.length);
+                const hasMegaMenu = Boolean(item.megaMenu?.length);
+                const active = isActiveRoute(item.href);
 
-              return (
-                <li
-                  key={item.label}
-                  className={`group shrink-0 py-1.5 ${
-                    hasMegaMenu ? "static" : "relative"
-                  }`}
-                >
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={`relative inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-2.5 text-[11.5px] font-semibold leading-none tracking-[0.01em] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange xl:px-3 xl:text-[13px] ${
-                      active
-                        ? "bg-white/10 text-white after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-[2.5px] after:rounded-full after:bg-brand-orange"
-                        : "text-white/90 hover:bg-white/10 hover:text-white"
+                return (
+                  <li
+                    key={item.label}
+                    className={`group shrink-0 py-3 ${
+                      hasMegaMenu ? "static" : "relative"
                     }`}
                   >
-                    {item.label}
-                    {hasDropdown || hasMegaMenu ? (
-                      <ChevronDownIcon className="h-3.5 w-3.5 shrink-0 opacity-75 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className={`relative inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-2 text-[13px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary xl:px-3 xl:text-[13.5px] ${
+                        active
+                          ? "font-semibold text-primary"
+                          : "text-text hover:bg-surface hover:text-primary"
+                      }`}
+                    >
+                      {item.label}
+                      {hasDropdown || hasMegaMenu ? (
+                        <ChevronDownIcon className="h-3.5 w-3.5 shrink-0 opacity-60 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />
+                      ) : null}
+                      {active ? (
+                        <span
+                          aria-hidden="true"
+                          className="absolute bottom-0.5 left-2.5 right-2.5 h-[2px] rounded-full bg-accent xl:left-3 xl:right-3"
+                        />
+                      ) : null}
+                    </Link>
+
+                    {/* Standard Dropdown */}
+                    {hasDropdown && item.children ? (
+                      <div className="invisible absolute left-0 top-full z-50 w-[268px] translate-y-1 opacity-0 transition-all duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                        <ul className="overflow-hidden rounded-xl border border-border bg-white p-1.5 shadow-[0_14px_38px_-10px_rgba(27,36,46,0.16)]">
+                          {item.children.map((child) => {
+                            const childActive = pathname === child.href;
+                            return (
+                              <li key={child.label}>
+                                <Link
+                                  href={child.href}
+                                  className={`block rounded-lg px-3.5 py-2.5 text-[13px] transition-colors ${
+                                    childActive
+                                      ? "bg-primary-tint font-semibold text-primary"
+                                      : "text-text hover:bg-surface hover:text-primary"
+                                  }`}
+                                >
+                                  {child.label}
+                                </Link>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
                     ) : null}
-                  </Link>
 
-                  {hasDropdown && item.children ? (
-                    <ul className="invisible absolute left-0 top-full z-50 min-w-[260px] translate-y-1.5 overflow-hidden rounded-b-xl border border-t-2 border-white/10 border-t-brand-orange bg-brand-navy/98 py-1.5 opacity-0 shadow-2xl backdrop-blur-md transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                      {item.children.map((child) => {
-                        const childActive = pathname === child.href;
-                        return (
-                          <li key={child.label}>
+                    {/* Products Mega Menu */}
+                    {hasMegaMenu && item.megaMenu ? (
+                      <div className="invisible absolute left-4 right-4 top-full z-50 translate-y-1 opacity-0 transition-all duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 sm:left-6 sm:right-6 lg:left-8 lg:right-8">
+                        <div className="max-h-[75vh] overflow-y-auto rounded-xl border border-border bg-white shadow-[0_20px_50px_-14px_rgba(27,36,46,0.18)]">
+                          <div className="grid grid-cols-3 divide-x divide-border p-6">
+                            {item.megaMenu.map((column) => (
+                              <div
+                                key={column.heading}
+                                className="px-6 first:pl-0 last:pr-0"
+                              >
+                                <p className="mb-3 border-b border-border pb-2 text-xs font-bold uppercase tracking-[0.08em] text-primary">
+                                  {column.heading}
+                                </p>
+                                <ul className="space-y-0.5">
+                                  {column.items.map((link) => {
+                                    const linkActive = pathname === link.href;
+                                    return (
+                                      <li key={link.label}>
+                                        <Link
+                                          href={link.href}
+                                          className={`block rounded-md px-2.5 py-1.5 text-[13px] transition-colors ${
+                                            linkActive
+                                              ? "bg-primary-tint font-semibold text-primary"
+                                              : "text-text-muted hover:bg-surface hover:text-primary"
+                                          }`}
+                                        >
+                                          {link.label}
+                                        </Link>
+                                      </li>
+                                    );
+                                  })}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div className="flex items-center justify-between border-t border-border bg-surface px-6 py-3.5">
+                            <span className="text-xs font-medium text-text-muted">
+                              16 Business Software Suites &amp; 8 Security &amp;
+                              IT Hardware Products
+                            </span>
                             <Link
-                              href={child.href}
-                              className={`flex items-center justify-between gap-2 px-4 py-2.5 text-[13px] transition-all duration-150 ${
-                                childActive
-                                  ? "bg-brand-blue/40 font-semibold text-white"
-                                  : "text-white/90 hover:bg-white/10 hover:pl-5 hover:text-brand-orange"
-                              }`}
+                              href="/products"
+                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition-colors hover:text-primary-hover"
                             >
-                              <span>{child.label}</span>
+                              Browse All Products
+                              <ArrowRightIcon className="h-3.5 w-3.5" />
                             </Link>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  ) : null}
-
-                  {hasMegaMenu && item.megaMenu ? (
-                    <div className="invisible absolute left-4 right-4 top-full z-50 translate-y-1.5 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 sm:left-6 sm:right-6 lg:left-8 lg:right-8">
-                      <div className="max-h-[75vh] overflow-y-auto rounded-b-xl border border-t-2 border-white/10 border-t-brand-orange bg-brand-navy/98 shadow-2xl backdrop-blur-md">
-                        <div className="grid grid-cols-3 divide-x divide-white/10 p-6">
-                          {item.megaMenu.map((column) => (
-                            <div
-                              key={column.heading}
-                              className="px-5 first:pl-0 last:pr-0"
-                            >
-                              <p className="mb-3 border-b border-white/15 pb-2 text-xs font-bold uppercase tracking-wider text-brand-orange">
-                                {column.heading}
-                              </p>
-                              <ul className="space-y-0.5">
-                                {column.items.map((link) => {
-                                  const linkActive = pathname === link.href;
-                                  return (
-                                    <li key={link.label}>
-                                      <Link
-                                        href={link.href}
-                                        className={`block rounded px-2 py-1.5 text-[13px] transition-all duration-150 ${
-                                          linkActive
-                                            ? "bg-brand-blue/40 font-semibold text-white"
-                                            : "text-white/90 hover:bg-white/10 hover:pl-3 hover:text-white"
-                                        }`}
-                                      >
-                                        {link.label}
-                                      </Link>
-                                    </li>
-                                  );
-                                })}
-                              </ul>
-                            </div>
-                          ))}
-                        </div>
-
-                        <div className="flex items-center justify-between border-t border-white/10 bg-white/5 px-6 py-3">
-                          <span className="text-xs text-white/80">
-                            16 ready-to-deploy Software Suites &amp; 8 Hardware
-                            Products
-                          </span>
-                          <Link
-                            href="/products"
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-orange transition-colors hover:text-white"
-                          >
-                            Browse All Products
-                            <ArrowRightIcon className="h-3.5 w-3.5" />
-                          </Link>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  ) : null}
-                </li>
-              );
-            })}
+                    ) : null}
+                  </li>
+                );
+              },
+            )}
           </ul>
 
-          {/* Right-side CTA button on wide screens to balance the bar */}
-          <Link
-            href="/contact"
-            className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-orange px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white shadow-sm transition-all duration-200 hover:bg-brand-orange-hover hover:shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white xl:inline-flex"
-          >
-            Get Quote
-            <ArrowRightIcon className="h-3.5 w-3.5" />
-          </Link>
+          {/* Right CTA & Mobile Menu Toggle */}
+          <div className="flex shrink-0 items-center gap-2.5">
+            <Link
+              href="/contact"
+              className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md bg-primary px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:inline-flex"
+            >
+              Contact Us
+              <ArrowRightIcon className="h-3.5 w-3.5" />
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-expanded={mobileOpen}
+              aria-label={
+                mobileOpen ? "Close navigation menu" : "Open navigation menu"
+              }
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-2 text-xs font-semibold text-secondary transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
+            >
+              <span>{mobileOpen ? "Close" : "Menu"}</span>
+              {mobileOpen ? (
+                <CloseIcon className="h-4 w-4" />
+              ) : (
+                <MenuIcon className="h-4 w-4" />
+              )}
+            </button>
+          </div>
         </nav>
 
         {/* Mobile Navigation Drawer */}
         {mobileOpen ? (
-          <div className="max-h-[calc(100dvh-60px)] overflow-y-auto border-t border-white/15 pb-4 pt-2 lg:hidden">
+          <div className="max-h-[calc(100dvh-110px)] overflow-y-auto border-t border-border pb-5 pt-3 lg:hidden">
             <ul className="space-y-1">
               {MAIN_NAV_ITEMS.map((item) => {
                 const subItems = item.children ?? [];
@@ -228,14 +232,16 @@ export function HeaderNav() {
                 const active = isActiveRoute(item.href);
 
                 return (
-                  <li key={item.label} className="rounded-md bg-white/[0.03]">
-                    <div className="flex items-center justify-between gap-2 px-2">
+                  <li key={item.label} className="rounded-lg bg-surface">
+                    <div className="flex items-center justify-between gap-2 px-3">
                       <Link
                         href={item.href}
                         onClick={closeMobileMenu}
                         aria-current={active ? "page" : undefined}
-                        className={`block flex-1 py-2.5 text-sm font-medium transition-colors hover:text-brand-orange ${
-                          active ? "font-semibold text-brand-orange" : "text-white"
+                        className={`block flex-1 py-2.5 text-sm font-medium transition-colors ${
+                          active
+                            ? "font-semibold text-primary"
+                            : "text-text hover:text-primary"
                         }`}
                       >
                         {item.label}
@@ -246,7 +252,7 @@ export function HeaderNav() {
                           onClick={() => toggleMobileSubmenu(item.label)}
                           aria-expanded={isExpanded}
                           aria-label={`Toggle ${item.label} submenu`}
-                          className="cursor-pointer rounded p-2 text-white/90 hover:bg-white/10 hover:text-brand-orange"
+                          className="cursor-pointer rounded-md p-2 text-text-muted hover:bg-surface-alt hover:text-secondary"
                         >
                           <ChevronDownIcon
                             className={`h-4 w-4 transition-transform duration-200 ${
@@ -258,13 +264,13 @@ export function HeaderNav() {
                     </div>
 
                     {isExpanded && subItems.length > 0 ? (
-                      <ul className="space-y-0.5 border-t border-white/10 px-4 py-2">
+                      <ul className="space-y-0.5 border-t border-border px-3 py-2">
                         {subItems.map((child) => (
                           <li key={child.label}>
                             <Link
                               href={child.href}
                               onClick={closeMobileMenu}
-                              className="block rounded px-2 py-1.5 text-xs text-white/85 hover:bg-white/10 hover:text-brand-orange"
+                              className="block rounded-md px-2.5 py-2 text-xs font-medium text-text-muted hover:bg-white hover:text-primary"
                             >
                               {child.label}
                             </Link>
@@ -274,19 +280,19 @@ export function HeaderNav() {
                     ) : null}
 
                     {isExpanded && megaColumns.length > 0 ? (
-                      <div className="space-y-3 border-t border-white/10 px-4 py-3">
+                      <div className="space-y-3 border-t border-border px-3 py-3">
                         {megaColumns.map((column) => (
                           <div key={column.heading}>
-                            <p className="mb-1 text-[11px] font-bold uppercase tracking-wider text-brand-orange">
+                            <p className="mb-1 px-2 text-[11px] font-bold uppercase tracking-wider text-primary">
                               {column.heading}
                             </p>
-                            <ul className="space-y-0.5 pl-2">
+                            <ul className="space-y-0.5">
                               {column.items.map((link) => (
                                 <li key={link.label}>
                                   <Link
                                     href={link.href}
                                     onClick={closeMobileMenu}
-                                    className="block rounded px-2 py-1 text-xs text-white/85 hover:bg-white/10 hover:text-brand-orange"
+                                    className="block rounded-md px-2.5 py-1.5 text-xs text-text-muted hover:bg-white hover:text-primary"
                                   >
                                     {link.label}
                                   </Link>
@@ -305,10 +311,10 @@ export function HeaderNav() {
             <Link
               href="/contact"
               onClick={closeMobileMenu}
-              className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-md bg-brand-orange px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-white hover:bg-brand-orange-hover"
+              className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-md bg-primary px-4 py-3 text-sm font-semibold text-white hover:bg-primary-hover"
             >
-              Get Quote
-              <ArrowRightIcon className="h-3.5 w-3.5" />
+              Contact Us
+              <ArrowRightIcon className="h-4 w-4" />
             </Link>
           </div>
         ) : null}

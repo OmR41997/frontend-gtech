@@ -1,127 +1,85 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
-import { TESTIMONIALS, TESTIMONIALS_BG_IMAGE } from "@/constants/home";
+import { TESTIMONIALS } from "@/constants/home";
+import { QuoteIcon } from "@/components/shared/Icons";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export function TestimonialsSection() {
-  const [highlightedIndex, setHighlightedIndex] = useState(1);
+  const [featured, ...supporting] = TESTIMONIALS;
 
   return (
-    <section
-      id="testimonials"
-      className="relative overflow-hidden py-20 lg:py-24"
-    >
-      <Image
-        src={TESTIMONIALS_BG_IMAGE}
-        alt=""
-        fill
-        sizes="100vw"
-        aria-hidden="true"
-        className="object-cover object-bottom"
-      />
-      <div
-        className="absolute inset-0 bg-gradient-to-br from-brand-navy/93 via-brand-blue/90 to-brand-blue-deep/93"
-        aria-hidden="true"
-      />
-      <div className="bg-brand-grid absolute inset-0 opacity-45" aria-hidden="true" />
-
-      <div className="site-container relative z-10">
+    <section id="testimonials" className="bg-white py-16 sm:py-20 lg:py-24">
+      <div className="site-container">
         <ScrollReveal variant="up">
           <SectionHeading
-            prefix="Clients"
-            highlight="Testimonial"
-            description="Trusted by businesses, educational institutes, and organizations across Chhattisgarh for dependable software and security delivery."
-            light
-            showDivider={false}
+            eyebrow="Client Feedback"
+            title="Client Testimonials"
+            description="What retail, education, and enterprise partners say about working with Gtech IT World."
           />
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {TESTIMONIALS.map((item, index) => {
-            const isHighlighted = index === highlightedIndex;
-            const spanLastOnTablet =
-              index === 2
-                ? "md:col-span-2 md:mx-auto md:w-full md:max-w-md lg:col-span-1 lg:max-w-none"
-                : "";
-            return (
-              <ScrollReveal
-                key={item.id}
-                variant="up"
-                delay={index * 80}
-                className={`h-full ${spanLastOnTablet}`}
-              >
-                <article
-                  onClick={() => setHighlightedIndex(index)}
-                className={`relative flex h-full cursor-pointer flex-col items-center rounded-2xl border bg-white p-8 text-center transition-all duration-300 ${
-                  isHighlighted
-                    ? "border-brand-orange shadow-2xl ring-2 ring-brand-orange/70"
-                    : "border-white/20 shadow-lg hover:border-brand-orange/50 hover:shadow-xl"
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-6 top-4 font-serif text-6xl leading-none text-brand-blue/10"
-                >
-                  &ldquo;
-                </span>
+        {/* Featured Editorial Quote + 2 Compact Supporting Quotes */}
+        <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+          <ScrollReveal variant="left" className="lg:col-span-7">
+            <article className="flex h-full flex-col justify-between rounded-xl border border-border border-l-4 border-l-primary bg-surface p-8 sm:p-10">
+              <div>
+                <QuoteIcon className="mb-5 h-9 w-9 text-primary/30" />
+                <blockquote className="text-lg font-medium leading-relaxed text-secondary sm:text-xl">
+                  &ldquo;{featured.quote}&rdquo;
+                </blockquote>
+              </div>
 
-                <div
-                  className={`mb-5 overflow-hidden rounded-full p-1 transition-colors ${
-                    isHighlighted
-                      ? "bg-gradient-to-tr from-brand-orange to-brand-blue"
-                      : "bg-slate-200"
-                  }`}
-                >
-                  <Image
-                    src={item.avatar}
-                    alt={item.author}
-                    width={96}
-                    height={96}
-                    className="h-20 w-20 rounded-full border-2 border-white object-cover"
-                  />
-                </div>
-
-                <p className="mb-6 text-sm leading-relaxed text-slate-600">
-                  &ldquo;{item.quote}&rdquo;
-                </p>
-
-                <div className="mt-auto border-t border-slate-100 pt-4 w-full">
-                  <h3 className="text-[15.5px] font-extrabold text-brand-navy">
-                    {item.author}
+              <div className="mt-8 flex items-center gap-4 border-t border-border pt-6">
+                <Image
+                  src={featured.avatar}
+                  alt={featured.author}
+                  width={52}
+                  height={52}
+                  className="h-13 w-13 rounded-full border border-border object-cover"
+                />
+                <div>
+                  <h3 className="text-base font-bold text-secondary">
+                    {featured.author}
                   </h3>
-                  <p className="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-brand-blue">
-                    {item.role}
+                  <p className="text-xs font-medium text-text-muted">
+                    {featured.role}
                   </p>
                 </div>
-              </article>
-              </ScrollReveal>
-            );
-          })}
-        </div>
+              </div>
+            </article>
+          </ScrollReveal>
 
-        <div
-          className="mt-9 flex justify-center gap-2"
-          role="tablist"
-          aria-label="Highlight testimonial"
-        >
-          {TESTIMONIALS.map((item, index) => (
-            <button
-              key={`dot-${item.id}`}
-              type="button"
-              role="tab"
-              aria-selected={index === highlightedIndex}
-              aria-label={`Highlight testimonial ${index + 1}`}
-              onClick={() => setHighlightedIndex(index)}
-              className={`h-2.5 cursor-pointer rounded-full transition-all duration-300 ${
-                index === highlightedIndex
-                  ? "w-8 bg-brand-orange"
-                  : "w-2.5 bg-white/45 hover:bg-white/80"
-              }`}
-            />
-          ))}
+          <div className="flex flex-col gap-6 lg:col-span-5">
+            {supporting.map((item, idx) => (
+              <ScrollReveal
+                key={item.id}
+                variant="right"
+                delay={idx * 70}
+                className="flex-1"
+              >
+                <article className="card-clean flex h-full flex-col justify-between p-6">
+                  <p className="text-sm leading-relaxed text-text-muted">
+                    &ldquo;{item.quote}&rdquo;
+                  </p>
+                  <div className="mt-5 flex items-center gap-3 border-t border-border pt-4">
+                    <Image
+                      src={item.avatar}
+                      alt={item.author}
+                      width={40}
+                      height={40}
+                      className="h-10 w-10 rounded-full border border-border object-cover"
+                    />
+                    <div>
+                      <h3 className="text-sm font-bold text-secondary">
+                        {item.author}
+                      </h3>
+                      <p className="text-xs text-text-muted">{item.role}</p>
+                    </div>
+                  </div>
+                </article>
+              </ScrollReveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>

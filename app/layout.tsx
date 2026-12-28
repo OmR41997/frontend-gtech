@@ -1,24 +1,17 @@
 import type { Metadata } from "next";
-import { Lato, Open_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
 import { SITE_INFO } from "@/constants/site";
 import "./globals.css";
 
-const openSans = Open_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-open-sans",
-  display: "swap",
-});
-
-const lato = Lato({
-  subsets: ["latin"],
-  weight: ["300", "400", "700", "900"],
-  variable: "--font-lato",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: `${SITE_INFO.name} | ${SITE_INFO.tagline}`,
+  title: `${SITE_INFO.name} | Software Development & IT Solutions`,
   description: SITE_INFO.description,
   keywords: [
     "Gtech It World",
@@ -42,9 +35,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${openSans.variable} ${lato.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="flex min-h-full flex-col bg-background font-sans text-text">
         {children}
       </body>
     </html>

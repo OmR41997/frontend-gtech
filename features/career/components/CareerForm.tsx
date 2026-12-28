@@ -52,7 +52,7 @@ export function CareerForm() {
         <button
           type="button"
           onClick={() => setSubmitted(false)}
-          className="mt-4 cursor-pointer bg-brand-orange px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-brand-orange-hover"
+          className="mt-4 cursor-pointer rounded-md bg-primary px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-hover"
         >
           Apply for Another Role
         </button>
@@ -199,13 +199,13 @@ export function CareerForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell us briefly about your experience"
-          className="w-full border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 focus:border-brand-blue focus:outline-none"
+          className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-brand-navy transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
         />
       </div>
 
       <button
         type="submit"
-        className="cursor-pointer rounded-full bg-gradient-to-r from-brand-navy to-brand-blue px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:from-brand-orange hover:to-brand-orange-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:text-[13px]"
+        className="cursor-pointer rounded-md bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         Submit Application
       </button>

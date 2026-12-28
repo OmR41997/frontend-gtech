@@ -19,6 +19,9 @@ const INITIAL_VALUES: FormValues = {
   message: "",
 };
 
+const INPUT_CLASS =
+  "w-full rounded-md border border-border bg-white px-3.5 py-2.5 text-sm text-secondary placeholder:text-text-muted/70 transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15 focus:outline-none";
+
 export function ContactForm() {
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [error, setError] = useState<string | null>(null);
@@ -26,8 +29,8 @@ export function ContactForm() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!values.name.trim() || !values.email.trim() || !values.address.trim()) {
-      setError("Please fill in your Name, Email, and Address.");
+    if (!values.name.trim() || !values.email.trim()) {
+      setError("Please enter your Name and Email address.");
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
@@ -48,24 +51,24 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="rounded-2xl border-l-4 border-brand-blue bg-white p-6 shadow-md"
+        className="rounded-md border border-border border-l-4 border-l-primary bg-primary-tint/50 p-5"
       >
-        <h4 className="text-lg font-bold text-brand-blue">
-          Thank you, {values.name}!
-        </h4>
-        <p className="mt-2 text-sm text-neutral-700">
-          Your inquiry has been validated on this page. Because no backend mail
-          endpoint is connected yet, please also reach us directly at{" "}
+        <h3 className="text-base font-bold text-secondary">
+          Thank you, {values.name}.
+        </h3>
+        <p className="mt-2 text-sm leading-relaxed text-text-muted">
+          Your inquiry details have been validated. Because no backend mail
+          endpoint is connected yet, please also email{" "}
           <a
             href={`mailto:${SITE_INFO.primaryEmail}`}
-            className="font-semibold text-brand-blue hover:underline"
+            className="font-semibold text-primary hover:underline"
           >
             {SITE_INFO.primaryEmail}
           </a>{" "}
           or call{" "}
           <a
             href={SITE_INFO.primaryPhoneHref}
-            className="font-semibold text-brand-blue hover:underline"
+            className="font-semibold text-primary hover:underline"
           >
             {SITE_INFO.primaryPhone}
           </a>
@@ -74,7 +77,7 @@ export function ContactForm() {
         <button
           type="button"
           onClick={handleReset}
-          className="mt-4 cursor-pointer bg-brand-orange px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-brand-orange-hover"
+          className="mt-4 cursor-pointer rounded-md bg-primary px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Send Another Inquiry
         </button>
@@ -83,11 +86,11 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+    <form onSubmit={handleSubmit} noValidate className="flex flex-1 flex-col space-y-4">
       {error ? (
         <div
           role="alert"
-          className="border-l-4 border-brand-orange bg-orange-50 px-4 py-3 text-sm text-neutral-900"
+          className="rounded-md border border-accent/25 border-l-4 border-l-accent bg-accent-tint px-4 py-3 text-sm font-medium text-secondary"
         >
           {error}
         </div>
@@ -97,38 +100,40 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-name"
-            className="mb-1 block text-xs font-semibold uppercase tracking-wide text-neutral-700"
+            className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-text-muted"
           >
-            Name <span className="text-brand-orange">*</span>
+            Name <span className="text-accent">*</span>
           </label>
           <input
             id="contact-name"
             name="name"
             type="text"
             required
+            autoComplete="name"
             value={values.name}
             onChange={(e) => setValues({ ...values, name: e.target.value })}
-            placeholder="Enter Name"
-            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-brand-navy transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
+            placeholder="Your full name"
+            className={INPUT_CLASS}
           />
         </div>
 
         <div>
           <label
             htmlFor="contact-email"
-            className="mb-1 block text-xs font-semibold uppercase tracking-wide text-neutral-700"
+            className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-text-muted"
           >
-            Email <span className="text-brand-orange">*</span>
+            Email <span className="text-accent">*</span>
           </label>
           <input
             id="contact-email"
             name="email"
             type="email"
             required
+            autoComplete="email"
             value={values.email}
             onChange={(e) => setValues({ ...values, email: e.target.value })}
-            placeholder="Enter Email"
-            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-brand-navy transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
+            placeholder="you@example.com"
+            className={INPUT_CLASS}
           />
         </div>
       </div>
@@ -137,7 +142,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-phone"
-            className="mb-1 block text-xs font-semibold uppercase tracking-wide text-neutral-700"
+            className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-text-muted"
           >
             Phone
           </label>
@@ -145,62 +150,66 @@ export function ContactForm() {
             id="contact-phone"
             name="phone"
             type="tel"
+            autoComplete="tel"
             value={values.phone}
             onChange={(e) => setValues({ ...values, phone: e.target.value })}
-            placeholder="Enter Phone"
-            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-brand-navy transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
+            placeholder="+91"
+            className={INPUT_CLASS}
           />
         </div>
 
         <div>
           <label
             htmlFor="contact-address"
-            className="mb-1 block text-xs font-semibold uppercase tracking-wide text-neutral-700"
+            className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-text-muted"
           >
-            Address <span className="text-brand-orange">*</span>
+            City / Address{" "}
+            <span className="font-normal normal-case tracking-normal text-text-muted/75">
+              (optional)
+            </span>
           </label>
           <input
             id="contact-address"
             name="address"
             type="text"
-            required
+            autoComplete="street-address"
             value={values.address}
             onChange={(e) => setValues({ ...values, address: e.target.value })}
-            placeholder="Enter Address"
-            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-brand-navy transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
+            placeholder="City or office address"
+            className={INPUT_CLASS}
           />
         </div>
       </div>
 
-      <div>
+      <div className="flex flex-1 flex-col">
         <label
           htmlFor="contact-message"
-          className="mb-1 block text-xs font-semibold uppercase tracking-wide text-neutral-700"
+          className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-text-muted"
         >
           Message
         </label>
         <textarea
           id="contact-message"
           name="message"
-          rows={5}
+          rows={4}
           value={values.message}
           onChange={(e) => setValues({ ...values, message: e.target.value })}
-          placeholder="Enter Message"
-          className="w-full border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 focus:border-brand-blue focus:outline-none"
+          placeholder="Tell us briefly about your project or inquiry"
+          className={`${INPUT_CLASS} min-h-[100px] flex-1 resize-y`}
         />
       </div>
 
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap items-center gap-3 pt-1">
         <button
           type="submit"
-          className="cursor-pointer rounded-full bg-gradient-to-r from-brand-navy to-brand-blue px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:from-brand-orange hover:to-brand-orange-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:text-[13px]"
+          className="cursor-pointer rounded-md bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Send Your Message
         </button>
         <button
           type="button"
           onClick={handleReset}
-          className="cursor-pointer rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-700 transition-colors hover:border-brand-navy hover:text-brand-navy sm:text-[13px]"
+          className="cursor-pointer rounded-md border border-border bg-white px-5 py-2.5 text-sm font-semibold text-secondary transition-colors hover:border-secondary hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
         >
           Reset
         </button>

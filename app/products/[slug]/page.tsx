@@ -6,7 +6,6 @@ import { notFound } from "next/navigation";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
-import { ClientsStrip } from "@/features/home/components/ClientsStrip";
 import { CheckIcon } from "@/components/shared/Icons";
 import {
   HARDWARE_CATALOG,
@@ -38,13 +37,13 @@ export async function generateMetadata({
 function ProductDetailSkeleton() {
   return (
     <>
-      <section className="bg-brand-navy py-16 sm:py-20">
+      <section className="bg-brand-navy py-10 sm:py-12 lg:py-14">
         <div className="site-container flex flex-col items-center gap-3">
           <div className="h-10 w-72 animate-pulse rounded-lg bg-white/15" />
           <div className="h-4 w-52 animate-pulse rounded bg-white/10" />
         </div>
       </section>
-      <section className="bg-white py-16">
+      <section className="bg-white py-10 sm:py-12 lg:py-16">
         <div className="site-container grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-9">
             <div className="h-[360px] w-full animate-pulse rounded-2xl bg-slate-100" />
@@ -88,7 +87,7 @@ async function ProductDetailContent({
         ]}
       />
 
-      <section className="bg-white py-16">
+      <section className="bg-white py-10 sm:py-12 lg:py-16">
         <div className="site-container">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
             {/* Main Content */}
@@ -106,7 +105,7 @@ async function ProductDetailContent({
               </ScrollReveal>
 
               <ScrollReveal variant="up" delay={100} className="mt-8">
-                <span className="inline-block bg-brand-blue/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand-blue">
+                <span className="inline-flex items-center rounded bg-primary-tint px-3 py-1 text-xs font-semibold text-primary">
                   {product.category === "software"
                     ? "Software Product"
                     : "Hardware Product"}
@@ -124,7 +123,7 @@ async function ProductDetailContent({
                 <ul className="mt-3 space-y-2 text-sm text-neutral-800">
                   {product.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-2.5">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-tint text-primary">
                         <CheckIcon className="h-3 w-3" />
                       </span>
                       <span>{feature}</span>
@@ -133,7 +132,7 @@ async function ProductDetailContent({
                 </ul>
 
                 {product.note ? (
-                  <div className="mt-6 border-l-4 border-brand-blue bg-surface-light p-4 text-sm text-neutral-700">
+                  <div className="mt-6 rounded-lg border border-border border-l-4 border-l-primary bg-primary-tint/60 p-4 text-sm text-text">
                     <strong className="text-neutral-900">Note:</strong>{" "}
                     {product.note}{" "}
                     {product.category === "software" ? (
@@ -156,9 +155,9 @@ async function ProductDetailContent({
                       {product.variants.map((variant) => (
                         <div
                           key={variant.name}
-                          className="border border-neutral-200 bg-surface-light p-5"
+                          className="card-surface p-5"
                         >
-                          <div className="mb-3 flex justify-center bg-white p-3">
+                          <div className="mb-3 flex justify-center rounded-xl bg-surface-light p-3">
                             <Image
                               src={variant.image}
                               alt={variant.name}
@@ -184,13 +183,13 @@ async function ProductDetailContent({
                 <div className="mt-8 flex flex-wrap gap-4 border-t border-neutral-200 pt-6">
                   <Link
                     href="/contact"
-                    className="rounded-full bg-gradient-to-r from-brand-orange to-brand-orange-hover px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md sm:text-[13px]"
+                    className="rounded-md bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
                   >
                     Enquire / Request Demo
                   </Link>
                   <Link
                     href="/products"
-                    className="rounded-full border border-brand-blue/30 bg-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-brand-navy shadow-xs transition-all hover:border-brand-blue hover:bg-brand-blue hover:text-white sm:text-[13px]"
+                    className="rounded-md border border-border bg-white px-6 py-2.5 text-sm font-semibold text-secondary transition-colors hover:border-primary hover:text-primary"
                   >
                     All Products
                   </Link>
@@ -246,7 +245,6 @@ export default function ProductDetailPage({
       <Suspense fallback={<ProductDetailSkeleton />}>
         <ProductDetailContent params={params} />
       </Suspense>
-      <ClientsStrip />
     </PageShell>
   );
 }

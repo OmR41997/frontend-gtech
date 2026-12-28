@@ -31,7 +31,7 @@ export default function SitemapPage() {
     <PageShell>
       <PageBanner title="Sitemap" breadcrumbs={[{ label: "Sitemap" }]} />
 
-      <section className="bg-white py-16">
+      <section className="bg-white py-10 sm:py-12 lg:py-16">
         <ScrollReveal variant="up" className="site-container">
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div>

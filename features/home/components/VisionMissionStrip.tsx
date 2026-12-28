@@ -3,7 +3,9 @@ import { SITE_INFO } from "@/constants/site";
 import {
   ArrowRightIcon,
   EyeIcon,
+  MailIcon,
   MapPinIcon,
+  PhoneIcon,
   TargetIcon,
 } from "@/components/shared/Icons";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
@@ -11,104 +13,103 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 export function VisionMissionStrip() {
   return (
     <section
-      id="contact"
+      id="mission"
       aria-label="Vision, Mission, and Contact"
-      className="relative z-20 bg-white pt-6 lg:-mt-16 lg:bg-transparent lg:pt-0 xl:-mt-20"
+      className="bg-secondary py-16 text-white sm:py-20"
     >
       <div className="site-container">
-        <div className="grid grid-cols-1 items-stretch overflow-hidden rounded-2xl border border-white/15 shadow-[0_24px_55px_rgba(6,43,59,0.18)] md:grid-cols-2 lg:grid-cols-3 lg:divide-x lg:divide-white/15">
-          {/* Our Vision */}
-          <ScrollReveal
-            variant="up"
-            delay={0}
-            className="h-full"
-          >
-            <div className="group/box flex h-full flex-col bg-gradient-to-br from-[#0f5b93] to-brand-blue-alt p-7 text-white transition-all duration-300 hover:brightness-[1.06] sm:p-8">
-              <span className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/20 transition-transform duration-300 group-hover/box:-translate-y-0.5 group-hover/box:scale-105">
-                <EyeIcon className="h-5 w-5" />
-              </span>
-              <h2 className="text-lg font-extrabold uppercase tracking-wider">
-                Our Vision
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-white/90">
-                Be the company that best understands their employees and
-                customers. We aim to deliver consistent value and build customer
-                loyalty to become the most preferred business solution provider.
-              </p>
-              <div className="mt-auto pt-6">
-                <Link
-                  href="/about-us"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-brand-orange px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-brand-orange-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  Read more
-                  <ArrowRightIcon className="h-3.5 w-3.5" />
-                </Link>
+        {/* Asymmetric 2-Panel Corporate Band */}
+        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+          <ScrollReveal variant="left" className="lg:col-span-7">
+            <p className="mb-2.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-white/80">
+              <span
+                aria-hidden="true"
+                className="inline-block h-[2px] w-5 rounded-full bg-accent"
+              />
+              Our Purpose
+            </p>
+            <h2 className="text-2xl font-bold tracking-[-0.02em] text-white sm:text-3xl">
+              Clear goals and dependable service
+            </h2>
+
+            <div className="mt-8 divide-y divide-white/15 border-y border-white/15">
+              <div className="flex items-start gap-4 py-6">
+                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-white/10 text-accent">
+                  <EyeIcon className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="text-base font-bold text-white">Our Vision</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+                    Be the company that best understands its employees and
+                    customers, delivering consistent value and earning lasting
+                    loyalty as a preferred business solution provider.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 py-6">
+                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-white/10 text-accent">
+                  <TargetIcon className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="text-base font-bold text-white">Our Mission</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+                    Plan, develop, and deliver quality IT services that help
+                    clients meet their business objectives through innovative,
+                    dependable customer support.
+                  </p>
+                </div>
               </div>
             </div>
           </ScrollReveal>
 
-          {/* Our Mission */}
-          <ScrollReveal
-            variant="up"
-            delay={120}
-            className="h-full"
-          >
-            <div className="group/box flex h-full flex-col bg-gradient-to-br from-brand-navy to-brand-blue p-7 text-white transition-all duration-300 hover:brightness-[1.08] sm:p-8">
-              <span className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/20 transition-transform duration-300 group-hover/box:-translate-y-0.5 group-hover/box:scale-105">
-                <TargetIcon className="h-5 w-5" />
-              </span>
-              <h2 className="text-lg font-extrabold uppercase tracking-wider">
-                Our Mission
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-white/90">
-                To plan, develop and deliver quality services for our customers so
-                that they can achieve their business objectives.
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-white/90">
-                To grow constantly and create an identity through innovative and
-                advanced customer service.
-              </p>
-            </div>
-          </ScrollReveal>
+          {/* Right Direct Contact Panel in exact Logo Blue (#1870B8) */}
+          <ScrollReveal variant="right" delay={80} className="lg:col-span-5">
+            <div className="flex h-full flex-col justify-between rounded-xl bg-primary p-7 sm:p-9">
+              <div>
+                <h3 className="text-xl font-bold text-white">
+                  Visit Our Bilaspur Office
+                </h3>
+                <p className="mt-2 text-sm text-white/85">
+                  Reach out directly for live software demos, project estimates,
+                  or security site inspections.
+                </p>
 
-          {/* Contact Us */}
-          <ScrollReveal
-            variant="up"
-            delay={240}
-            className="h-full md:col-span-2 lg:col-span-1"
-          >
-            <div className="group/box flex h-full flex-col bg-gradient-to-br from-[#0f5b93] to-brand-blue-alt p-6 text-white transition-all duration-300 hover:brightness-[1.06] sm:p-8">
-              <span className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/20 transition-transform duration-300 group-hover/box:-translate-y-0.5 group-hover/box:scale-105">
-                <MapPinIcon className="h-5 w-5" />
-              </span>
-              <h2 className="text-lg font-extrabold uppercase tracking-wider">
-                Contact Us
-              </h2>
-              <dl className="mt-3 space-y-2.5 text-sm text-white/90">
-                <div className="grid grid-cols-1 gap-0.5 border-b border-dashed border-white/20 pb-2.5 sm:grid-cols-[72px_1fr] sm:gap-2">
-                  <dt className="font-bold text-white">Address:</dt>
-                  <dd>{SITE_INFO.shortAddress}</dd>
-                </div>
-                <div className="grid grid-cols-1 gap-0.5 border-b border-dashed border-white/20 pb-2.5 sm:grid-cols-[72px_1fr] sm:gap-2">
-                  <dt className="font-bold text-white">Phone:</dt>
-                  <dd>
-                    <a href={SITE_INFO.primaryPhoneHref} className="hover:underline">
+                <ul className="mt-7 space-y-4 text-sm text-white">
+                  <li className="flex items-start gap-3">
+                    <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-white/85" />
+                    <span className="leading-relaxed">{SITE_INFO.address}</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <PhoneIcon className="mt-0.5 h-4 w-4 shrink-0 text-white/85" />
+                    <a
+                      href={SITE_INFO.primaryPhoneHref}
+                      className="font-medium hover:underline"
+                    >
                       {SITE_INFO.phones}
                     </a>
-                  </dd>
-                </div>
-                <div className="grid grid-cols-1 gap-0.5 sm:grid-cols-[72px_1fr] sm:gap-2">
-                  <dt className="font-bold text-white">Email:</dt>
-                  <dd className="break-all sm:break-normal">
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <MailIcon className="mt-0.5 h-4 w-4 shrink-0 text-white/85" />
                     <a
                       href={`mailto:${SITE_INFO.primaryEmail}`}
-                      className="hover:underline"
+                      className="break-all font-medium hover:underline sm:break-normal"
                     >
                       {SITE_INFO.primaryEmail}
                     </a>
-                  </dd>
-                </div>
-              </dl>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="mt-8 pt-6 border-t border-white/20">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-surface"
+                >
+                  Schedule a Consultation
+                  <ArrowRightIcon className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
           </ScrollReveal>
         </div>

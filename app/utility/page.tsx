@@ -3,10 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageBanner } from "@/components/layout/PageBanner";
-import { ScrollReveal } from "@/components/shared/ScrollReveal";
-import { ClientsStrip } from "@/features/home/components/ClientsStrip";
 import { DownloadIcon } from "@/components/shared/Icons";
-import { SectionHeading } from "@/components/shared/SectionHeading";
 import { UTILITY_DOWNLOADS } from "@/constants/pages";
 import { SITE_INFO } from "@/constants/site";
 
@@ -20,30 +17,20 @@ export default function UtilityPage() {
   return (
     <PageShell>
       <PageBanner
-        title="Download Utility Software"
+        title="Utility Software"
+        subtitle="Essential runtime libraries and remote support tools used alongside Gtech IT World desktop software products."
         breadcrumbs={[{ label: "Download Utility Software" }]}
       />
 
-      <section className="bg-surface-light py-16">
+      <section className="bg-surface py-10 sm:py-12 lg:py-16">
         <div className="site-container">
-          <ScrollReveal variant="up">
-            <SectionHeading
-              prefix="Download"
-              highlight="Utility Software"
-              description="Essential runtime libraries and remote support tools used alongside Gtech It World desktop software products."
-            />
-          </ScrollReveal>
-
           <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {UTILITY_DOWNLOADS.map((utility, index) => (
-              <ScrollReveal
+            {UTILITY_DOWNLOADS.map((utility) => (
+              <article
                 key={utility.id}
-                variant="up"
-                delay={(index % 4) * 65}
-                className="h-full"
+                className="card-clean card-clean-hover flex h-full flex-col overflow-hidden"
               >
-                <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/30 hover:shadow-xl">
-                <div className="aspect-[500/642] w-full overflow-hidden bg-neutral-100">
+                <div className="aspect-[500/642] w-full overflow-hidden border-b border-border bg-surface">
                   <Image
                     src={utility.image}
                     alt={utility.title}
@@ -54,29 +41,26 @@ export default function UtilityPage() {
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-5 text-center">
                   <div>
-                    <h2 className="text-base font-bold text-neutral-900">
+                    <h2 className="text-base font-bold text-secondary">
                       {utility.title}
                     </h2>
-                    <p className="mt-2 text-xs leading-relaxed text-neutral-600">
+                    <p className="mt-2 text-xs leading-relaxed text-text-muted">
                       {utility.description}
                     </p>
                   </div>
                   <Link
                     href={utility.href}
-                    className="mt-4 inline-flex w-full items-center justify-center gap-1.5 bg-brand-blue px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-white transition-colors hover:bg-brand-orange"
+                    className="mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-primary px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-primary-hover"
                   >
                     <DownloadIcon className="h-4 w-4" />
                     Request Link
                   </Link>
                 </div>
               </article>
-              </ScrollReveal>
             ))}
           </div>
         </div>
       </section>
-
-      <ClientsStrip />
     </PageShell>
   );
 }

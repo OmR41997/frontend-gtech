@@ -132,7 +132,7 @@ export const JOB_OPENINGS: JobOpening[] = [
 ];
 
 export const CONTACT_MAP_EMBED_URL =
-  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3697.3!2d82.1595925!3d22.0764732!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a280b179a7aaaab%3A0xc4286f60b8bd4990!2sGtech%20IT%20World%2C%20Bharti%20Nagar%2C%20Telipara%2C%20Chhattisgarh%20495001!5e0!3m2!1sen!2sin!4v1798269030940!5m2!1sen!2sin";
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7400!2d82.1595925!3d22.0764732!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a280b179a7aaaab%3A0xc4286f60b8bd4990!2sGtech%20IT%20World%2C%20Bharti%20Nagar%2C%20Telipara%2C%20Chhattisgarh%20495001!5e0!3m2!1sen!2sin!4v1798269030940!5m2!1sen!2sin";
 
 export const CONTACT_MAP_DIRECTIONS_URL =
   "https://www.google.com/maps/search/?api=1&query=Gtech+IT+World%2C+Bharti+Nagar%2C+Telipara%2C+Chhattisgarh+495001";

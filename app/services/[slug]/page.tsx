@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
-import { ClientsStrip } from "@/features/home/components/ClientsStrip";
 import { CheckIcon } from "@/components/shared/Icons";
 import { SERVICE_DETAILS, getServiceBySlug } from "@/constants/services";
 import { SITE_INFO } from "@/constants/site";
@@ -144,7 +143,7 @@ async function ServiceDetailContent({
                       <ul className="mt-4 grid grid-cols-1 gap-2 text-sm text-slate-800 sm:grid-cols-2">
                         {section.bullets.map((bullet) => (
                           <li key={bullet} className="flex items-start gap-2">
-                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue">
+                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-tint text-primary">
                               <CheckIcon className="h-3 w-3" />
                             </span>
                             <span>{bullet}</span>
@@ -171,7 +170,7 @@ async function ServiceDetailContent({
                     <ul className="grid grid-cols-1 gap-2.5 rounded-2xl border border-slate-200/80 bg-surface-light p-5 text-sm text-slate-800 sm:grid-cols-2 lg:grid-cols-3">
                       {section.bullets.map((bullet) => (
                         <li key={bullet} className="flex items-start gap-2.5">
-                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue">
+                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-tint text-primary">
                             <CheckIcon className="h-3 w-3" />
                           </span>
                           <span>{bullet}</span>
@@ -200,7 +199,6 @@ export default function ServiceDetailPage({
       <Suspense fallback={<ServiceDetailSkeleton />}>
         <ServiceDetailContent params={params} />
       </Suspense>
-      <ClientsStrip />
     </PageShell>
   );
 }

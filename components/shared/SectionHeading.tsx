@@ -1,71 +1,62 @@
-import Image from "next/image";
-import { SITE_INFO } from "@/constants/site";
-
 interface SectionHeadingProps {
-  prefix: string;
+  eyebrow?: string;
+  title?: string;
+  prefix?: string;
   highlight?: string;
   suffix?: string;
   description: string;
   light?: boolean;
-  showDivider?: boolean;
+  align?: "center" | "left";
+  className?: string;
 }
 
 export function SectionHeading({
+  eyebrow,
+  title,
   prefix,
   highlight,
   suffix,
   description,
   light = false,
-  showDivider = true,
+  align = "left",
+  className,
 }: SectionHeadingProps) {
-  return (
-    <div className="mx-auto mb-12 max-w-2xl text-center">
-      <h2
-        className={`text-3xl font-extrabold tracking-tight sm:text-[34px] ${
-          light ? "text-white" : "text-brand-navy"
-        }`}
-      >
-        {prefix}{" "}
-        {highlight ? (
-          <span className={light ? "text-brand-orange" : "text-brand-blue"}>
-            {highlight}
-          </span>
-        ) : null}
-        {suffix ? ` ${suffix}` : null}
-      </h2>
+  const isCenter = align === "center";
+  const resolvedTitle =
+    title ?? [prefix, highlight, suffix].filter(Boolean).join(" ");
+  const spacingClass = className ?? "mb-8 lg:mb-10";
 
-      {showDivider ? (
-        <div className="my-3.5 flex items-center justify-center gap-3">
+  return (
+    <div
+      className={`${spacingClass} ${
+        isCenter ? "mx-auto max-w-2xl text-center" : "max-w-2xl text-left"
+      }`}
+    >
+      {eyebrow ? (
+        <p
+          className={`mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] ${
+            isCenter ? "justify-center" : "justify-start"
+          } ${light ? "text-white/80" : "text-primary"}`}
+        >
           <span
-            className={`h-px w-10 ${
-              light
-                ? "bg-gradient-to-r from-transparent to-white/40"
-                : "bg-gradient-to-r from-transparent to-brand-blue/35"
-            }`}
             aria-hidden="true"
+            className="inline-block h-[2px] w-5 rounded-full bg-accent"
           />
-          <Image
-            src={SITE_INFO.titleIconPath}
-            alt=""
-            width={66}
-            height={20}
-            className="h-4 w-auto opacity-90"
-            aria-hidden="true"
-          />
-          <span
-            className={`h-px w-10 ${
-              light
-                ? "bg-gradient-to-l from-transparent to-white/40"
-                : "bg-gradient-to-l from-transparent to-brand-blue/35"
-            }`}
-            aria-hidden="true"
-          />
-        </div>
+          {eyebrow}
+        </p>
       ) : null}
 
+      <h2
+        className={`text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-3xl lg:text-[32px] ${
+          light ? "text-white" : "text-secondary"
+        }`}
+      >
+        {resolvedTitle}
+      </h2>
+
       <p
-        className={`mt-2 text-sm leading-relaxed sm:text-[15.5px] ${
-          light ? "text-white/85" : "text-slate-600"
+        className={`mt-2.5 text-sm leading-relaxed sm:text-[15px] ${
+          light ? "text-slate-300" : "text-text-muted"
         }`}
       >
         {description}

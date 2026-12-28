@@ -21,7 +21,15 @@ import {
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
-export function PortfolioSection() {
+interface PortfolioSectionProps {
+  variant?: "tinted" | "light" | "dark";
+  showHeading?: boolean;
+}
+
+export function PortfolioSection({
+  variant = "tinted",
+  showHeading = true,
+}: PortfolioSectionProps) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -52,11 +60,8 @@ export function PortfolioSection() {
       touchStartRef.current = null;
 
       if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
-        if (deltaX < 0) {
-          handleNext();
-        } else {
-          handlePrev();
-        }
+        if (deltaX < 0) handleNext();
+        else handlePrev();
       }
     },
     [handleNext, handlePrev],
@@ -66,13 +71,9 @@ export function PortfolioSection() {
     if (!isOpen) return;
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        handleClose();
-      } else if (event.key === "ArrowLeft") {
-        handlePrev();
-      } else if (event.key === "ArrowRight") {
-        handleNext();
-      }
+      if (event.key === "Escape") handleClose();
+      else if (event.key === "ArrowLeft") handlePrev();
+      else if (event.key === "ArrowRight") handleNext();
     }
 
     const previousBodyOverflow = document.body.style.overflow;
@@ -89,71 +90,81 @@ export function PortfolioSection() {
     };
   }, [isOpen, handleClose, handlePrev, handleNext]);
 
-  return (
-    <section id="portfolio" className="bg-white py-20 lg:py-24">
-      <div className="site-container">
-        <ScrollReveal variant="up">
-          <SectionHeading
-            prefix="Our"
-            highlight="Portfolio"
-            description="We believe in offering services for building relationships rather than for making money. Clients can see crystal-clear teamwork and proceedings right after the project starts!"
-          />
-        </ScrollReveal>
+  const sectionBg =
+    variant === "dark"
+      ? "bg-secondary text-white"
+      : variant === "light"
+        ? "bg-white text-text"
+        : "bg-surface-alt text-text";
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+  return (
+    <section id="portfolio" className={`${sectionBg} py-10 sm:py-12 lg:py-16`}>
+      <div className="site-container">
+        {showHeading ? (
+          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end lg:mb-10">
+            <SectionHeading
+              eyebrow="Portfolio"
+              title="Selected Client Projects"
+              description="Websites and web portals completed for businesses, industrial suppliers, and educational institutions."
+              light={variant === "dark"}
+              className="mb-0"
+            />
+
+            <Link
+              href="/portfolio"
+              className={`inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold transition-colors ${
+                variant === "dark"
+                  ? "text-white hover:text-accent"
+                  : "text-primary hover:text-primary-hover"
+              }`}
+            >
+              View Full Portfolio
+              <ArrowRightIcon className="h-4 w-4" />
+            </Link>
+          </div>
+        ) : null}
+
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PORTFOLIO_ITEMS.map((item, index) => (
-            <ScrollReveal key={item.id} variant="up" delay={(index % 4) * 60}>
+            <ScrollReveal key={item.id} variant="up" delay={(index % 4) * 50}>
               <button
                 type="button"
                 onClick={() => setSelectedIndex(index)}
-              aria-label={`View full preview of ${item.title}`}
-              className="group relative flex w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/30 hover:shadow-xl hover:shadow-brand-navy/12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-            >
-              {/* Subtle browser chrome bar */}
-              <div
-                aria-hidden="true"
-                className="flex items-center gap-1.5 border-b border-slate-100 bg-slate-50 px-3 py-2"
+                aria-label={`View full preview of ${item.title}`}
+                className="card-clean card-clean-hover group flex w-full cursor-pointer flex-col overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                <span className="h-2 w-2 rounded-full bg-slate-300" />
-                <span className="h-2 w-2 rounded-full bg-slate-300" />
-                <span className="h-2 w-2 rounded-full bg-slate-300" />
-              </div>
+                <div className="relative aspect-[285/195] w-full overflow-hidden border-b border-border bg-surface">
+                  <Image
+                    src={item.thumbnail}
+                    alt={item.title}
+                    width={285}
+                    height={195}
+                    className="h-full w-full object-cover"
+                  />
 
-              <div className="relative aspect-[285/195] w-full overflow-hidden bg-slate-100">
-                <Image
-                  src={item.thumbnail}
-                  alt={item.title}
-                  width={285}
-                  height={195}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-secondary/78 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-md bg-primary text-white shadow">
+                      <GalleryIcon className="h-5 w-5" />
+                    </span>
+                    <span className="mt-2 text-xs font-semibold text-white">
+                      Preview Website
+                    </span>
+                  </div>
+                </div>
 
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-brand-navy/92 via-brand-blue/80 to-brand-blue/65 opacity-0 backdrop-blur-[1px] transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-orange text-white shadow-lg transition-transform duration-200 group-hover:scale-110">
-                    <GalleryIcon className="h-5 w-5" />
-                  </span>
-                  <span className="mt-2.5 px-3 text-center text-sm font-bold text-white">
+                <div className="flex items-center justify-between px-4 py-3.5">
+                  <span className="truncate text-sm font-semibold text-secondary group-hover:text-primary">
                     {item.title}
                   </span>
+                  <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
                 </div>
-              </div>
-            </button>
-          </ScrollReveal>
+              </button>
+            </ScrollReveal>
           ))}
-        </div>
-
-        <div className="mt-10 flex justify-center">
-          <Link
-            href="/portfolio"
-            className="group/btn inline-flex items-center gap-2 rounded-full bg-brand-navy px-7 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-brand-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange sm:text-[13px]"
-          >
-            View More Projects
-            <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
-          </Link>
         </div>
       </div>
 
-      {/* Viewport-locked Gallery Lightbox (portaled to document.body so ancestor transforms never trap it) */}
+      {/* Viewport-locked Gallery Lightbox */}
       {activeItem && selectedIndex !== null
         ? createPortal(
             <div
@@ -161,15 +172,14 @@ export function PortfolioSection() {
               aria-modal="true"
               aria-label={`${activeItem.title} preview`}
               onClick={handleClose}
-              className="fixed inset-0 z-[100] flex h-dvh w-screen flex-col overscroll-contain bg-[radial-gradient(circle_at_center,rgba(22,114,181,0.18),rgba(4,16,23,0.96)_70%)] backdrop-blur-md"
+              className="fixed inset-0 z-[100] flex h-dvh w-screen flex-col overscroll-contain bg-[#131a22]/96 backdrop-blur-md"
             >
-              {/* Always-visible top bar with title, counter, and close button */}
               <div
                 onClick={(event) => event.stopPropagation()}
-                className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-footer-darker/55 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur-md sm:px-6 sm:pb-4 sm:pt-4"
+                className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-secondary px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6 sm:pb-4 sm:pt-4"
               >
-                <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
-                  <span className="shrink-0 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-bold tracking-wide text-white/95 tabular-nums sm:px-3 sm:text-xs">
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="shrink-0 rounded bg-white/10 px-2.5 py-1 text-xs font-semibold tabular-nums text-white">
                     {selectedIndex + 1} / {total}
                   </span>
                   <h3 className="truncate text-sm font-bold text-white sm:text-base">
@@ -182,19 +192,17 @@ export function PortfolioSection() {
                   type="button"
                   onClick={handleClose}
                   aria-label="Close preview"
-                  className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/15 text-white shadow-lg backdrop-blur-md transition-all hover:scale-105 hover:border-brand-orange hover:bg-brand-orange active:scale-95 active:border-brand-orange active:bg-brand-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-11 sm:w-11"
+                  className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-md border border-white/20 bg-white/10 text-white transition-colors hover:border-accent hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <CloseIcon className="h-5 w-5" />
                 </button>
               </div>
 
-              {/* Center image stage — fits cleanly inside remaining dynamic viewport height */}
               <div
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
                 className="relative flex min-h-0 flex-1 touch-pan-y items-center justify-center px-3 py-4 sm:px-20 sm:py-6"
               >
-                {/* Left Navigation Button (desktop floating edge) */}
                 <button
                   type="button"
                   onClick={(event) => {
@@ -202,12 +210,12 @@ export function PortfolioSection() {
                     handlePrev();
                   }}
                   aria-label="Previous image"
-                  className="absolute left-5 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-brand-orange hover:bg-brand-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex"
+                  className="absolute left-5 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md border border-white/20 bg-white/10 text-white transition-colors hover:bg-primary sm:flex"
                 >
                   <ChevronLeftIcon className="h-6 w-6" />
                 </button>
 
-                <figure className="flex h-full w-full min-h-0 min-w-0 items-center justify-center">
+                <figure className="flex h-full min-h-0 w-full min-w-0 items-center justify-center">
                   <Image
                     key={activeItem.id}
                     src={activeItem.fullImage}
@@ -217,11 +225,10 @@ export function PortfolioSection() {
                     sizes="(max-width: 640px) 94vw, 80vw"
                     priority
                     onClick={(event) => event.stopPropagation()}
-                    className="h-auto max-h-full w-auto max-w-full rounded-xl bg-white/5 object-contain shadow-[0_24px_70px_rgba(0,0,0,0.65)] ring-1 ring-white/15 sm:rounded-2xl"
+                    className="h-auto max-h-full w-auto max-w-full rounded-lg bg-white/5 object-contain shadow-2xl ring-1 ring-white/15"
                   />
                 </figure>
 
-                {/* Right Navigation Button (desktop floating edge) */}
                 <button
                   type="button"
                   onClick={(event) => {
@@ -229,23 +236,22 @@ export function PortfolioSection() {
                     handleNext();
                   }}
                   aria-label="Next image"
-                  className="absolute right-5 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white shadow-xl backdrop-blur-md transition-all hover:scale-105 hover:border-brand-orange hover:bg-brand-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex"
+                  className="absolute right-5 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md border border-white/20 bg-white/10 text-white transition-colors hover:bg-primary sm:flex"
                 >
                   <ChevronRightIcon className="h-6 w-6" />
                 </button>
               </div>
 
-              {/* Bottom dock: Prev / indicator dots / Next on mobile; sleek dot pill on desktop */}
               <div
                 onClick={(event) => event.stopPropagation()}
-                className="flex shrink-0 items-center justify-center border-t border-white/10 bg-footer-darker/55 px-4 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:border-t-0 sm:bg-transparent sm:pt-0 sm:pb-6 sm:backdrop-blur-none"
+                className="flex shrink-0 items-center justify-center px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 sm:pb-6"
               >
-                <div className="flex w-full max-w-sm items-center justify-between gap-3 sm:w-auto sm:justify-center sm:rounded-full sm:border sm:border-white/15 sm:bg-footer-darker/65 sm:px-5 sm:py-2.5 sm:shadow-lg sm:backdrop-blur-md">
+                <div className="flex w-full max-w-sm items-center justify-between gap-3 rounded-lg border border-white/15 bg-secondary px-4 py-2 sm:w-auto sm:justify-center sm:px-5">
                   <button
                     type="button"
                     onClick={handlePrev}
                     aria-label="Previous image"
-                    className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/12 text-white shadow-md backdrop-blur-md transition-all active:scale-95 active:border-brand-orange active:bg-brand-orange sm:hidden"
+                    className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded border border-white/15 bg-white/10 text-white sm:hidden"
                   >
                     <ChevronLeftIcon className="h-5 w-5" />
                   </button>
@@ -265,10 +271,10 @@ export function PortfolioSection() {
                           aria-selected={isActive}
                           aria-label={`View ${item.title} (${idx + 1} of ${total})`}
                           onClick={() => setSelectedIndex(idx)}
-                          className={`h-2 cursor-pointer rounded-full transition-all duration-200 ${
+                          className={`h-2 cursor-pointer rounded-full transition-all ${
                             isActive
-                              ? "w-6 bg-brand-orange shadow-[0_0_10px_rgba(243,100,56,0.6)]"
-                              : "w-2 bg-white/30 hover:bg-white/60"
+                              ? "w-6 bg-accent"
+                              : "w-2 bg-white/35 hover:bg-white/65"
                           }`}
                         />
                       );
@@ -279,7 +285,7 @@ export function PortfolioSection() {
                     type="button"
                     onClick={handleNext}
                     aria-label="Next image"
-                    className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/12 text-white shadow-md backdrop-blur-md transition-all active:scale-95 active:border-brand-orange active:bg-brand-orange sm:hidden"
+                    className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded border border-white/15 bg-white/10 text-white sm:hidden"
                   >
                     <ChevronRightIcon className="h-5 w-5" />
                   </button>

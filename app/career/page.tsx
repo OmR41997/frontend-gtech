@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
-import { ClientsStrip } from "@/features/home/components/ClientsStrip";
 import { CareerForm } from "@/features/career/components/CareerForm";
 import { PhoneIcon } from "@/components/shared/Icons";
 import { JOB_OPENINGS } from "@/constants/pages";
@@ -22,7 +21,7 @@ export default function CareerPage() {
         breadcrumbs={[{ label: "Career" }]}
       />
 
-      <section className="bg-surface-light py-16 lg:py-20">
+      <section className="bg-surface-light py-10 sm:py-12 lg:py-16">
         <div className="site-container">
           <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
             {/* Application Form Card */}
@@ -110,8 +109,6 @@ export default function CareerPage() {
           </div>
         </div>
       </section>
-
-      <ClientsStrip />
     </PageShell>
   );
 }

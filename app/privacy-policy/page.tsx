@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
         breadcrumbs={[{ label: "Privacy Policy" }]}
       />
 
-      <section className="bg-white py-16">
+      <section className="bg-white py-10 sm:py-12 lg:py-16">
         <ScrollReveal variant="up" className="mx-auto w-full max-w-4xl space-y-6 px-4 text-sm leading-relaxed text-neutral-700 sm:px-6 sm:text-[15px] lg:px-8">
           <p>
             {SITE_INFO.legalName} respects your privacy and is committed to

@@ -6,60 +6,53 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 
 export function ServicesSection() {
   return (
-    <section
-      id="services"
-      className="bg-surface-dots bg-surface-silver py-20 lg:py-24"
-    >
+    <section id="services" className="bg-white py-10 sm:py-12 lg:py-16">
       <div className="site-container">
-        <ScrollReveal variant="up">
+        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end lg:mb-10">
           <SectionHeading
-            prefix="Our"
-            highlight="Services"
-            description="We help you reinvent products, experiences and business models to create new value, differentiation and revenue in the digital economy!"
+            eyebrow="Our Services"
+            title="Core IT & Software Services"
+            description="End-to-end engineering, digital marketing, connectivity, and hosting services tailored for businesses of every scale."
+            className="mb-0"
           />
-        </ScrollReveal>
 
-        <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((service, index) => {
-            const isBlue = service.accent === "blue";
-            return (
-              <ScrollReveal
-                key={service.id}
-                variant="up"
-                delay={(index % 3) * 70}
-                className="h-full"
-              >
-                <article className="group relative flex h-full flex-col items-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-8 text-center shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-transparent hover:bg-gradient-to-br hover:from-brand-navy hover:to-brand-blue hover:shadow-xl hover:shadow-brand-navy/20">
-                <div
-                  className={`flex h-16 w-16 items-center justify-center rounded-2xl transition-all duration-300 group-hover:scale-105 group-hover:bg-white/15 group-hover:text-white ${
-                    isBlue
-                      ? "bg-brand-blue/10 text-brand-blue"
-                      : "bg-brand-orange/10 text-brand-orange"
-                  }`}
-                >
-                  <ServiceIcon iconKey={service.iconKey} className="h-8 w-8" />
+          <Link
+            href="/services"
+            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary-hover"
+          >
+            View All 7 Services
+            <ArrowRightIcon className="h-4 w-4" />
+          </Link>
+        </div>
+
+        {/* Clean 2-Column Editorial Service Index */}
+        <div className="grid grid-cols-1 border-t border-border md:grid-cols-2 md:gap-x-10">
+          {SERVICES.map((service, index) => (
+            <ScrollReveal key={service.id} variant="up" delay={(index % 2) * 50}>
+              <article className="group flex h-full items-start gap-4 border-b border-border py-5 transition-colors hover:bg-surface/60 md:-mx-3 md:rounded-md md:px-3 sm:py-6">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary-tint text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-white">
+                  <ServiceIcon iconKey={service.iconKey} className="h-6 w-6" />
+                </span>
+
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-lg font-bold text-secondary transition-colors group-hover:text-primary">
+                    <Link href={service.href}>{service.title}</Link>
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-text-muted">
+                    {service.description}
+                  </p>
+                  <Link
+                    href={service.href}
+                    aria-label={`Learn more about ${service.title}`}
+                    className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition-colors group-hover:text-accent"
+                  >
+                    Learn more
+                    <ArrowRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
                 </div>
-
-                <h3 className="mt-6 text-lg font-extrabold text-brand-navy transition-colors duration-200 group-hover:text-white">
-                  <Link href={service.href}>{service.title}</Link>
-                </h3>
-
-                <p className="mt-3 text-sm leading-relaxed text-slate-600 transition-colors duration-200 group-hover:text-white/85">
-                  {service.description}
-                </p>
-
-                <Link
-                  href={service.href}
-                  aria-label={`Learn more about ${service.title}`}
-                  className="mt-auto inline-flex items-center gap-1.5 pt-6 text-xs font-bold uppercase tracking-wider text-brand-blue transition-colors group-hover:text-brand-orange"
-                >
-                  Learn More
-                  <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
-                </article>
-              </ScrollReveal>
-            );
-          })}
+              </article>
+            </ScrollReveal>
+          ))}
         </div>
       </div>
     </section>

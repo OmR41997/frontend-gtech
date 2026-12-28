@@ -2,52 +2,53 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageBanner } from "@/components/layout/PageBanner";
-import { TestimonialsSection } from "@/features/home/components/TestimonialsSection";
-import { ClientsStrip } from "@/features/home/components/ClientsStrip";
+import { ArrowRightIcon } from "@/components/shared/Icons";
 import { SITE_INFO } from "@/constants/site";
 
 export const metadata: Metadata = {
-  title: `Testimonials | ${SITE_INFO.name}`,
-  description:
-    "Hear how retail, education, and enterprise clients partner with Gtech It World for reliable IT and security solutions.",
+  title: `Client Testimonials | ${SITE_INFO.name}`,
+  description: `Learn about client work and partnerships delivered by ${SITE_INFO.name}.`,
 };
 
 export default function TestimonialsPage() {
   return (
     <PageShell>
       <PageBanner
-        title="Testimonials"
+        title="Client Testimonials"
+        subtitle="Verified client reviews will be published here once approved by our customers."
         breadcrumbs={[{ label: "Testimonials" }]}
       />
-      <TestimonialsSection />
 
-      <section className="bg-surface-light py-14 text-center">
-        <div className="mx-auto max-w-2xl px-4">
-          <h2 className="text-2xl font-bold uppercase tracking-wide text-neutral-900">
-            Ready to Work <span className="text-brand-blue">With Us?</span>
-          </h2>
-          <p className="mt-3 text-sm text-neutral-600 sm:text-base">
-            Get in touch with our Bilaspur team to schedule a live demo or
-            discuss your website, software, or security requirements.
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-4">
-            <Link
-              href="/contact"
-              className="rounded-full bg-gradient-to-r from-brand-orange to-brand-orange-hover px-7 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md sm:text-[13px]"
-            >
-              Contact Us
-            </Link>
-            <Link
-              href="/portfolio"
-              className="rounded-full border border-brand-blue/30 bg-white px-7 py-3 text-xs font-bold uppercase tracking-wider text-brand-navy shadow-xs transition-all hover:border-brand-blue hover:bg-brand-blue hover:text-white sm:text-[13px]"
-            >
-              View Portfolio
-            </Link>
+      <section className="bg-surface py-10 sm:py-12 lg:py-16">
+        <div className="site-container">
+          <div className="card-clean mx-auto max-w-2xl p-8 text-center sm:p-10">
+            <h2 className="text-xl font-bold text-secondary sm:text-2xl">
+              Verified Reviews Coming Soon
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-text-muted sm:text-[15px]">
+              We only publish confirmed, client-approved testimonials. While we
+              collect updated feedback from our customers, feel free to review
+              our delivered projects and client list or reach out directly for
+              references.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/portfolio"
+                className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+              >
+                View Portfolio
+                <ArrowRightIcon className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/clients"
+                className="inline-flex items-center gap-2 rounded-md border border-border bg-white px-5 py-2.5 text-sm font-semibold text-secondary transition-colors hover:border-primary hover:text-primary"
+              >
+                Our Clientele
+              </Link>
+            </div>
           </div>
         </div>
       </section>
-
-      <ClientsStrip />
     </PageShell>
   );
 }
