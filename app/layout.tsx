@@ -11,17 +11,20 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: `${SITE_INFO.name} | Software Development & IT Solutions`,
+  title: `${SITE_INFO.name} | Complete Security & Surveillance Solutions`,
   description: SITE_INFO.description,
   keywords: [
     "Gtech It World",
+    "CCTV Camera Bilaspur",
+    "Home Security Company",
+    "Smart Security Products",
+    "IP Camera",
+    "DVR",
+    "Biometric Machine",
+    "Video Door Phone",
+    "Security and Surveillance Solutions",
     "Software Development",
     "Web Development",
-    "Mobile App Development",
-    "Bulk SMS",
-    "CCTV Security Products",
-    "Domain and Hosting",
-    "SEO",
     "Bilaspur",
   ],
   authors: [{ name: SITE_INFO.name }],

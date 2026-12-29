@@ -154,4 +154,5 @@ export interface SocialLink {
   id: "facebook" | "twitter" | "google-plus" | "instagram" | "pinterest";
   label: string;
   href: string;
+  external?: boolean;
 }

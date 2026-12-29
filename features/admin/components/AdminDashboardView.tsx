@@ -3,13 +3,13 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  LuArrowRight,
-  LuBriefcase,
-  LuInbox,
-  LuRefreshCw,
-  LuStar,
-  LuUsers,
-} from "react-icons/lu";
+  BsArrowClockwise,
+  BsArrowRight,
+  BsBriefcase,
+  BsInbox,
+  BsPeople,
+  BsStar,
+} from "react-icons/bs";
 import { getApiErrorMessage } from "@/services/api-error";
 import { careersService } from "../services/careers.service";
 import { inquiriesService } from "../services/inquiries.service";
@@ -106,28 +106,28 @@ export function AdminDashboardView() {
       label: "Career Posts",
       value: counts.careerPosts,
       href: "/admin/careers",
-      icon: LuBriefcase,
+      icon: BsBriefcase,
       accent: "text-accent bg-accent-tint",
     },
     {
       label: "Job Applications",
       value: counts.applications,
       href: "/admin/careers?tab=applications",
-      icon: LuUsers,
+      icon: BsPeople,
       accent: "text-violet-700 bg-violet-50",
     },
     {
       label: "Inquiries",
       value: counts.inquiries,
       href: "/admin/inquiries",
-      icon: LuInbox,
+      icon: BsInbox,
       accent: "text-emerald-700 bg-emerald-50",
     },
     {
       label: "Testimonials",
       value: counts.testimonials,
       href: "/admin/testimonials",
-      icon: LuStar,
+      icon: BsStar,
       accent: "text-amber-700 bg-amber-50",
     },
   ];
@@ -147,7 +147,7 @@ export function AdminDashboardView() {
           disabled={loading}
           className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-border bg-white px-3.5 py-2 text-xs font-semibold text-secondary transition-colors hover:bg-surface disabled:opacity-60"
         >
-          <LuRefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
+          <BsArrowClockwise className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
           Refresh
         </button>
       </div>
@@ -179,7 +179,7 @@ export function AdminDashboardView() {
                 </p>
                 <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-primary opacity-85 transition-opacity group-hover:opacity-100">
                   Manage
-                  <LuArrowRight className="h-3 w-3" />
+                  <BsArrowRight className="h-3 w-3" />
                 </span>
               </div>
               <div

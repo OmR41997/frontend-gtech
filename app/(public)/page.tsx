@@ -4,7 +4,6 @@ import { AboutSection } from "@/features/home/components/AboutSection";
 import { ServicesSection } from "@/features/home/components/ServicesSection";
 import { SoftwareProductsSection } from "@/features/home/components/SoftwareProductsSection";
 import { SecurityProductsCarousel } from "@/features/home/components/SecurityProductsCarousel";
-import { PortfolioSection } from "@/features/home/components/PortfolioSection";
 import { ClientsStrip } from "@/features/home/components/ClientsStrip";
 
 export default function HomePage() {
@@ -12,17 +11,15 @@ export default function HomePage() {
     <PageShell>
       {/* 1. Hero Image Slider */}
       <HeroSlider />
-      {/* 2. Short About Section */}
+      {/* 2. About — Complete Security & Surveillance Solutions (15+ Years of Trust) */}
       <AboutSection />
-      {/* 3. Services */}
-      <ServicesSection />
-      {/* 4. Featured Software Products */}
-      <SoftwareProductsSection />
-      {/* 5. Security & Hardware Products */}
+      {/* 3. Primary: Next-Gen CCTV & Smart Security Products */}
       <SecurityProductsCarousel />
-      {/* 6. Selected Portfolio */}
-      <PortfolioSection variant="tinted" />
-      {/* 7. Our Clientele — auto-sliding marquee right above Footer */}
+      {/* 4. Secondary: Business Management Software Products */}
+      <SoftwareProductsSection />
+      {/* 5. Additional Capabilities: Software, Web & Digital Services */}
+      <ServicesSection />
+      {/* 6. Our Clientele — auto-sliding marquee right above Footer */}
       <ClientsStrip />
     </PageShell>
   );

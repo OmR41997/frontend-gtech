@@ -1,41 +1,64 @@
-import Image from "next/image";
 import Link from "next/link";
+import {
+  BsBag,
+  BsBuilding,
+  BsCapsule,
+  BsClipboard2Pulse,
+  BsGraphUpArrow,
+  BsMortarboard,
+} from "react-icons/bs";
+import type { IconType } from "react-icons";
 import { SOFTWARE_PRODUCTS } from "@/constants/home";
 import { ArrowRightIcon } from "@/components/shared/Icons";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 
-const PRODUCT_DETAILS_META: Record<string, { tag: string; desc: string }> = {
+interface ProductMeta {
+  category: string;
+  description: string;
+  icon: IconType;
+}
+
+const PRODUCT_META: Record<string, ProductMeta> = {
   trading: {
-    tag: "Accounting & Stock",
-    desc: "Complete financial accounting with stock management, billing, replacements, customizable invoices, and reporting for traders.",
+    category: "Accounting & Inventory",
+    description:
+      "Financial accounting, stock management, billing, and customizable invoices for traders.",
+    icon: BsGraphUpArrow,
   },
   school: {
-    tag: "Education",
-    desc: "Admissions, flexible fee structures, transport tracking, user rights, and parent communication tools.",
+    category: "Education ERP",
+    description:
+      "Admissions, fee structures, transport tracking, user rights, and parent communication.",
+    icon: BsMortarboard,
   },
   garment: {
-    tag: "Retail & POS",
-    desc: "Barcode-based billing, tag printing, and showroom accounting built for fast retail counters.",
+    category: "Retail & POS",
+    description:
+      "Barcode-based billing, tag printing, and showroom accounting for fast retail counters.",
+    icon: BsBag,
   },
   hotel: {
-    tag: "Hospitality",
-    desc: "Room reservations, direct check-ins, inventory automation, and flexible guest invoicing.",
+    category: "Hospitality",
+    description:
+      "Room reservations, direct check-ins, inventory automation, and guest invoicing.",
+    icon: BsBuilding,
   },
   medical: {
-    tag: "Healthcare",
-    desc: "Pharmacy ERP with batch and expiry tracking, party-wise discounts, and integrated CRM.",
+    category: "Pharmacy & Healthcare",
+    description:
+      "Pharmacy ERP with batch and expiry tracking, party-wise discounts, and CRM.",
+    icon: BsCapsule,
   },
   pathology: {
-    tag: "Diagnostic Lab",
-    desc: "Patient records, printable diagnostic test reports, and compact secure lab data storage.",
+    category: "Diagnostic Lab",
+    description:
+      "Patient records, printable diagnostic test reports, and compact lab data storage.",
+    icon: BsClipboard2Pulse,
   },
 };
 
 export function SoftwareProductsSection() {
-  const [featured, ...rest] = SOFTWARE_PRODUCTS;
-  const featuredMeta = PRODUCT_DETAILS_META[featured.id];
-
   return (
     <section
       id="software-products"
@@ -46,88 +69,56 @@ export function SoftwareProductsSection() {
           <SectionHeading
             eyebrow="Software Products"
             title="Business Management Software"
-            description="Proven desktop and web management suites built for retail, education, healthcare, hospitality, dairy, and trading businesses."
+            description="Dependable desktop and web management suites tailored for everyday business operations."
             className="mb-0"
           />
 
           <Link
-            href="/products"
+            href="/products#software"
             className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary-hover"
           >
-            Browse All Software &amp; Hardware
+            View All Software
             <ArrowRightIcon className="h-4 w-4" />
           </Link>
         </div>
 
-        {/* Asymmetric Featured Product Card */}
-        <ScrollReveal variant="up">
-          <article className="card-clean card-clean-hover group mb-5 grid grid-cols-1 overflow-hidden lg:grid-cols-12">
-            <div className="relative aspect-[650/413] w-full overflow-hidden border-b border-border bg-white lg:col-span-6 lg:border-b-0 lg:border-r">
-              <Image
-                src={featured.image}
-                alt={featured.title}
-                width={650}
-                height={413}
-                className="h-full w-full object-contain"
-              />
-            </div>
-
-            <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-6">
-              <span className="mb-3 inline-flex w-fit items-center rounded bg-primary-tint px-2.5 py-1 text-xs font-semibold text-primary">
-                Featured · {featuredMeta?.tag ?? "Software"}
-              </span>
-              <h3 className="text-2xl font-bold text-secondary transition-colors group-hover:text-primary">
-                <Link href={featured.href}>{featured.title}</Link>
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-text-muted sm:text-[15px]">
-                {featuredMeta?.desc}
-              </p>
-              <div className="mt-6">
-                <Link
-                  href={featured.href}
-                  className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
-                >
-                  View Product Details
-                  <ArrowRightIcon className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-          </article>
-        </ScrollReveal>
-
-        {/* Supporting Compact Product List Grid */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {rest.map((product, index) => {
-            const meta = PRODUCT_DETAILS_META[product.id];
+          {SOFTWARE_PRODUCTS.map((product, index) => {
+            const meta = PRODUCT_META[product.id];
+            const Icon = meta?.icon ?? BsGraphUpArrow;
             return (
               <ScrollReveal
                 key={product.id}
                 variant="up"
-                delay={(index % 3) * 50}
+                delay={(index % 3) * 40}
                 className="h-full"
               >
                 <article className="card-clean card-clean-hover group flex h-full flex-col overflow-hidden">
-                  <div className="relative aspect-[650/413] w-full overflow-hidden border-b border-border bg-white">
-                    <Image
-                      src={product.image}
-                      alt={product.title}
-                      width={650}
-                      height={413}
-                      className="h-full w-full object-cover"
+                  {/* Clean Brand-Matched Header Visual (replaces clashing third-party splash images) */}
+                  <div className="relative flex h-32 items-center justify-between overflow-hidden border-b border-border bg-gradient-to-br from-primary-tint via-[#f4f8fc] to-surface px-6">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-6 -bottom-8 h-28 w-28 rounded-full border border-primary/15 bg-primary/[0.04]"
                     />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-0 left-0 h-[3px] w-14 bg-accent transition-all duration-300 group-hover:w-24"
+                    />
+                    <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-xl border border-primary/15 bg-white text-primary shadow-2xs transition-colors duration-200 group-hover:border-primary/40 group-hover:bg-primary group-hover:text-white">
+                      <Icon className="h-6 w-6" />
+                    </div>
+                    <span className="relative z-10 rounded-full border border-border bg-white/90 px-3 py-1 text-[11px] font-medium text-text-muted">
+                      {meta?.category ?? "Software Suite"}
+                    </span>
                   </div>
+
                   <div className="flex flex-1 flex-col p-5">
-                    {meta?.tag ? (
-                      <span className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-accent">
-                        {meta.tag}
-                      </span>
-                    ) : null}
                     <h3 className="text-base font-bold text-secondary transition-colors group-hover:text-primary">
                       <Link href={product.href}>{product.title}</Link>
                     </h3>
-                    {meta?.desc ? (
-                      <p className="mt-2 text-sm leading-relaxed text-text-muted">
-                        {meta.desc}
+                    {meta?.description ? (
+                      <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-text-muted">
+                        {meta.description}
                       </p>
                     ) : null}
                     <Link

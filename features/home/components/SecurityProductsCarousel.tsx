@@ -52,15 +52,15 @@ export function SecurityProductsCarousel() {
   return (
     <section
       id="security-products"
-      className="bg-white py-16 sm:py-20 lg:py-24"
+      className="bg-white py-10 sm:py-12 lg:py-16"
     >
       <div className="site-container">
         <ScrollReveal variant="up">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHeading
-              eyebrow="Hardware & Surveillance"
-              title="Security Products"
-              description="Commercial-grade CCTV cameras, IP cameras, DVRs, biometric attendance terminals, power supplies, and video door phones."
+              eyebrow="15+ Years of Trust · Homes, Offices & Institutions"
+              title="Next-Gen CCTV & Smart Security Products"
+              description="Complete security and surveillance solutions—HD & IP CCTV cameras, DVRs, biometric attendance terminals, video door phones, and reliable power supplies with professional installation."
             />
 
             <div className="mb-10 flex flex-wrap items-center gap-3 lg:mb-12">

@@ -26,6 +26,17 @@ interface PortfolioSectionProps {
   showHeading?: boolean;
 }
 
+const PORTFOLIO_SECTORS: Record<string, string> = {
+  appallon: "Construction & Engineering",
+  fxteam: "Creative Studio",
+  jctezpur: "IT Hardware & Services",
+  narmada: "Agri & Phosphate",
+  goodluck: "Industrial Manufacturing",
+  "bpr-college": "Education",
+  educare: "Academy & Tutoring",
+  "gtech-solution": "IT Solutions",
+};
+
 export function PortfolioSection({
   variant = "tinted",
   showHeading = true,
@@ -95,7 +106,7 @@ export function PortfolioSection({
       ? "bg-secondary text-white"
       : variant === "light"
         ? "bg-white text-text"
-        : "bg-surface-alt text-text";
+        : "bg-surface text-text";
 
   return (
     <section id="portfolio" className={`${sectionBg} py-10 sm:py-12 lg:py-16`}>
@@ -104,8 +115,8 @@ export function PortfolioSection({
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end lg:mb-10">
             <SectionHeading
               eyebrow="Portfolio"
-              title="Selected Client Projects"
-              description="Websites and web portals completed for businesses, industrial suppliers, and educational institutions."
+              title="Selected Client Work"
+              description="Websites and digital portals delivered for industrial suppliers, institutions, and growing businesses."
               light={variant === "dark"}
               className="mb-0"
             />
@@ -131,18 +142,35 @@ export function PortfolioSection({
                 type="button"
                 onClick={() => setSelectedIndex(index)}
                 aria-label={`View full preview of ${item.title}`}
-                className="card-clean card-clean-hover group flex w-full cursor-pointer flex-col overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="card-clean card-clean-hover group flex h-full w-full cursor-pointer flex-col overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                <div className="relative aspect-[285/195] w-full overflow-hidden border-b border-border bg-surface">
+                {/* Minimal neutral browser frame to unify varied client screenshots */}
+                <div className="flex items-center justify-between border-b border-border bg-surface/90 px-3 py-2">
+                  <div className="flex items-center gap-1" aria-hidden="true">
+                    <span className="h-2 w-2 rounded-full bg-slate-300" />
+                    <span className="h-2 w-2 rounded-full bg-slate-300/80" />
+                    <span className="h-2 w-2 rounded-full bg-slate-300/60" />
+                  </div>
+                  <span className="truncate pl-2 text-[10px] font-medium text-text-muted/80">
+                    {PORTFOLIO_SECTORS[item.id] ?? "Website"}
+                  </span>
+                </div>
+
+                <div className="relative aspect-[285/195] w-full overflow-hidden border-b border-border bg-white">
                   <Image
                     src={item.thumbnail}
                     alt={item.title}
                     width={285}
                     height={195}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-top saturate-[0.6] brightness-[0.98] transition-all duration-300 group-hover:scale-[1.03] group-hover:saturate-100 group-hover:brightness-100"
                   />
 
-                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-secondary/78 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-primary/[0.06] transition-opacity duration-300 group-hover:opacity-0"
+                  />
+
+                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-secondary/72 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
                     <span className="flex h-10 w-10 items-center justify-center rounded-md bg-primary text-white shadow">
                       <GalleryIcon className="h-5 w-5" />
                     </span>
@@ -152,10 +180,12 @@ export function PortfolioSection({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between px-4 py-3.5">
-                  <span className="truncate text-sm font-semibold text-secondary group-hover:text-primary">
-                    {item.title}
-                  </span>
+                <div className="flex items-center justify-between gap-2 px-4 py-3.5">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-secondary transition-colors group-hover:text-primary">
+                      {item.title}
+                    </p>
+                  </div>
                   <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
                 </div>
               </button>

@@ -41,8 +41,10 @@ export function SiteFooter() {
               />
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-slate-300/85">
-              Custom software, websites, mobile applications, Bulk SMS, and
-              security systems from Bilaspur.
+              Complete Security &amp; Surveillance Solutions with 15+ years of
+              trust. Next-Gen CCTV &amp; smart security products for homes,
+              offices, and institutions in Bilaspur—plus software &amp; IT
+              services.
             </p>
             <ul className="mt-6 flex flex-wrap items-center gap-2">
               {SOCIAL_LINKS.map((social) => (
@@ -50,6 +52,8 @@ export function SiteFooter() {
                   <Link
                     href={social.href}
                     aria-label={social.label}
+                    target={social.external ? "_blank" : undefined}
+                    rel={social.external ? "noopener noreferrer" : undefined}
                     className="flex h-9 w-9 items-center justify-center rounded-md border border-white/15 bg-white/5 text-slate-200 transition-colors hover:border-primary hover:bg-primary hover:text-white"
                   >
                     <SocialIcon id={social.id} className="h-4 w-4" />
@@ -139,12 +143,12 @@ export function SiteFooter() {
               ·
             </span>
             <span className="text-slate-400/90">
-              Crafted by{" "}
+              Crafted by:{" "}
               <Link
-                href="/"
+                href="https://www.ezsofttech.in/"
                 className="font-semibold text-slate-200 transition-colors hover:text-primary"
               >
-                {SITE_INFO.name}
+                EZ Softech
               </Link>
             </span>
           </div>
@@ -164,6 +168,6 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-    </footer>
+    </footer >
   );
 }

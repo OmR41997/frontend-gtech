@@ -6,7 +6,7 @@ export const SITE_INFO = {
   tagline: "The Perfect Place for the Perfect Service...",
   isoBadge: "An ISO 9001:2015 CERTIFIED COMPANY",
   description:
-    "GTECH IT WORLD is a software company in Bilaspur working on extensive projects in Software Development, Website Designing, Web Development, Mobile Application Development, CCTV Camera Installations, Bulk SMS, Domain & Hosting, and SEO.",
+    "Complete Security & Surveillance Solutions with 15+ years of trust in Bilaspur. Next-Gen CCTV cameras, IP cameras, smart security products, biometrics, and video door phones for homes, offices, and institutions—plus custom software and IT services.",
   logoPath: "/assets/images/logo.png",
   logoFooterPath: "/assets/images/logo-footer.png",
   faviconPath: "/assets/images/favicon.png",
@@ -143,6 +143,6 @@ export const SOCIAL_LINKS: SocialLink[] = [
   { id: "facebook", label: "Facebook", href: "/contact" },
   { id: "twitter", label: "Twitter", href: "/contact" },
   { id: "google-plus", label: "Google Plus", href: "/contact" },
-  { id: "instagram", label: "Instagram", href: "/contact" },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/gtechitworld/", external: true },
   { id: "pinterest", label: "Pinterest", href: "/contact" },
 ];
