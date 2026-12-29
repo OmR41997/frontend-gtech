@@ -5,8 +5,6 @@ import Link from "next/link";
 import {
   LuArrowRight,
   LuBriefcase,
-  LuBuilding2,
-  LuImages,
   LuInbox,
   LuRefreshCw,
   LuStar,
@@ -14,9 +12,7 @@ import {
 } from "react-icons/lu";
 import { getApiErrorMessage } from "@/services/api-error";
 import { careersService } from "../services/careers.service";
-import { heroesService } from "../services/heroes.service";
 import { inquiriesService } from "../services/inquiries.service";
-import { settingsService } from "../services/settings.service";
 import { testimonialsService } from "../services/testimonials.service";
 import type {
   CareerApplicationRecord,
@@ -25,21 +21,17 @@ import type {
 import { StatusBadge } from "./ui/StatusBadge";
 
 interface DashboardCounts {
-  heroes: number;
   careerPosts: number;
   applications: number;
   inquiries: number;
   testimonials: number;
-  organizations: number;
 }
 
 const INITIAL_COUNTS: DashboardCounts = {
-  heroes: 0,
   careerPosts: 0,
   applications: 0,
   inquiries: 0,
   testimonials: 0,
-  organizations: 0,
 };
 
 export function AdminDashboardView() {
@@ -61,53 +53,39 @@ export function AdminDashboardView() {
   useEffect(() => {
     let active = true;
     Promise.allSettled([
-      heroesService.listAdmin({ limit: 1 }),
       careersService.listPostsAdmin({ limit: 1 }),
       careersService.listApplications({ limit: 5, orderBy: "desc" }),
       inquiriesService.list({ limit: 5, orderBy: "desc" }),
       testimonialsService.list({ limit: 1 }),
-      settingsService.listOrganizations({ limit: 1 }),
     ]).then((results) => {
       if (!active) return;
       const errors: string[] = [];
       const nextCounts: DashboardCounts = { ...INITIAL_COUNTS };
 
       if (results[0].status === "fulfilled") {
-        nextCounts.heroes = results[0].value.meta.total;
+        nextCounts.careerPosts = results[0].value.meta.total;
       } else {
-        errors.push(`Heroes: ${getApiErrorMessage(results[0].reason)}`);
+        errors.push(`Career Posts: ${getApiErrorMessage(results[0].reason)}`);
       }
 
       if (results[1].status === "fulfilled") {
-        nextCounts.careerPosts = results[1].value.meta.total;
+        nextCounts.applications = results[1].value.meta.total;
+        setRecentApplications(results[1].value.data);
       } else {
-        errors.push(`Career Posts: ${getApiErrorMessage(results[1].reason)}`);
+        errors.push(`Applications: ${getApiErrorMessage(results[1].reason)}`);
       }
 
       if (results[2].status === "fulfilled") {
-        nextCounts.applications = results[2].value.meta.total;
-        setRecentApplications(results[2].value.data);
+        nextCounts.inquiries = results[2].value.meta.total;
+        setRecentInquiries(results[2].value.data);
       } else {
-        errors.push(`Applications: ${getApiErrorMessage(results[2].reason)}`);
+        errors.push(`Inquiries: ${getApiErrorMessage(results[2].reason)}`);
       }
 
       if (results[3].status === "fulfilled") {
-        nextCounts.inquiries = results[3].value.meta.total;
-        setRecentInquiries(results[3].value.data);
+        nextCounts.testimonials = results[3].value.meta.total;
       } else {
-        errors.push(`Inquiries: ${getApiErrorMessage(results[3].reason)}`);
-      }
-
-      if (results[4].status === "fulfilled") {
-        nextCounts.testimonials = results[4].value.meta.total;
-      } else {
-        errors.push(`Testimonials: ${getApiErrorMessage(results[4].reason)}`);
-      }
-
-      if (results[5].status === "fulfilled") {
-        nextCounts.organizations = results[5].value.meta.total;
-      } else {
-        errors.push(`Organizations: ${getApiErrorMessage(results[5].reason)}`);
+        errors.push(`Testimonials: ${getApiErrorMessage(results[3].reason)}`);
       }
 
       setCounts(nextCounts);
@@ -124,13 +102,6 @@ export function AdminDashboardView() {
   }, [reloadKey]);
 
   const cards = [
-    {
-      label: "Hero Slides",
-      value: counts.heroes,
-      href: "/admin/hero",
-      icon: LuImages,
-      accent: "text-primary bg-primary-tint",
-    },
     {
       label: "Career Posts",
       value: counts.careerPosts,
@@ -158,13 +129,6 @@ export function AdminDashboardView() {
       href: "/admin/testimonials",
       icon: LuStar,
       accent: "text-amber-700 bg-amber-50",
-    },
-    {
-      label: "Organizations",
-      value: counts.organizations,
-      href: "/admin/settings?tab=organization",
-      icon: LuBuilding2,
-      accent: "text-secondary bg-surface-alt",
     },
   ];
 
@@ -197,7 +161,7 @@ export function AdminDashboardView() {
         </div>
       ) : null}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((card) => {
           const Icon = card.icon;
           return (
