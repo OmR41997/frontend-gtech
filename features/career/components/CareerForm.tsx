@@ -1,57 +1,116 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { JOB_OPENINGS } from "@/constants/pages";
-import { SITE_INFO } from "@/constants/site";
+import { useEffect, useState, type FormEvent } from "react";
+import { careersService } from "@/features/admin/services/careers.service";
+import type { CareerPostRecord } from "@/features/admin/types/admin.types";
+import { getApiErrorMessage } from "@/services/api-error";
+import {
+  isValidPhoneE164,
+  MAX_PHONE_LENGTH,
+  PHONE_VALIDATION_MESSAGE,
+  sanitizePhoneInput,
+} from "@/utils/phone";
 
 export function CareerForm() {
+  const [livePosts, setLivePosts] = useState<CareerPostRecord[]>([]);
+  const [loadingPosts, setLoadingPosts] = useState(true);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [address, setAddress] = useState("");
+  const [resumeUrl, setResumeUrl] = useState("");
   const [role, setRole] = useState("");
   const [message, setMessage] = useState("");
-  const [fileName, setFileName] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  useEffect(() => {
+    let active = true;
+    careersService
+      .listPublicPosts({ limit: 50 })
+      .then((res) => {
+        if (active) setLivePosts(res.data);
+      })
+      .catch(() => {
+        if (active) setLivePosts([]);
+      })
+      .finally(() => {
+        if (active) setLoadingPosts(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!name.trim() || !email.trim() || !role) {
-      setError("Please fill in your Name, Email, and the role you are applying for.");
+    if (!name.trim() || !email.trim() || !phone.trim() || !resumeUrl.trim() || !role) {
+      setError(
+        "Please fill in your Name, Email, Phone, Resume URL, and the role you are applying for.",
+      );
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setError("Please enter a valid email address.");
       return;
     }
+    if (!isValidPhoneE164(phone)) {
+      setError(PHONE_VALIDATION_MESSAGE);
+      return;
+    }
+
+    const matchedPost = livePosts.find((p) => (p._id || p.id) === role);
+    if (!matchedPost?._id) {
+      setError("Please select a valid open position.");
+      return;
+    }
+
+    setSubmitting(true);
     setError(null);
-    setSubmitted(true);
+    try {
+      const created = await careersService.submitApplication({
+        careerPostId: matchedPost._id,
+        name: name.trim(),
+        email: email.trim(),
+        mobile: phone.trim(),
+        resumeUrl: resumeUrl.trim(),
+        coverLetter: message.trim() || undefined,
+      });
+      setSubmittedRef(created?.id || "submitted");
+      setName("");
+      setEmail("");
+      setPhone("");
+      setResumeUrl("");
+      setRole("");
+      setMessage("");
+    } catch (err) {
+      setError(
+        getApiErrorMessage(err, "Unable to submit your application right now."),
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
-  if (submitted) {
+  if (submittedRef) {
     return (
       <div
         role="status"
         className="rounded-2xl border-l-4 border-brand-blue bg-white p-6 shadow-md"
       >
         <h3 className="text-lg font-bold text-brand-blue">
-          Application details captured for {role}
+          Application submitted successfully!
         </h3>
         <p className="mt-2 text-sm text-neutral-700">
-          Thank you, {name}. Since no backend upload service is connected yet,
-          please email your resume{fileName ? ` (${fileName})` : ""} directly to{" "}
-          <a
-            href={`mailto:${SITE_INFO.primaryEmail}`}
-            className="font-semibold text-brand-blue hover:underline"
-          >
-            {SITE_INFO.primaryEmail}
-          </a>
-          .
+          Thank you for applying. Your application reference ID is{" "}
+          <span className="font-mono font-semibold text-brand-navy">
+            {submittedRef}
+          </span>
+          . Our HR team will review your profile and reach out soon.
         </p>
         <button
           type="button"
-          onClick={() => setSubmitted(false)}
+          onClick={() => setSubmittedRef(null)}
           className="mt-4 cursor-pointer rounded-md bg-primary px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-hover"
         >
           Apply for Another Role
@@ -59,6 +118,8 @@ export function CareerForm() {
       </div>
     );
   }
+
+  const noRolesAvailable = !loadingPosts && livePosts.length === 0;
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
@@ -115,51 +176,23 @@ export function CareerForm() {
             htmlFor="career-phone"
             className="mb-1 block text-xs font-semibold uppercase tracking-wide text-neutral-700"
           >
-            Phone
+            Phone <span className="text-brand-orange">*</span>
           </label>
           <input
             id="career-phone"
             type="tel"
+            inputMode="tel"
+            required
+            maxLength={MAX_PHONE_LENGTH}
             value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            placeholder="Enter Phone"
+            onChange={(e) => setPhone(sanitizePhoneInput(e.target.value))}
+            placeholder="+919303707049"
             className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-brand-navy transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
           />
-        </div>
-
-        <div>
-          <label
-            htmlFor="career-address"
-            className="mb-1 block text-xs font-semibold uppercase tracking-wide text-neutral-700"
-          >
-            Address
-          </label>
-          <input
-            id="career-address"
-            type="text"
-            value={address}
-            onChange={(e) => setAddress(e.target.value)}
-            placeholder="Enter Address"
-            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-brand-navy transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
-          />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
-          <label
-            htmlFor="career-cv"
-            className="mb-1 block text-xs font-semibold uppercase tracking-wide text-neutral-700"
-          >
-            Upload your CV / Resume
-          </label>
-          <input
-            id="career-cv"
-            type="file"
-            accept=".pdf,.doc,.docx"
-            onChange={(e) => setFileName(e.target.files?.[0]?.name ?? null)}
-            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-700 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-brand-blue file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-brand-blue-deep"
-          />
+          <p className="mt-1 text-[11px] text-slate-500">
+            Include <span className="font-semibold">+</span> and country code
+            (10–15 digits)
+          </p>
         </div>
 
         <div>
@@ -172,14 +205,21 @@ export function CareerForm() {
           <select
             id="career-role"
             required
+            disabled={loadingPosts || noRolesAvailable}
             value={role}
             onChange={(e) => setRole(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-brand-navy transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-brand-navy transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 focus:outline-none disabled:bg-slate-50 disabled:text-slate-400"
           >
-            <option value="">- Select Your Post -</option>
-            {JOB_OPENINGS.map((job) => (
-              <option key={job.id} value={job.title}>
-                {job.title}
+            <option value="">
+              {loadingPosts
+                ? "Loading open positions..."
+                : noRolesAvailable
+                  ? "No open positions available"
+                  : "- Select Your Post -"}
+            </option>
+            {livePosts.map((post) => (
+              <option key={post._id || post.id} value={post._id || post.id}>
+                {post.title}
               </option>
             ))}
           </select>
@@ -188,10 +228,28 @@ export function CareerForm() {
 
       <div>
         <label
+          htmlFor="career-resume-url"
+          className="mb-1 block text-xs font-semibold uppercase tracking-wide text-neutral-700"
+        >
+          Resume URL <span className="text-brand-orange">*</span>
+        </label>
+        <input
+          id="career-resume-url"
+          type="url"
+          required
+          value={resumeUrl}
+          onChange={(e) => setResumeUrl(e.target.value)}
+          placeholder="https://drive.google.com/..."
+          className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-brand-navy transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label
           htmlFor="career-message"
           className="mb-1 block text-xs font-semibold uppercase tracking-wide text-neutral-700"
         >
-          Message
+          Message / Cover Letter
         </label>
         <textarea
           id="career-message"
@@ -205,9 +263,10 @@ export function CareerForm() {
 
       <button
         type="submit"
-        className="cursor-pointer rounded-md bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        disabled={submitting || noRolesAvailable}
+        className="cursor-pointer rounded-md bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-65"
       >
-        Submit Application
+        {submitting ? "Submitting..." : "Submit Application"}
       </button>
     </form>
   );

@@ -2,6 +2,14 @@
 
 import { useState, type FormEvent } from "react";
 import { SITE_INFO } from "@/constants/site";
+import { inquiriesService } from "@/features/admin/services/inquiries.service";
+import { getApiErrorMessage } from "@/services/api-error";
+import {
+  isValidPhoneE164,
+  MAX_PHONE_LENGTH,
+  PHONE_VALIDATION_MESSAGE,
+  sanitizePhoneInput,
+} from "@/utils/phone";
 
 interface FormValues {
   name: string;
@@ -25,29 +33,65 @@ const INPUT_CLASS =
 export function ContactForm() {
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [error, setError] = useState<string | null>(null);
-  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!values.name.trim() || !values.email.trim()) {
-      setError("Please enter your Name and Email address.");
+    if (
+      !values.name.trim() ||
+      !values.email.trim() ||
+      !values.address.trim() ||
+      !values.message.trim()
+    ) {
+      setError("Please fill in your Name, Email, City/Address, and Message.");
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
       setError("Please enter a valid email address.");
       return;
     }
+
+    const phone = values.phone.trim();
+    if (!phone) {
+      setError("Please enter your Phone number with country code.");
+      return;
+    }
+    if (!isValidPhoneE164(phone)) {
+      setError(PHONE_VALIDATION_MESSAGE);
+      return;
+    }
+
     setError(null);
-    setSubmitted(true);
+    setSubmitting(true);
+    try {
+      const created = await inquiriesService.submitPublic({
+        name: values.name.trim(),
+        email: values.email.trim(),
+        phone,
+        address: values.address.trim(),
+        message: values.message.trim(),
+      });
+      setSubmittedRef(created?.id || "submitted");
+    } catch (err) {
+      setError(
+        getApiErrorMessage(
+          err,
+          "Unable to send your inquiry right now. Please try again or email us directly.",
+        ),
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   function handleReset() {
     setValues(INITIAL_VALUES);
     setError(null);
-    setSubmitted(false);
+    setSubmittedRef(null);
   }
 
-  if (submitted) {
+  if (submittedRef) {
     return (
       <div
         role="status"
@@ -57,15 +101,11 @@ export function ContactForm() {
           Thank you, {values.name}.
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-text-muted">
-          Your inquiry details have been validated. Because no backend mail
-          endpoint is connected yet, please also email{" "}
-          <a
-            href={`mailto:${SITE_INFO.primaryEmail}`}
-            className="font-semibold text-primary hover:underline"
-          >
-            {SITE_INFO.primaryEmail}
-          </a>{" "}
-          or call{" "}
+          Your inquiry has been received (Reference:{" "}
+          <span className="font-mono font-semibold text-secondary">
+            {submittedRef}
+          </span>
+          ). Our team will get back to you shortly. For urgent help, call{" "}
           <a
             href={SITE_INFO.primaryPhoneHref}
             className="font-semibold text-primary hover:underline"
@@ -144,18 +184,30 @@ export function ContactForm() {
             htmlFor="contact-phone"
             className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-text-muted"
           >
-            Phone
+            Phone <span className="text-accent">*</span>
           </label>
           <input
             id="contact-phone"
             name="phone"
             type="tel"
+            inputMode="tel"
+            required
+            maxLength={MAX_PHONE_LENGTH}
             autoComplete="tel"
             value={values.phone}
-            onChange={(e) => setValues({ ...values, phone: e.target.value })}
-            placeholder="+91"
+            onChange={(e) =>
+              setValues({
+                ...values,
+                phone: sanitizePhoneInput(e.target.value),
+              })
+            }
+            placeholder="+919303707049"
             className={INPUT_CLASS}
           />
+          <p className="mt-1 text-[11px] text-text-muted">
+            Include <span className="font-semibold">+</span> and country code
+            (10–15 digits)
+          </p>
         </div>
 
         <div>
@@ -163,15 +215,13 @@ export function ContactForm() {
             htmlFor="contact-address"
             className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-text-muted"
           >
-            City / Address{" "}
-            <span className="font-normal normal-case tracking-normal text-text-muted/75">
-              (optional)
-            </span>
+            City / Address <span className="text-accent">*</span>
           </label>
           <input
             id="contact-address"
             name="address"
             type="text"
+            required
             autoComplete="street-address"
             value={values.address}
             onChange={(e) => setValues({ ...values, address: e.target.value })}
@@ -186,11 +236,12 @@ export function ContactForm() {
           htmlFor="contact-message"
           className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-text-muted"
         >
-          Message
+          Message <span className="text-accent">*</span>
         </label>
         <textarea
           id="contact-message"
           name="message"
+          required
           rows={4}
           value={values.message}
           onChange={(e) => setValues({ ...values, message: e.target.value })}
@@ -202,13 +253,15 @@ export function ContactForm() {
       <div className="flex flex-wrap items-center gap-3 pt-1">
         <button
           type="submit"
-          className="cursor-pointer rounded-md bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          disabled={submitting}
+          className="cursor-pointer rounded-md bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-65"
         >
-          Send Your Message
+          {submitting ? "Sending..." : "Send Your Message"}
         </button>
         <button
           type="button"
           onClick={handleReset}
+          disabled={submitting}
           className="cursor-pointer rounded-md border border-border bg-white px-5 py-2.5 text-sm font-semibold text-secondary transition-colors hover:border-secondary hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
         >
           Reset

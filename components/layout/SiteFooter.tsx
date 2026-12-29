@@ -12,6 +12,7 @@ import {
   PhoneIcon,
   SocialIcon,
 } from "@/components/shared/Icons";
+import { AdminStatusLink } from "@/components/layout/AdminStatusLink";
 
 export function SiteFooter() {
   return (
@@ -130,19 +131,36 @@ export function SiteFooter() {
       </div>
 
       {/* Bottom Copyright Bar */}
-      <div className="bg-secondary-deep py-4">
-        <div className="site-container flex flex-col items-center justify-between gap-3 text-xs text-slate-400 sm:flex-row">
-          <p className="text-center sm:text-left">{SITE_INFO.copyright}</p>
-          <div className="flex flex-wrap items-center justify-center gap-5">
-            <Link href="/privacy-policy" className="hover:text-white">
+      <div className="border-t border-white/10 bg-secondary-deep py-4">
+        <div className="site-container flex flex-col items-center justify-between gap-3 text-xs text-slate-400 lg:flex-row">
+          <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center lg:justify-start lg:text-left">
+            <span>{SITE_INFO.copyright}</span>
+            <span aria-hidden="true" className="hidden text-slate-600 sm:inline">
+              ·
+            </span>
+            <span className="text-slate-400/90">
+              Crafted by{" "}
+              <Link
+                href="/"
+                className="font-semibold text-slate-200 transition-colors hover:text-primary"
+              >
+                {SITE_INFO.name}
+              </Link>
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <Link href="/privacy-policy" className="transition-colors hover:text-white">
               Privacy Policy
             </Link>
-            <Link href="/disclaimer" className="hover:text-white">
+            <Link href="/disclaimer" className="transition-colors hover:text-white">
               Disclaimer
             </Link>
-            <Link href="/sitemap" className="hover:text-white">
+            <Link href="/sitemap" className="transition-colors hover:text-white">
               Sitemap
             </Link>
+            <span aria-hidden="true" className="hidden h-3.5 w-px bg-white/15 sm:inline-block" />
+            <AdminStatusLink />
           </div>
         </div>
       </div>

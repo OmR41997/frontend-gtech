@@ -3,8 +3,8 @@ import { PageShell } from "@/components/layout/PageShell";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { CareerForm } from "@/features/career/components/CareerForm";
+import { LiveCareerOpenings } from "@/features/career/components/LiveCareerOpenings";
 import { PhoneIcon } from "@/components/shared/Icons";
-import { JOB_OPENINGS } from "@/constants/pages";
 import { SITE_INFO } from "@/constants/site";
 
 export const metadata: Metadata = {
@@ -74,36 +74,7 @@ export default function CareerPage() {
                   development at our Bilaspur office.
                 </p>
 
-                <ul className="mt-5 grid flex-1 grid-cols-1 gap-4 sm:grid-cols-2">
-                  {JOB_OPENINGS.map((job) => (
-                    <li
-                      key={job.id}
-                      className="flex h-full flex-col rounded-xl border border-slate-200/80 border-l-4 border-l-brand-blue bg-surface-light/70 p-4 transition-all duration-200 hover:border-brand-blue/40 hover:bg-white hover:shadow-md"
-                    >
-                      <h3 className="text-[15px] font-extrabold text-brand-blue">
-                        {job.title}
-                      </h3>
-                      <dl className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-slate-700">
-                        <div>
-                          <dt className="font-bold text-brand-navy">Skills:</dt>
-                          <dd>{job.communication}</dd>
-                        </div>
-                        <div>
-                          <dt className="inline font-bold text-brand-navy">
-                            Experience:{" "}
-                          </dt>
-                          <dd className="inline">{job.experience}</dd>
-                        </div>
-                        <div>
-                          <dt className="inline font-bold text-brand-navy">
-                            Qualification:{" "}
-                          </dt>
-                          <dd className="inline">{job.qualification}</dd>
-                        </div>
-                      </dl>
-                    </li>
-                  ))}
-                </ul>
+                <LiveCareerOpenings />
               </div>
             </ScrollReveal>
           </div>
