@@ -7,6 +7,7 @@ export type PermissionEffect = "allow" | "deny";
 
 export const APP_MODULES = [
   "heroes",
+  "products",
   "careers",
   "inquiries",
   "testimonials",
@@ -88,6 +89,79 @@ export interface HeroPayload {
   textAlignment?: HeroTextAlignment;
   order?: number;
   status?: RecordStatus;
+}
+
+/* ------------------------------- Products ------------------------------ */
+
+export type ProductCategory = "hardware" | "software";
+export type SoftwarePlatform = "desktop" | "web" | "mobile" | "cloud";
+
+export interface ProductVariantRecord {
+  name: string;
+  sku?: string | null;
+  imageUrl: string;
+  specs?: string[];
+}
+
+export interface ProductVariantPayload {
+  name: string;
+  sku?: string;
+  imageUrl: string;
+  specs?: string[];
+}
+
+export interface ProductRecord {
+  _id?: string;
+  id: string;
+  category: ProductCategory;
+  subCategory?: string | null;
+  name: string;
+  slug: string;
+  imageUrl: string;
+  imageAlt?: string | null;
+  summary: string;
+  features?: string[];
+  note?: string | null;
+  isFeatured: boolean;
+  order: number;
+  status: RecordStatus;
+  // Software-specific fields
+  version?: string | null;
+  platforms?: SoftwarePlatform[];
+  downloadUrl?: string | null;
+  demoUrl?: string | null;
+  systemRequirements?: string[];
+  // Hardware-specific fields
+  brand?: string | null;
+  warranty?: string | null;
+  variants?: ProductVariantRecord[];
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface ProductPayload {
+  category: ProductCategory;
+  subCategory?: string;
+  name: string;
+  slug?: string;
+  imageUrl: string;
+  imageAlt?: string;
+  summary: string;
+  features?: string[];
+  note?: string;
+  isFeatured?: boolean;
+  order?: number;
+  status?: RecordStatus;
+  // Software-specific fields (software only)
+  version?: string;
+  platforms?: SoftwarePlatform[];
+  downloadUrl?: string;
+  demoUrl?: string;
+  systemRequirements?: string[];
+  // Hardware-specific fields (hardware only)
+  brand?: string;
+  warranty?: string;
+  variants?: ProductVariantPayload[];
 }
 
 /* ------------------------------- Careers ------------------------------- */

@@ -36,6 +36,8 @@ const STATUS_TONES: Record<string, BadgeTone> = {
   part_time: "orange",
   remote: "purple",
   intern: "slate",
+  hardware: "blue",
+  software: "orange",
 };
 
 export function formatLabel(value: string): string {

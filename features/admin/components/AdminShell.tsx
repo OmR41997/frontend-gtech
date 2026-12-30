@@ -19,6 +19,7 @@ import {
   DashboardIcon,
   InboxIcon,
   LogOutIcon,
+  PackageIcon,
   PanelLeftIcon,
   SettingsIcon,
   SlidesIcon,
@@ -47,6 +48,7 @@ const ADMIN_SECTIONS: NavSection[] = [
     heading: "Content Management",
     items: [
       { label: "Hero Slides", href: "/admin/hero", icon: SlidesIcon },
+      { label: "Products", href: "/admin/products", icon: PackageIcon },
       { label: "Testimonials", href: "/admin/testimonials", icon: StarIcon },
     ],
   },

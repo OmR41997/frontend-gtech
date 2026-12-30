@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   BsBag,
@@ -8,57 +11,58 @@ import {
   BsMortarboard,
 } from "react-icons/bs";
 import type { IconType } from "react-icons";
-import { SOFTWARE_PRODUCTS } from "@/constants/home";
+import { productsService } from "@/features/admin/services/products.service";
+import type { ProductRecord } from "@/features/admin/types/admin.types";
+import { getApiErrorMessage } from "@/services/api-error";
 import { ArrowRightIcon } from "@/components/shared/Icons";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 
-interface ProductMeta {
-  category: string;
-  description: string;
-  icon: IconType;
-}
-
-const PRODUCT_META: Record<string, ProductMeta> = {
-  trading: {
-    category: "Accounting & Inventory",
-    description:
-      "Financial accounting, stock management, billing, and customizable invoices for traders.",
-    icon: BsGraphUpArrow,
-  },
-  school: {
-    category: "Education ERP",
-    description:
-      "Admissions, fee structures, transport tracking, user rights, and parent communication.",
-    icon: BsMortarboard,
-  },
-  garment: {
-    category: "Retail & POS",
-    description:
-      "Barcode-based billing, tag printing, and showroom accounting for fast retail counters.",
-    icon: BsBag,
-  },
-  hotel: {
-    category: "Hospitality",
-    description:
-      "Room reservations, direct check-ins, inventory automation, and guest invoicing.",
-    icon: BsBuilding,
-  },
-  medical: {
-    category: "Pharmacy & Healthcare",
-    description:
-      "Pharmacy ERP with batch and expiry tracking, party-wise discounts, and CRM.",
-    icon: BsCapsule,
-  },
-  pathology: {
-    category: "Diagnostic Lab",
-    description:
-      "Patient records, printable diagnostic test reports, and compact lab data storage.",
-    icon: BsClipboard2Pulse,
-  },
+const SLUG_ICON_MAP: Record<string, IconType> = {
+  "speed-plus": BsGraphUpArrow,
+  "i-genius": BsMortarboard,
+  "garment-store": BsBag,
+  "hotel-restaurant": BsBuilding,
+  miracle: BsCapsule,
+  "pathology-management": BsClipboard2Pulse,
 };
 
 export function SoftwareProductsSection() {
+  const [products, setProducts] = useState<ProductRecord[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    productsService
+      .listPublic({
+        category: "software",
+        limit: 24,
+        sortBy: "order",
+        orderBy: "asc",
+      })
+      .then((res) => {
+        if (!active) return;
+        const featured = res.data.filter((item) => item.isFeatured);
+        const list = featured.length > 0 ? featured : res.data;
+        setProducts(list.slice(0, 6));
+        setError(null);
+      })
+      .catch((err) => {
+        if (!active) return;
+        setError(
+          getApiErrorMessage(err, "Unable to load software products."),
+        );
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [reloadKey]);
+
   return (
     <section
       id="software-products"
@@ -82,58 +86,96 @@ export function SoftwareProductsSection() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {SOFTWARE_PRODUCTS.map((product, index) => {
-            const meta = PRODUCT_META[product.id];
-            const Icon = meta?.icon ?? BsGraphUpArrow;
-            return (
-              <ScrollReveal
-                key={product.id}
-                variant="up"
-                delay={(index % 3) * 40}
-                className="h-full"
+        {loading ? (
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 6 }).map((_, idx) => (
+              <div
+                key={idx}
+                className="overflow-hidden rounded-xl border border-border bg-white"
               >
-                <article className="card-clean card-clean-hover group flex h-full flex-col overflow-hidden">
-                  {/* Clean Brand-Matched Header Visual (replaces clashing third-party splash images) */}
-                  <div className="relative flex h-32 items-center justify-between overflow-hidden border-b border-border bg-gradient-to-br from-primary-tint via-[#f4f8fc] to-surface px-6">
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -right-6 -bottom-8 h-28 w-28 rounded-full border border-primary/15 bg-primary/[0.04]"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute top-0 left-0 h-[3px] w-14 bg-accent transition-all duration-300 group-hover:w-24"
-                    />
-                    <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-xl border border-primary/15 bg-white text-primary shadow-2xs transition-colors duration-200 group-hover:border-primary/40 group-hover:bg-primary group-hover:text-white">
-                      <Icon className="h-6 w-6" />
+                <div className="h-32 w-full animate-pulse bg-surface-alt" />
+                <div className="space-y-2 p-5">
+                  <div className="h-4 w-2/3 animate-pulse rounded bg-surface-alt" />
+                  <div className="h-3 w-full animate-pulse rounded bg-surface-alt" />
+                  <div className="h-3 w-1/3 animate-pulse rounded bg-surface-alt" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : error ? (
+          <div
+            role="alert"
+            className="rounded-xl border border-rose-200 bg-rose-50/70 p-6 text-center"
+          >
+            <p className="text-sm font-semibold text-rose-800">{error}</p>
+            <button
+              type="button"
+              onClick={() => {
+                setLoading(true);
+                setError(null);
+                setReloadKey((k) => k + 1);
+              }}
+              className="mt-3 cursor-pointer rounded-md bg-primary px-4 py-1.5 text-xs font-semibold text-white hover:bg-primary-hover"
+            >
+              Retry
+            </button>
+          </div>
+        ) : products.length === 0 ? (
+          <div className="rounded-xl border border-border bg-white p-8 text-center text-sm text-text-muted">
+            No active software products are published yet.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {products.map((product, index) => {
+              const Icon = SLUG_ICON_MAP[product.slug] ?? BsGraphUpArrow;
+              return (
+                <ScrollReveal
+                  key={product._id || product.id}
+                  variant="up"
+                  delay={(index % 3) * 40}
+                  className="h-full"
+                >
+                  <article className="card-clean card-clean-hover group flex h-full flex-col overflow-hidden">
+                    <div className="relative flex h-32 items-center justify-between overflow-hidden border-b border-border bg-gradient-to-br from-primary-tint via-[#f4f8fc] to-surface px-6">
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -right-6 -bottom-8 h-28 w-28 rounded-full border border-primary/15 bg-primary/[0.04]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute top-0 left-0 h-[3px] w-14 bg-accent transition-all duration-300 group-hover:w-24"
+                      />
+                      <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-xl border border-primary/15 bg-white text-primary shadow-2xs transition-colors duration-200 group-hover:border-primary/40 group-hover:bg-primary group-hover:text-white">
+                        <Icon className="h-6 w-6" />
+                      </div>
+                      <span className="relative z-10 rounded-full border border-border bg-white/90 px-3 py-1 text-[11px] font-medium text-text-muted">
+                        {product.subCategory ?? "Software Suite"}
+                      </span>
                     </div>
-                    <span className="relative z-10 rounded-full border border-border bg-white/90 px-3 py-1 text-[11px] font-medium text-text-muted">
-                      {meta?.category ?? "Software Suite"}
-                    </span>
-                  </div>
 
-                  <div className="flex flex-1 flex-col p-5">
-                    <h3 className="text-base font-bold text-secondary transition-colors group-hover:text-primary">
-                      <Link href={product.href}>{product.title}</Link>
-                    </h3>
-                    {meta?.description ? (
+                    <div className="flex flex-1 flex-col p-5">
+                      <h3 className="text-base font-bold text-secondary transition-colors group-hover:text-primary">
+                        <Link href={`/products/${product.slug}`}>
+                          {product.name}
+                        </Link>
+                      </h3>
                       <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-text-muted">
-                        {meta.description}
+                        {product.summary}
                       </p>
-                    ) : null}
-                    <Link
-                      href={product.href}
-                      className="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs font-semibold text-primary transition-colors group-hover:text-primary-hover"
-                    >
-                      View details
-                      <ArrowRightIcon className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </article>
-              </ScrollReveal>
-            );
-          })}
-        </div>
+                      <Link
+                        href={`/products/${product.slug}`}
+                        className="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs font-semibold text-primary transition-colors group-hover:text-primary-hover"
+                      >
+                        View details
+                        <ArrowRightIcon className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </article>
+                </ScrollReveal>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );
