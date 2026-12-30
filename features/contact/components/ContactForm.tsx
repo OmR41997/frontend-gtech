@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { SITE_INFO } from "@/constants/site";
 import { inquiriesService } from "@/features/admin/services/inquiries.service";
 import { getApiErrorMessage } from "@/services/api-error";
 import {
-  isValidPhoneE164,
   MAX_PHONE_LENGTH,
+  normalizePhoneAuto,
   PHONE_VALIDATION_MESSAGE,
   sanitizePhoneInput,
 } from "@/utils/phone";
@@ -36,6 +36,11 @@ export function ContactForm() {
   const [submitting, setSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
+  const detectedPhone = useMemo(
+    () => normalizePhoneAuto(values.phone),
+    [values.phone],
+  );
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (
@@ -52,12 +57,12 @@ export function ContactForm() {
       return;
     }
 
-    const phone = values.phone.trim();
-    if (!phone) {
-      setError("Please enter your Phone number with country code.");
+    const rawPhone = values.phone.trim();
+    if (!rawPhone) {
+      setError("Please enter your phone number.");
       return;
     }
-    if (!isValidPhoneE164(phone)) {
+    if (!detectedPhone.isValid) {
       setError(PHONE_VALIDATION_MESSAGE);
       return;
     }
@@ -68,7 +73,7 @@ export function ContactForm() {
       const created = await inquiriesService.submitPublic({
         name: values.name.trim(),
         email: values.email.trim(),
-        phone,
+        phone: detectedPhone.e164,
         address: values.address.trim(),
         message: values.message.trim(),
       });
@@ -186,27 +191,43 @@ export function ContactForm() {
           >
             Phone <span className="text-accent">*</span>
           </label>
-          <input
-            id="contact-phone"
-            name="phone"
-            type="tel"
-            inputMode="tel"
-            required
-            maxLength={MAX_PHONE_LENGTH}
-            autoComplete="tel"
-            value={values.phone}
-            onChange={(e) =>
-              setValues({
-                ...values,
-                phone: sanitizePhoneInput(e.target.value),
-              })
-            }
-            placeholder="+919303707049"
-            className={INPUT_CLASS}
-          />
+          <div className="relative">
+            <input
+              id="contact-phone"
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              required
+              maxLength={MAX_PHONE_LENGTH}
+              autoComplete="tel"
+              value={values.phone}
+              onChange={(e) =>
+                setValues({
+                  ...values,
+                  phone: sanitizePhoneInput(e.target.value),
+                })
+              }
+              placeholder="9303707049"
+              className={`${INPUT_CLASS} ${detectedPhone.country ? "pr-20" : ""}`}
+            />
+            {detectedPhone.country ? (
+              <span
+                aria-label={`Detected country ${detectedPhone.country.country}`}
+                className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full bg-primary-tint px-2 py-0.5 text-[10px] font-semibold text-primary"
+              >
+                {detectedPhone.country.label} +{detectedPhone.country.code}
+              </span>
+            ) : null}
+          </div>
           <p className="mt-1 text-[11px] text-text-muted">
-            Include <span className="font-semibold">+</span> and country code
-            (10–15 digits)
+            {detectedPhone.country && detectedPhone.isValid ? (
+              <>
+                Detected: <span className="font-semibold text-secondary">{detectedPhone.country.country}</span>{" "}
+                <span className="font-mono">({detectedPhone.e164})</span>
+              </>
+            ) : (
+              "Country code is auto-detected (defaults to India +91)."
+            )}
           </p>
         </div>
 

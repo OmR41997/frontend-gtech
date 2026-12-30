@@ -1,9 +1,21 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type FormEvent,
+} from "react";
 import { ExternalLinkIcon } from "@/components/shared/Icons";
 import type { PaginationMeta } from "@/services/api-client";
 import { getApiErrorMessage } from "@/services/api-error";
+import {
+  MAX_PHONE_LENGTH,
+  normalizePhoneAuto,
+  PHONE_VALIDATION_MESSAGE,
+  sanitizePhoneInput,
+} from "@/utils/phone";
 import { clientsService } from "../services/clients.service";
 import type {
   ClientPayload,
@@ -108,6 +120,11 @@ export function ClientsManager() {
 
   const [reloadKey, setReloadKey] = useState(0);
 
+  const detectedPhone = useMemo(
+    () => normalizePhoneAuto(form.phone),
+    [form.phone],
+  );
+
   const loadClients = useCallback(() => {
     setLoading(true);
     setReloadKey((k) => k + 1);
@@ -174,6 +191,12 @@ export function ClientsManager() {
       return;
     }
 
+    const rawPhone = form.phone.trim();
+    if (rawPhone && !detectedPhone.isValid) {
+      setFormError(PHONE_VALIDATION_MESSAGE);
+      return;
+    }
+
     const payload: ClientPayload = {
       name: form.name.trim(),
       logo: form.logo.trim() || undefined,
@@ -182,7 +205,7 @@ export function ClientsManager() {
       description: form.description.trim() || undefined,
       contactPerson: form.contactPerson.trim() || undefined,
       email: form.email.trim() || undefined,
-      phone: form.phone.trim() || undefined,
+      phone: rawPhone ? detectedPhone.e164 : undefined,
       country: form.country.trim() || undefined,
     };
 
@@ -587,16 +610,46 @@ export function ClientsManager() {
             </div>
             <div>
               <label htmlFor="clt-phone" className={LABEL_CLASS}>
-                Phone (E.164 format)
+                Phone
               </label>
-              <input
-                id="clt-phone"
-                type="tel"
-                value={form.phone}
-                onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                placeholder="+919329872778"
-                className={INPUT_CLASS}
-              />
+              <div className="relative">
+                <input
+                  id="clt-phone"
+                  type="tel"
+                  inputMode="tel"
+                  maxLength={MAX_PHONE_LENGTH}
+                  value={form.phone}
+                  onChange={(e) =>
+                    setForm({
+                      ...form,
+                      phone: sanitizePhoneInput(e.target.value),
+                    })
+                  }
+                  placeholder="9303707049"
+                  className={`${INPUT_CLASS} ${detectedPhone.country ? "pr-20" : ""}`}
+                />
+                {detectedPhone.country ? (
+                  <span
+                    aria-label={`Detected country ${detectedPhone.country.country}`}
+                    className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full bg-primary-tint px-2 py-0.5 text-[10px] font-semibold text-primary"
+                  >
+                    {detectedPhone.country.label} +{detectedPhone.country.code}
+                  </span>
+                ) : null}
+              </div>
+              <p className="mt-1 text-[11px] text-text-muted">
+                {detectedPhone.country && detectedPhone.isValid ? (
+                  <>
+                    Detected:{" "}
+                    <span className="font-semibold text-secondary">
+                      {detectedPhone.country.country}
+                    </span>{" "}
+                    <span className="font-mono">({detectedPhone.e164})</span>
+                  </>
+                ) : (
+                  "Country code is auto-detected (defaults to India +91)."
+                )}
+              </p>
             </div>
           </div>
 

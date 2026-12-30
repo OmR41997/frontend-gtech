@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { careersService } from "@/features/admin/services/careers.service";
 import type { CareerPostRecord } from "@/features/admin/types/admin.types";
 import { getApiErrorMessage } from "@/services/api-error";
 import {
-  isValidPhoneE164,
   MAX_PHONE_LENGTH,
+  normalizePhoneAuto,
   PHONE_VALIDATION_MESSAGE,
   sanitizePhoneInput,
 } from "@/utils/phone";
@@ -23,6 +23,8 @@ export function CareerForm() {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+
+  const detectedPhone = useMemo(() => normalizePhoneAuto(phone), [phone]);
 
   useEffect(() => {
     let active = true;
@@ -54,7 +56,7 @@ export function CareerForm() {
       setError("Please enter a valid email address.");
       return;
     }
-    if (!isValidPhoneE164(phone)) {
+    if (!detectedPhone.isValid) {
       setError(PHONE_VALIDATION_MESSAGE);
       return;
     }
@@ -72,7 +74,7 @@ export function CareerForm() {
         careerPostId: matchedPost._id,
         name: name.trim(),
         email: email.trim(),
-        mobile: phone.trim(),
+        mobile: detectedPhone.e164,
         resumeUrl: resumeUrl.trim(),
         coverLetter: message.trim() || undefined,
       });
@@ -178,20 +180,39 @@ export function CareerForm() {
           >
             Phone <span className="text-brand-orange">*</span>
           </label>
-          <input
-            id="career-phone"
-            type="tel"
-            inputMode="tel"
-            required
-            maxLength={MAX_PHONE_LENGTH}
-            value={phone}
-            onChange={(e) => setPhone(sanitizePhoneInput(e.target.value))}
-            placeholder="+919303707049"
-            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-brand-navy transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
-          />
+          <div className="relative">
+            <input
+              id="career-phone"
+              type="tel"
+              inputMode="tel"
+              required
+              maxLength={MAX_PHONE_LENGTH}
+              value={phone}
+              onChange={(e) => setPhone(sanitizePhoneInput(e.target.value))}
+              placeholder="9303707049"
+              className={`w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-brand-navy transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 focus:outline-none ${detectedPhone.country ? "pr-20" : ""}`}
+            />
+            {detectedPhone.country ? (
+              <span
+                aria-label={`Detected country ${detectedPhone.country.country}`}
+                className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full bg-primary-tint px-2 py-0.5 text-[10px] font-semibold text-primary"
+              >
+                {detectedPhone.country.label} +{detectedPhone.country.code}
+              </span>
+            ) : null}
+          </div>
           <p className="mt-1 text-[11px] text-slate-500">
-            Include <span className="font-semibold">+</span> and country code
-            (10–15 digits)
+            {detectedPhone.country && detectedPhone.isValid ? (
+              <>
+                Detected:{" "}
+                <span className="font-semibold text-brand-navy">
+                  {detectedPhone.country.country}
+                </span>{" "}
+                <span className="font-mono">({detectedPhone.e164})</span>
+              </>
+            ) : (
+              "Country code is auto-detected (defaults to India +91)."
+            )}
           </p>
         </div>
 
