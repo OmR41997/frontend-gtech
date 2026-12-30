@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
   type TouchEvent,
+  type TransitionEvent,
 } from "react";
 import Link from "next/link";
 import { productsService } from "@/features/admin/services/products.service";
@@ -30,14 +31,23 @@ interface ProductCardItem {
 const AUTOPLAY_INTERVAL_MS = 3200;
 const SWIPE_THRESHOLD_PX = 45;
 
+// First 6 match the reference homepage order; extra items slide in seamlessly.
 const CURATED_PRODUCTS: ProductCardItem[] = [
   {
     id: "cctv",
     slug: "cctv",
     name: "CCTV Cameras",
     imageUrl: "/assets/images/redesign/prod-cctv.png",
-    imageAlt: "Modern white dome CCTV camera",
+    imageAlt: "White dome CCTV security camera",
     href: "/products/cctv",
+  },
+  {
+    id: "ip-camera",
+    slug: "ip-camera",
+    name: "IP Cameras",
+    imageUrl: "/assets/images/team/ip-camera.jpg",
+    imageAlt: "White outdoor bullet IP surveillance camera",
+    href: "/products/ip-camera",
   },
   {
     id: "dvr",
@@ -50,18 +60,26 @@ const CURATED_PRODUCTS: ProductCardItem[] = [
   {
     id: "biometric",
     slug: "biometric-machine",
-    name: "Biometric Devices",
+    name: "Biometric Machines",
     imageUrl: "/assets/images/redesign/prod-biometric.png",
-    imageAlt: "Biometric fingerprint attendance and access control device",
+    imageAlt: "Biometric fingerprint attendance and access control machine",
     href: "/products/biometric-machine",
   },
   {
     id: "video-door-phone",
     slug: "video-door-phone",
-    name: "Video Door Phone",
+    name: "Video Door Phones",
     imageUrl: "/assets/images/redesign/prod-vdp.png",
-    imageAlt: "Video door phone indoor monitor and outdoor intercom camera",
+    imageAlt: "White video door phone indoor monitor",
     href: "/products/video-door-phone",
+  },
+  {
+    id: "power-supplies",
+    slug: "power-supply",
+    name: "Power Supplies",
+    imageUrl: "/assets/images/redesign/prod-power-supply.png",
+    imageAlt: "Metal perforated SMPS power supply unit for CCTV",
+    href: "/products/power-supply",
   },
   {
     id: "networking",
@@ -69,22 +87,6 @@ const CURATED_PRODUCTS: ProductCardItem[] = [
     name: "Networking",
     imageUrl: "/assets/images/redesign/prod-networking.png",
     imageAlt: "16-port black Gigabit Ethernet network switch",
-    href: "/products/ip-camera",
-  },
-  {
-    id: "power-supplies",
-    slug: "power-supply",
-    name: "Power Supplies",
-    imageUrl: "/assets/images/redesign/prod-power-supply.png",
-    imageAlt: "Perforated metal CCTV SMPS power supply unit",
-    href: "/products/power-supply",
-  },
-  {
-    id: "ip-camera",
-    slug: "ip-camera",
-    name: "IP Cameras",
-    imageUrl: "/assets/images/team/ip-camera.jpg",
-    imageAlt: "White outdoor bullet IP surveillance camera",
     href: "/products/ip-camera",
   },
 ];
@@ -118,7 +120,7 @@ export function SecurityProductsCarousel() {
   const touchStartXRef = useRef<number | null>(null);
   const snapTimerRef = useRef<number | null>(null);
 
-  // Merge any additional active hardware products from the backend while keeping the 6 core redesign cards first
+  // Merge any additional active hardware products from the backend while keeping the 6 core cards first
   useEffect(() => {
     let active = true;
     productsService
@@ -132,7 +134,9 @@ export function SecurityProductsCarousel() {
         if (!active || !res.data.length) return;
         const existingSlugs = new Set(CURATED_PRODUCTS.map((p) => p.slug));
         const extraProducts = res.data
-          .filter((item) => !existingSlugs.has(item.slug) && Boolean(item.imageUrl))
+          .filter(
+            (item) => !existingSlugs.has(item.slug) && Boolean(item.imageUrl),
+          )
           .map(mapProductToCard);
         if (!extraProducts.length) return;
         setProducts([...CURATED_PRODUCTS, ...extraProducts]);
@@ -225,18 +229,27 @@ export function SecurityProductsCarousel() {
     setTrackIndex((prev) => (prev <= 0 ? total : prev - 1));
   }, [canSlide, total]);
 
-  const handleTransitionEnd = useCallback(() => {
-    if (!canSlide) return;
-    if (trackIndex >= effectiveVisible + total) {
-      setIsAnimating(false);
-      setTrackIndex(
-        effectiveVisible + (trackIndex - (effectiveVisible + total)),
-      );
-    } else if (trackIndex < effectiveVisible) {
-      setIsAnimating(false);
-      setTrackIndex(trackIndex + total);
-    }
-  }, [canSlide, effectiveVisible, total, trackIndex]);
+  const handleTransitionEnd = useCallback(
+    (event: TransitionEvent<HTMLDivElement>) => {
+      if (
+        !canSlide ||
+        event.target !== event.currentTarget ||
+        event.propertyName !== "transform"
+      ) {
+        return;
+      }
+      if (trackIndex >= effectiveVisible + total) {
+        setIsAnimating(false);
+        setTrackIndex(
+          effectiveVisible + (trackIndex - (effectiveVisible + total)),
+        );
+      } else if (trackIndex < effectiveVisible) {
+        setIsAnimating(false);
+        setTrackIndex(trackIndex + total);
+      }
+    },
+    [canSlide, effectiveVisible, total, trackIndex],
+  );
 
   const paused = !canSlide || pausedByInteraction || tabHidden || reducedMotion;
 
@@ -278,31 +291,32 @@ export function SecurityProductsCarousel() {
   return (
     <section
       id="security-products"
-      className="bg-white pb-12 pt-14 sm:pb-14 sm:pt-16"
+      aria-label="Popular Security Products"
+      className="bg-white pb-14 pt-6 sm:pb-16 lg:pb-20"
     >
       <div className="site-container">
         {/* Header Row */}
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-md">
-            <h2 className="text-[30px] leading-tight font-bold tracking-[-0.025em] text-[#102033] sm:text-[34px]">
-              Our Products
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-9">
+          <div>
+            <h2 className="flex items-center gap-3 text-[24px] leading-tight font-bold tracking-[-0.025em] text-[#181f29] sm:text-[28px] lg:text-[30px]">
+              <span
+                aria-hidden="true"
+                className="inline-block h-[2.5px] w-8 shrink-0 rounded-full bg-[#f27b1d]"
+              />
+              <span>Popular Security Products</span>
             </h2>
-            <div
-              aria-hidden="true"
-              className="mt-2 mb-3 h-[3px] w-12 rounded-full bg-[#f26513]"
-            />
-            <p className="text-[14.5px] leading-relaxed text-[#6b7a8c] sm:text-[15.5px]">
-              Reliable security and surveillance products for homes, offices,
-              and enterprises.
+            <p className="mt-2 text-[14px] leading-relaxed text-[#526071] sm:pl-11 sm:text-[15px]">
+              Reliable and high-performance security products for complete
+              protection.
             </p>
           </div>
 
-          <div className="flex shrink-0 items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3.5">
             <Link
-              href="/products"
-              className="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-[#0d5ca6] transition-colors hover:text-[#f26513]"
+              href="/products#hardware"
+              className="inline-flex items-center gap-2 text-[14.5px] font-semibold text-[#0b539b] transition-colors hover:text-[#f27b1d]"
             >
-              View All Products
+              <span>View All Products</span>
               <ArrowRightIcon className="h-4 w-4" />
             </Link>
 
@@ -312,7 +326,7 @@ export function SecurityProductsCarousel() {
                 onClick={stepPrev}
                 disabled={!canSlide}
                 aria-label="Previous product"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-[#102033] shadow-2xs transition-colors hover:border-[#0d5ca6] hover:bg-[#0d5ca6] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#e5ecf4] bg-white text-[#181f29] shadow-[0_4px_12px_-6px_rgba(15,35,60,0.16)] transition-colors hover:border-[#0b539b] hover:bg-[#0b539b] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ChevronLeftIcon className="h-4 w-4" />
               </button>
@@ -321,7 +335,7 @@ export function SecurityProductsCarousel() {
                 onClick={stepNext}
                 disabled={!canSlide}
                 aria-label="Next product"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-[#102033] shadow-2xs transition-colors hover:border-[#0d5ca6] hover:bg-[#0d5ca6] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#e5ecf4] bg-white text-[#181f29] shadow-[0_4px_12px_-6px_rgba(15,35,60,0.16)] transition-colors hover:border-[#0b539b] hover:bg-[#0b539b] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ChevronRightIcon className="h-4 w-4" />
               </button>
@@ -338,7 +352,7 @@ export function SecurityProductsCarousel() {
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-          <div className="-mx-2 overflow-hidden py-1">
+          <div className="-mx-2 overflow-hidden py-3">
             <div
               onTransitionEnd={handleTransitionEnd}
               className={`flex will-change-transform ${
@@ -359,18 +373,18 @@ export function SecurityProductsCarousel() {
                 >
                   <Link
                     href={product.href}
-                    className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200/85 bg-[#f3f6fa] p-2 pb-4 shadow-[0_2px_10px_rgba(15,35,60,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-[#0d5ca6]/35 hover:bg-[#edf3f9] hover:shadow-[0_12px_26px_-10px_rgba(13,92,166,0.18)]"
+                    className="group flex h-full flex-col items-center rounded-2xl border border-[#e5ecf4] bg-white px-3 pt-3.5 pb-5 shadow-[0_10px_28px_-18px_rgba(15,35,60,0.18)] transition-all duration-250 hover:-translate-y-1 hover:border-[#0b539b]/35 hover:shadow-[0_18px_36px_-16px_rgba(11,83,155,0.22)]"
                   >
-                    <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-lg bg-white p-3">
+                    <div className="flex aspect-square w-full items-center justify-center rounded-xl bg-[#f8fbff] p-2.5 transition-colors duration-200 group-hover:bg-[#f0f6fe]">
                       <ProductImage
                         src={product.imageUrl}
                         alt={product.imageAlt}
-                        width={260}
-                        height={234}
-                        className="h-full w-full object-contain p-1 transition-transform duration-300 group-hover:scale-105"
+                        width={220}
+                        height={220}
+                        className="h-full w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
-                    <p className="mt-3.5 line-clamp-1 text-center text-[13.5px] leading-snug font-bold text-[#102033] transition-colors group-hover:text-[#0d5ca6] sm:text-[14px]">
+                    <p className="mt-3 flex min-h-[2.6em] items-center justify-center line-clamp-2 text-center text-[14px] leading-snug font-bold text-[#181f29] transition-colors group-hover:text-[#0b539b] sm:text-[14.5px]">
                       {product.name}
                     </p>
                   </Link>

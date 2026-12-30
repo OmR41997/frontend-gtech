@@ -8,22 +8,22 @@
  * Clean cool surfaces:    #eef3f8 / #f4f7fb
  */
 :root {
-  --color-primary: #1466ab;
-  --color-primary-hover: #0e528d;
-  --color-primary-bright: #0d6efd;
-  --color-primary-tint: #ebf3fa;
+  --color-primary: #0b539b;
+  --color-primary-hover: #08417b;
+  --color-primary-bright: #1473d2;
+  --color-primary-tint: #edf5fd;
   --color-secondary: #0a2540;
   --color-secondary-mid: #0e3256;
   --color-secondary-deep: #071b30;
-  --color-accent: #f26513;
-  --color-accent-hover: #d8540b;
-  --color-accent-tint: #fff3eb;
+  --color-accent: #f27b1d;
+  --color-accent-hover: #d96710;
+  --color-accent-tint: #fff4ea;
   --color-background: #ffffff;
-  --color-surface: #eef3f8;
-  --color-surface-alt: #e3ebf3;
-  --color-text: #162436;
-  --color-text-muted: #526277;
-  --color-border: #d8e1ec;
+  --color-surface: #f2f7fd;
+  --color-surface-alt: #e6f0fb;
+  --color-text: #181f29;
+  --color-text-muted: #526071;
+  --color-border: #e5ecf4;
 
   /* Compatibility aliases for existing utility classes across inner routes */
   --background: var(--color-background);
