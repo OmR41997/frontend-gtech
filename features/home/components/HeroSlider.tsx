@@ -152,12 +152,15 @@ export function HeroSlider() {
         aria-label="Loading featured content"
         className="relative w-full overflow-hidden bg-[#06182c]"
       >
-        <div className="site-container flex min-h-[420px] flex-col justify-center py-14 sm:min-h-[480px] lg:h-[540px] xl:h-[580px]">
-          <div className="max-w-2xl space-y-4">
-            <div className="h-3.5 w-40 animate-pulse rounded bg-white/15" />
-            <div className="h-10 w-full max-w-xl animate-pulse rounded-md bg-white/15 sm:h-12" />
-            <div className="h-5 w-full max-w-lg animate-pulse rounded bg-white/10" />
-            <div className="h-11 w-48 animate-pulse rounded-md bg-accent/40" />
+        <div className="site-container flex min-h-[430px] flex-col justify-center py-14 sm:min-h-[480px] lg:h-[520px] xl:h-[560px]">
+          <div className="max-w-xl space-y-4">
+            <div className="h-3.5 w-36 animate-pulse rounded bg-white/15" />
+            <div className="h-11 w-full animate-pulse rounded-md bg-white/15 sm:h-14" />
+            <div className="h-5 w-4/5 animate-pulse rounded bg-white/10" />
+            <div className="mt-2 flex gap-3">
+              <div className="h-11 w-48 animate-pulse rounded-md bg-accent/40" />
+              <div className="h-11 w-28 animate-pulse rounded-md bg-white/15" />
+            </div>
           </div>
         </div>
       </section>
@@ -208,12 +211,13 @@ export function HeroSlider() {
     activeSlide.category!.trim().toLowerCase() !==
       activeSlide.title.trim().toLowerCase();
 
+  // Strong directional navy scrim on left keeps every slide crisp (including light showcase image)
   const scrimClass =
     textAlignment === "center"
-      ? "bg-gradient-to-b from-[#061526]/70 via-[#061526]/45 to-[#061526]/75"
+      ? "bg-gradient-to-b from-[#061526]/75 via-[#061526]/45 to-[#061526]/75"
       : textAlignment === "right"
-        ? "bg-gradient-to-l from-[#061526]/92 via-[#061526]/65 to-[#061526]/20"
-        : "bg-gradient-to-r from-[#061526]/92 via-[#061526]/65 to-[#061526]/20";
+        ? "bg-gradient-to-l from-[#06182c]/95 via-[#06182c]/78 to-[#06182c]/10"
+        : "bg-gradient-to-r from-[#06182c]/96 via-[#06182c]/78 via-45% to-[#06182c]/10";
 
   const contentAlignClass =
     textAlignment === "center"
@@ -227,7 +231,7 @@ export function HeroSlider() {
       ref={sectionRef}
       id="home"
       aria-roledescription="carousel"
-      aria-label="Featured security and IT solutions"
+      aria-label="Featured security and surveillance solutions"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
@@ -238,14 +242,19 @@ export function HeroSlider() {
       }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative w-full overflow-hidden bg-[#061526]"
+      className="relative w-full overflow-hidden bg-[#06182c]"
     >
-      <div className="relative min-h-[420px] w-full sm:min-h-[480px] lg:h-[540px] xl:h-[580px]">
-        {/* Full-bleed backend hero images — rendered as-is */}
+      <div className="relative min-h-[430px] w-full sm:min-h-[480px] lg:h-[520px] xl:h-[560px]">
+        {/* Full-bleed backend hero images from MongoDB */}
         {slides.map((slide, index) => {
           const isActive = index === activeIndex;
           const isLocal = slide.imageUrl.startsWith("/");
           const altText = slide.imageAlt || slide.title;
+          const imagePosClass =
+            slide.textAlignment === "left"
+              ? "object-right sm:object-[80%_center] lg:object-right"
+              : "object-center";
+
           return (
             <div
               key={slide._id || slide.id}
@@ -261,144 +270,175 @@ export function HeroSlider() {
                   fill
                   sizes="100vw"
                   preload={index === 0}
-                  className="object-cover object-center"
+                  className={`object-cover ${imagePosClass}`}
                 />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={slide.imageUrl}
                   alt={isActive ? altText : ""}
-                  className="h-full w-full object-cover object-center"
+                  className={`h-full w-full object-cover ${imagePosClass}`}
                 />
               )}
             </div>
           );
         })}
 
-        {/* Directional dark navy scrim for crisp text legibility */}
+        {/* Directional dark navy gradient scrim matching mockup composition */}
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute inset-0 z-[1] transition-colors duration-500 ${scrimClass}`}
         />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-20 bg-gradient-to-t from-[#061526]/70 to-transparent"
+        />
 
-        {/* Sweeping Brand Orange Curved Corner Ribbons (subtle so image stays clear) */}
+        {/* Sweeping Brand Orange Curved Bottom Ribbons (matching mockup) */}
         <svg
           aria-hidden="true"
           viewBox="0 0 1440 160"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-20 w-full sm:h-24 lg:h-28"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-24 w-full sm:h-28 lg:h-32"
         >
           <path
-            d="M0,38 C95,105 185,142 300,160 L0,160 Z"
+            d="M0,18 C110,95 220,140 360,160 L0,160 Z"
             fill="#f26513"
-            opacity="0.9"
+            opacity="0.92"
           />
           <path
-            d="M1440,38 C1345,105 1255,142 1140,160 L1440,160 Z"
+            d="M0,62 C105,118 205,148 310,160 L0,160 Z"
+            fill="#c74706"
+            opacity="0.65"
+          />
+          <path
+            d="M1440,8 C1310,96 1185,140 1050,160 L1440,160 Z"
             fill="#f26513"
-            opacity="0.9"
+            opacity="0.92"
+          />
+          <path
+            d="M1440,56 C1330,115 1220,146 1110,160 L1440,160 Z"
+            fill="#c74706"
+            opacity="0.65"
           />
         </svg>
 
-        {/* Backend Slide Content — strictly driven by DB fields */}
-        <div className="site-container relative z-10 flex h-full min-h-[420px] flex-col justify-center pb-14 pt-12 sm:min-h-[480px] lg:h-[540px] xl:h-[580px]">
+        {/* Glowing Orange Security Shield Accent on Right Edge (matching mockup) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-5 top-1/2 z-[3] hidden -translate-y-1/2 rounded-2xl border border-accent/55 bg-[#06182c]/55 p-3 shadow-[0_0_30px_rgba(242,101,19,0.55)] backdrop-blur-xs xl:flex"
+        >
+          <svg
+            viewBox="0 0 48 56"
+            className="h-12 w-10 text-accent"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M24 3 42 10v16c0 12.5-7.8 22.8-18 27C13.8 48.8 6 38.5 6 26V10L24 3Z" />
+            <rect x="14" y="21" width="15" height="9" rx="2" />
+            <path d="m29 24 6-3v9l-6-3" />
+            <circle cx="19" cy="25.5" r="1.5" fill="currentColor" />
+          </svg>
+        </div>
+
+        {/* Slide Content — Mockup Text Layout driven by Backend DB fields */}
+        <div className="site-container relative z-10 flex h-full min-h-[430px] flex-col justify-center pb-16 pt-12 sm:min-h-[480px] lg:h-[520px] xl:h-[560px]">
           <div
             key={slideKey}
             role="group"
             aria-roledescription="slide"
             aria-label={`Slide ${activeIndex + 1} of ${total}: ${activeSlide.title}`}
-            className={`flex max-w-3xl flex-col ${contentAlignClass}`}
+            className={`flex max-w-xl flex-col ${contentAlignClass}`}
           >
             {showCategory ? (
-              <p className="mb-3 inline-flex items-center gap-3 text-xs font-bold tracking-[0.14em] text-white uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-[13px]">
+              <p className="mb-3 inline-flex items-center gap-3 text-xs font-bold tracking-[0.16em] text-white uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-[13px]">
+                <span>{activeSlide.category}</span>
                 <span
                   aria-hidden="true"
-                  className="inline-block h-[2.5px] w-10 rounded-full bg-accent"
+                  className="inline-block h-[2.5px] w-14 rounded-full bg-accent"
                 />
-                {activeSlide.category}
-                {textAlignment === "center" ? (
-                  <span
-                    aria-hidden="true"
-                    className="inline-block h-[2.5px] w-10 rounded-full bg-accent"
-                  />
-                ) : null}
               </p>
             ) : null}
 
-            <h1 className="text-3xl leading-[1.1] font-bold tracking-[-0.025em] text-white drop-shadow-[0_3px_22px_rgba(0,0,0,0.75)] sm:text-4xl lg:text-[54px]">
+            <h1 className="text-3xl leading-[1.08] font-bold tracking-[-0.025em] text-white drop-shadow-[0_3px_22px_rgba(0,0,0,0.7)] sm:text-4xl lg:text-[52px]">
               {activeSlide.title}
             </h1>
 
             {activeSlide.subtitle ? (
-              <p className="mt-4 max-w-2xl text-[15px] leading-relaxed font-medium text-slate-100 drop-shadow-[0_2px_14px_rgba(0,0,0,0.75)] sm:text-lg">
+              <p className="mt-4 max-w-lg text-[14.5px] leading-relaxed font-medium text-slate-100 drop-shadow-[0_2px_14px_rgba(0,0,0,0.7)] sm:text-[16px]">
                 {activeSlide.subtitle}
               </p>
             ) : null}
 
-            {activeSlide.ctaLabel && activeSlide.ctaHref ? (
-              <div className="mt-7">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              {activeSlide.ctaLabel && activeSlide.ctaHref ? (
                 <Link
                   href={activeSlide.ctaHref}
-                  className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(242,101,19,0.75)] transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 text-[13.5px] font-semibold text-white shadow-[0_10px_24px_-8px_rgba(242,101,19,0.75)] transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   {activeSlide.ctaLabel}
                   <ArrowRightIcon className="h-4 w-4" />
                 </Link>
-              </div>
-            ) : null}
+              ) : null}
+
+              <Link
+                href="/contact"
+                className="inline-flex items-center rounded-md border border-white/65 bg-white/5 px-6 py-3 text-[13.5px] font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Contact Us
+              </Link>
+            </div>
           </div>
         </div>
 
-        {/* Bottom Controls (only when multiple active slides exist) */}
+        {/* Bottom-Center Carousel Dots & Side Arrows */}
         {total > 1 ? (
           <>
-            <div className="absolute inset-x-0 bottom-0 z-20 pb-5 sm:pb-6">
-              <div className="site-container flex items-center justify-between gap-4">
-                <div
-                  role="tablist"
-                  aria-label="Choose slide"
-                  className="flex items-center gap-2"
-                >
-                  {slides.map((slide, index) => {
-                    const selected = index === activeIndex;
-                    return (
-                      <button
-                        key={slide._id || slide.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={selected}
-                        aria-label={`Show slide ${index + 1}: ${slide.title}`}
-                        onClick={() => goToSlide(index)}
-                        className={`h-2.5 cursor-pointer rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-                          selected
-                            ? "w-8 bg-accent"
-                            : "w-2.5 bg-white/60 hover:bg-white"
-                        }`}
-                      />
-                    );
-                  })}
-                </div>
-
-                <div className="flex items-center gap-2">
+            <div
+              role="tablist"
+              aria-label="Choose slide"
+              className="absolute inset-x-0 bottom-5 z-20 flex items-center justify-center gap-2.5"
+            >
+              {slides.map((slide, index) => {
+                const selected = index === activeIndex;
+                return (
                   <button
+                    key={slide._id || slide.id}
                     type="button"
-                    onClick={goPrev}
-                    aria-label="Previous slide"
-                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-white/25 bg-[#061526]/70 text-white backdrop-blur-xs transition-colors hover:border-accent hover:bg-accent"
-                  >
-                    <ChevronLeftIcon className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={goNext}
-                    aria-label="Next slide"
-                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-white/25 bg-[#061526]/70 text-white backdrop-blur-xs transition-colors hover:border-accent hover:bg-accent"
-                  >
-                    <ChevronRightIcon className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
+                    role="tab"
+                    aria-selected={selected}
+                    aria-label={`Show slide ${index + 1}: ${slide.title}`}
+                    onClick={() => goToSlide(index)}
+                    className={`h-2.5 cursor-pointer rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                      selected
+                        ? "w-2.5 bg-accent ring-2 ring-accent/45"
+                        : "w-2.5 bg-white/85 hover:bg-white"
+                    }`}
+                  />
+                );
+              })}
             </div>
+
+            {/* Subtle Prev/Next Arrows on Hover / Desktop */}
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Previous slide"
+              className="absolute left-3 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-[#061526]/65 text-white backdrop-blur-xs transition-colors hover:border-accent hover:bg-accent lg:flex"
+            >
+              <ChevronLeftIcon className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Next slide"
+              className="absolute right-3 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-[#061526]/65 text-white backdrop-blur-xs transition-colors hover:border-accent hover:bg-accent lg:flex"
+            >
+              <ChevronRightIcon className="h-5 w-5" />
+            </button>
 
             <div
               aria-hidden="true"
