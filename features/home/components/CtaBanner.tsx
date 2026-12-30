@@ -1,37 +1,49 @@
+import Image from "next/image";
 import Link from "next/link";
-import { SITE_INFO } from "@/constants/site";
-import { ArrowRightIcon, PhoneIcon } from "@/components/shared/Icons";
+import { ArrowRightIcon } from "@/components/shared/Icons";
 
 export function CtaBanner() {
   return (
-    <section aria-label="Start a project" className="bg-primary py-14 sm:py-16">
-      <div className="site-container">
-        <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-bold tracking-[-0.02em] text-white sm:text-3xl">
-              Planning a software, website, or security project?
-            </h2>
-            <p className="mt-2 text-sm text-white/85 sm:text-base">
-              Speak with our Bilaspur team to schedule a live product demo or
-              request a practical project estimate.
-            </p>
-          </div>
+    <section
+      aria-label="Secure your space and streamline your business"
+      className="relative w-full overflow-hidden bg-[#102f54]"
+    >
+      <div className="relative min-h-[250px] w-full sm:min-h-[270px] lg:min-h-[285px]">
+        {/* Full-bleed dusk skyline & bullet CCTV camera background */}
+        <Image
+          src="/assets/images/redesign/cta-banner.png"
+          alt="White bullet CCTV security camera overlooking a twilight city skyline"
+          fill
+          sizes="100vw"
+          className="object-cover object-right"
+        />
 
-          <div className="flex shrink-0 flex-wrap items-center gap-3">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-md bg-white px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-surface"
-            >
-              Contact Us
-              <ArrowRightIcon className="h-4 w-4" />
-            </Link>
-            <a
-              href={SITE_INFO.primaryPhoneHref}
-              className="inline-flex items-center gap-2 rounded-md border border-white/40 bg-transparent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              <PhoneIcon className="h-4 w-4" />
-              {SITE_INFO.primaryPhone}
-            </a>
+        {/* Deep navy gradient scrim for crisp left-side white typography */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0c2747]/95 via-[#133b66]/82 via-55% to-transparent"
+        />
+
+        <div className="site-container relative z-10 flex min-h-[250px] flex-col justify-center py-12 sm:min-h-[270px] lg:min-h-[285px]">
+          <div className="max-w-xl">
+            <h2 className="text-[28px] leading-[1.15] font-bold tracking-[-0.025em] text-white sm:text-[34px] lg:text-[38px]">
+              Secure Your Space,
+              <br />
+              Streamline Your Business
+            </h2>
+            <p className="mt-3.5 text-[14.5px] leading-relaxed text-white/88 sm:text-[15.5px]">
+              Get the right security products and IT solutions from Gtech IT
+              World.
+            </p>
+            <div className="mt-6">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#f26513] px-6 py-3 text-[14.5px] font-semibold text-white shadow-[0_8px_22px_-6px_rgba(242,101,19,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#d8540b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Contact Us Today
+                <ArrowRightIcon className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </div>
       </div>

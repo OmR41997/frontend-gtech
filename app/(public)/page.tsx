@@ -1,29 +1,23 @@
 import { PageShell } from "@/components/layout/PageShell";
 import { HeroSlider } from "@/features/home/components/HeroSlider";
 import { TrustHighlightsStrip } from "@/features/home/components/TrustHighlightsStrip";
-import { AboutSection } from "@/features/home/components/AboutSection";
 import { SecurityProductsCarousel } from "@/features/home/components/SecurityProductsCarousel";
-import { ServicesSection } from "@/features/home/components/ServicesSection";
 import { SoftwareProductsSection } from "@/features/home/components/SoftwareProductsSection";
-import { ClientsStrip } from "@/features/home/components/ClientsStrip";
+import { CtaBanner } from "@/features/home/components/CtaBanner";
 
 export default function HomePage() {
   return (
     <PageShell>
-      {/* 1. Hero Banner — Live Backend Security Slide */}
+      {/* 1. Full-bleed Hero Banner */}
       <HeroSlider />
       {/* 2. 4-Column Trust Highlights Strip */}
       <TrustHighlightsStrip />
-      {/* 3. About Gtech IT World — Security & Surveillance Focus */}
-      <AboutSection />
-      {/* 4. Primary: Our Security Products (6-Card Row) */}
+      {/* 3. Our Products (6-Card Security Grid) */}
       <SecurityProductsCarousel />
-      {/* 5. Security Consultation CTA Band */}
+      {/* 4. IT & Software Solutions Feature Card */}
       <SoftwareProductsSection />
-      {/* 6. Compact Secondary Strip: Additional Software & IT Services */}
-      <ServicesSection />
-      {/* 7. Our Clientele (rendered when client logos are available from API) */}
-      <ClientsStrip />
+      {/* 5. Bottom CTA Banner */}
+      <CtaBanner />
     </PageShell>
   );
 }

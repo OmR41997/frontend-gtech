@@ -9,7 +9,7 @@ interface PageShellProps {
 
 export function PageShell({ children }: PageShellProps) {
   return (
-    <div className="public-dark flex min-h-screen flex-col bg-background text-text">
+    <div className="flex min-h-screen flex-col bg-background text-text">
       <HeaderNav />
       <main className="page-enter flex-1">{children}</main>
       <SiteFooter />
