@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { ChevronDownIcon } from "@/components/shared/Icons";
 import type { PaginationMeta } from "@/services/api-client";
 import { getApiErrorMessage } from "@/services/api-error";
 import { productsService } from "../services/products.service";
 import type {
+  CategoryTreeNode,
   ProductCategory,
   ProductPayload,
   ProductRecord,
@@ -13,6 +14,10 @@ import type {
   RecordStatus,
   SoftwarePlatform,
 } from "../types/admin.types";
+import {
+  CategoriesManager,
+  flattenCategoryTree,
+} from "./CategoriesManager";
 import {
   EditIcon,
   PlusIcon,
@@ -63,6 +68,7 @@ interface VariantFormRow {
 interface ProductFormState {
   category: ProductCategory;
   subCategory: string;
+  categoryId: string;
   name: string;
   imageUrl: string;
   imageAlt: string;
@@ -93,6 +99,7 @@ const EMPTY_VARIANT: VariantFormRow = {
 const EMPTY_FORM: ProductFormState = {
   category: "software",
   subCategory: "",
+  categoryId: "",
   name: "",
   imageUrl: "",
   imageAlt: "",
@@ -111,6 +118,45 @@ const EMPTY_FORM: ProductFormState = {
   variants: [],
 };
 
+interface SubCategoryChoice {
+  id: string;
+  name: string;
+  slug: string;
+  parentPath: string;
+  rootName: string;
+  rootSlug: string;
+}
+
+function collectSubCategoryChoices(
+  nodes: CategoryTreeNode[],
+  ancestors: { name: string; slug: string }[] = [],
+): SubCategoryChoice[] {
+  const result: SubCategoryChoice[] = [];
+  for (const node of nodes) {
+    const id = getRecordId(node);
+    if (ancestors.length > 0) {
+      const root = ancestors[0];
+      result.push({
+        id,
+        name: node.name,
+        slug: node.slug,
+        parentPath: ancestors.map((a) => a.name).join(" → "),
+        rootName: root.name,
+        rootSlug: root.slug.toLowerCase(),
+      });
+    }
+    if (node.children?.length) {
+      result.push(
+        ...collectSubCategoryChoices(node.children, [
+          ...ancestors,
+          { name: node.name, slug: node.slug },
+        ]),
+      );
+    }
+  }
+  return result;
+}
+
 function splitLines(text: string): string[] {
   return text
     .split(/\r?\n/)
@@ -119,9 +165,16 @@ function splitLines(text: string): string[] {
 }
 
 function toFormState(product: ProductRecord): ProductFormState {
+  const resolvedCategoryId =
+    typeof product.categoryId === "string"
+      ? product.categoryId
+      : product.categoryId
+        ? getRecordId(product.categoryId)
+        : "";
   return {
     category: product.category,
     subCategory: product.subCategory ?? "",
+    categoryId: resolvedCategoryId,
     name: product.name,
     imageUrl: product.imageUrl,
     imageAlt: product.imageAlt ?? "",
@@ -148,6 +201,12 @@ function toFormState(product: ProductRecord): ProductFormState {
 
 export function ProductsManager() {
   const toast = useToast();
+  const [activeTab, setActiveTab] = useState<"products" | "categories">(
+    "products",
+  );
+  const [categoryTree, setCategoryTree] = useState<CategoryTreeNode[]>([]);
+  const [categoryReloadKey, setCategoryReloadKey] = useState(0);
+  const [categoryNodeFilter, setCategoryNodeFilter] = useState("");
   const [items, setItems] = useState<ProductRecord[]>([]);
   const [meta, setMeta] = useState<PaginationMeta>(INITIAL_META);
   const [loading, setLoading] = useState(true);
@@ -173,6 +232,62 @@ export function ProductsManager() {
     setReloadKey((k) => k + 1);
   }, []);
 
+  const refreshCategoryTree = useCallback(() => {
+    setCategoryReloadKey((k) => k + 1);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    productsService
+      .getCategoryTreeAdmin()
+      .then((nodes) => {
+        if (active) setCategoryTree(Array.isArray(nodes) ? nodes : []);
+      })
+      .catch(() => {
+        // Non-blocking: category tree dropdown simply stays empty if unavailable
+      });
+    return () => {
+      active = false;
+    };
+  }, [categoryReloadKey]);
+
+  const categoryOptions = useMemo(
+    () => flattenCategoryTree(categoryTree),
+    [categoryTree],
+  );
+
+  const categoryNameById = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const opt of categoryOptions) {
+      map.set(opt.id, opt.node.name);
+      if (opt.node._id) map.set(opt.node._id, opt.node.name);
+      if (opt.node.id) map.set(opt.node.id, opt.node.name);
+    }
+    return map;
+  }, [categoryOptions]);
+
+  const subCategoryChoices = useMemo(
+    () => collectSubCategoryChoices(categoryTree),
+    [categoryTree],
+  );
+
+  const groupedSubCategories = useMemo(() => {
+    const groups = new Map<string, SubCategoryChoice[]>();
+    for (const choice of subCategoryChoices) {
+      const list = groups.get(choice.parentPath) ?? [];
+      list.push(choice);
+      groups.set(choice.parentPath, list);
+    }
+    return Array.from(groups.entries());
+  }, [subCategoryChoices]);
+
+  const selectedSubCategory = useMemo(
+    () =>
+      subCategoryChoices.find((choice) => choice.id === form.categoryId) ??
+      null,
+    [subCategoryChoices, form.categoryId],
+  );
+
   useEffect(() => {
     let active = true;
     productsService
@@ -181,6 +296,7 @@ export function ProductsManager() {
         limit: 10,
         search: search.trim() || undefined,
         category: categoryFilter || undefined,
+        categoryId: categoryNodeFilter || undefined,
         status: statusFilter || undefined,
         sortBy: "order",
         orderBy: "asc",
@@ -201,7 +317,7 @@ export function ProductsManager() {
     return () => {
       active = false;
     };
-  }, [page, search, categoryFilter, statusFilter, reloadKey, toast]);
+  }, [page, search, categoryFilter, categoryNodeFilter, statusFilter, reloadKey, toast]);
 
   function openCreate(defaultCategory: ProductCategory = "software") {
     setEditing(null);
@@ -216,9 +332,36 @@ export function ProductsManager() {
 
   function openEdit(product: ProductRecord) {
     setEditing(product);
-    setForm(toFormState(product));
+    const nextForm = toFormState(product);
+    if (!nextForm.categoryId && nextForm.subCategory) {
+      const matched = subCategoryChoices.find(
+        (choice) =>
+          choice.name.toLowerCase() === nextForm.subCategory.toLowerCase() &&
+          choice.rootSlug === nextForm.category,
+      );
+      if (matched) {
+        nextForm.categoryId = matched.id;
+      }
+    }
+    setForm(nextForm);
     setFormError(null);
     setModalOpen(true);
+  }
+
+  function handleSubCategoryChange(categoryId: string) {
+    const choice = subCategoryChoices.find((c) => c.id === categoryId);
+    if (!choice) {
+      setForm((prev) => ({ ...prev, categoryId: "", subCategory: "" }));
+      return;
+    }
+    const derivedType: ProductCategory =
+      choice.rootSlug === "hardware" ? "hardware" : "software";
+    setForm((prev) => ({
+      ...prev,
+      categoryId: choice.id,
+      subCategory: choice.name,
+      category: derivedType,
+    }));
   }
 
   function togglePlatform(platform: SoftwarePlatform) {
@@ -259,6 +402,10 @@ export function ProductsManager() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (subCategoryChoices.length > 0 && !form.categoryId) {
+      setFormError("Please select a sub-category.");
+      return;
+    }
     if (!form.name.trim() || !form.summary.trim() || !form.imageUrl.trim()) {
       setFormError("Name, summary, and image URL are required.");
       return;
@@ -273,6 +420,7 @@ export function ProductsManager() {
     const payload: ProductPayload = {
       category: form.category,
       subCategory: form.subCategory.trim() || undefined,
+      categoryId: form.categoryId ? form.categoryId : editing ? null : undefined,
       name: form.name.trim(),
       imageUrl: form.imageUrl.trim(),
       imageAlt: form.imageAlt.trim() || undefined,
@@ -387,25 +535,58 @@ export function ProductsManager() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={loadProducts}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-border bg-white px-3 py-2 text-xs font-semibold text-secondary hover:bg-surface"
-          >
-            <RefreshIcon className="h-3.5 w-3.5" />
-            Refresh
-          </button>
-          <button
-            type="button"
-            onClick={() => openCreate()}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-hover"
-          >
-            <PlusIcon className="h-4 w-4" />
-            Add Product
-          </button>
+          {activeTab === "products" ? (
+            <>
+              <button
+                type="button"
+                onClick={loadProducts}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-border bg-white px-3 py-2 text-xs font-semibold text-secondary hover:bg-surface"
+              >
+                <RefreshIcon className="h-3.5 w-3.5" />
+                Refresh
+              </button>
+              <button
+                type="button"
+                onClick={() => openCreate()}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-hover"
+              >
+                <PlusIcon className="h-4 w-4" />
+                Add Product
+              </button>
+            </>
+          ) : null}
         </div>
       </div>
 
+      {/* Tabs */}
+      <div className="inline-flex rounded-lg border border-border bg-white p-1">
+        <button
+          type="button"
+          onClick={() => setActiveTab("products")}
+          className={`cursor-pointer rounded-md px-4 py-1.5 text-xs font-semibold transition-colors ${
+            activeTab === "products"
+              ? "bg-primary text-white"
+              : "text-text-muted hover:text-secondary"
+          }`}
+        >
+          Products ({meta.total})
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("categories")}
+          className={`cursor-pointer rounded-md px-4 py-1.5 text-xs font-semibold transition-colors ${
+            activeTab === "categories"
+              ? "bg-primary text-white"
+              : "text-text-muted hover:text-secondary"
+          }`}
+        >
+          Categories ({categoryOptions.length})
+        </button>
+      </div>
+
+      {activeTab === "categories" ? (
+        <CategoriesManager onCategoriesChange={refreshCategoryTree} />
+      ) : (
       <div className="overflow-hidden rounded-xl border border-border bg-white">
         <div className="flex flex-col gap-3 border-b border-border bg-surface/30 p-4 sm:flex-row sm:items-center">
           <div className="relative min-w-0 flex-1">
@@ -438,6 +619,27 @@ export function ProductsManager() {
               </select>
               <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-text-muted" />
             </div>
+            {categoryOptions.length > 0 ? (
+              <div className="relative">
+                <select
+                  aria-label="Filter by category hierarchy"
+                  value={categoryNodeFilter}
+                  onChange={(e) => {
+                    setCategoryNodeFilter(e.target.value);
+                    setPage(1);
+                  }}
+                  className={FILTER_SELECT_CLASS}
+                >
+                  <option value="">All tree categories</option>
+                  {categoryOptions.map((opt) => (
+                    <option key={opt.id} value={opt.id}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-text-muted" />
+              </div>
+            ) : null}
             <div className="relative">
               <select
                 aria-label="Filter by status"
@@ -531,6 +733,13 @@ export function ProductsManager() {
                     </td>
                     <td className="px-4 py-3">
                       <StatusBadge value={product.category} />
+                      {product.categoryId ? (
+                        <p className="mt-1 truncate text-[11px] font-medium text-text-muted">
+                          {typeof product.categoryId === "object"
+                            ? product.categoryId.name
+                            : categoryNameById.get(product.categoryId) || "Linked"}
+                        </p>
+                      ) : null}
                     </td>
                     <td className="px-4 py-3 text-xs text-text-muted">
                       {product.category === "software" ? (
@@ -625,6 +834,7 @@ export function ProductsManager() {
 
         <Pagination meta={meta} onPageChange={setPage} />
       </div>
+      )}
 
       <Modal
         open={modalOpen}
@@ -647,44 +857,53 @@ export function ProductsManager() {
             </div>
           ) : null}
 
-          {/* Category Switcher */}
+          {/* Direct Sub-category Picker (auto-fetches Parent Category) */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="product-category" className={LABEL_CLASS}>
-                Category *
+              <label htmlFor="product-category-id" className={LABEL_CLASS}>
+                Sub-category *
               </label>
               <select
-                id="product-category"
-                value={form.category}
-                onChange={(e) =>
-                  setForm({
-                    ...form,
-                    category: e.target.value as ProductCategory,
-                  })
-                }
+                id="product-category-id"
+                required={subCategoryChoices.length > 0}
+                value={form.categoryId}
+                onChange={(e) => handleSubCategoryChange(e.target.value)}
                 className={INPUT_CLASS}
               >
-                <option value="software">Software</option>
-                <option value="hardware">Hardware</option>
+                <option value="">Select sub-category...</option>
+                {groupedSubCategories.map(([groupLabel, choices]) => (
+                  <optgroup key={groupLabel} label={groupLabel}>
+                    {choices.map((choice) => (
+                      <option key={choice.id} value={choice.id}>
+                        {choice.name}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
               </select>
             </div>
             <div>
-              <label htmlFor="product-subcategory" className={LABEL_CLASS}>
-                Sub-category
-              </label>
-              <input
-                id="product-subcategory"
-                value={form.subCategory}
-                onChange={(e) =>
-                  setForm({ ...form, subCategory: e.target.value })
-                }
-                placeholder={
-                  form.category === "software"
-                    ? "e.g. Accounting & Inventory"
-                    : "e.g. Surveillance"
-                }
-                className={INPUT_CLASS}
-              />
+              <span className={LABEL_CLASS}>Parent Category (Auto)</span>
+              <div className="flex h-[38px] items-center justify-between rounded-md border border-border bg-surface/70 px-3 text-sm">
+                {selectedSubCategory ? (
+                  <>
+                    <span className="truncate font-medium text-secondary">
+                      {selectedSubCategory.parentPath}
+                    </span>
+                    <StatusBadge
+                      value={
+                        selectedSubCategory.rootSlug === "hardware"
+                          ? "hardware"
+                          : "software"
+                      }
+                    />
+                  </>
+                ) : (
+                  <span className="text-text-muted/80">
+                    Auto-filled from sub-category
+                  </span>
+                )}
+              </div>
             </div>
           </div>
 

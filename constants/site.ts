@@ -129,20 +129,20 @@ export const FOOTER_QUICK_LINKS: NavLinkItem[] = [
   { label: "Contact Us", href: "/contact" },
 ];
 
-export const FOOTER_SOFTWARE_LINKS: NavLinkItem[] = [
-  { label: "Trading Management Software", href: "/products/speed-plus" },
-  { label: "School Management Software", href: "/products/i-genius" },
-  { label: "Hotel-Restaurant Management Software", href: "/products/hotel-restaurant" },
-  { label: "Medical Management Software", href: "/products/miracle" },
-  { label: "Pathology Management Software", href: "/products/pathology-management" },
-  { label: "Red Apple 10.0", href: "/products/red-apple" },
-  { label: "Coaching Management Software", href: "/products/focus-plus" },
+export const FOOTER_SECURITY_LINKS: NavLinkItem[] = [
+  { label: "CCTV Cameras", href: "/products/cctv" },
+  { label: "IP Cameras", href: "/products/ip-camera" },
+  { label: "DVR & Recording Systems", href: "/products/dvr" },
+  { label: "Biometric Machine", href: "/products/biometric-machine" },
+  { label: "Video Door Phone (VDP)", href: "/products/video-door-phone" },
+  { label: "Intercom (Indoor Security)", href: "/products#hardware" },
+  { label: "Power Supply & Accessories", href: "/products/power-supply" },
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { id: "facebook", label: "Facebook", href: "/contact" },
-  { id: "twitter", label: "Twitter", href: "/contact" },
-  { id: "google-plus", label: "Google Plus", href: "/contact" },
+  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/gtechitworld" },
+  { id: "twitter", label: "Twitter", href: "https://twitter.com/gtechitworld" },
+  { id: "google-plus", label: "Google Plus", href: "mailto:info@gtechitworld.com" },
   { id: "instagram", label: "Instagram", href: "https://www.instagram.com/gtechitworld/", external: true },
-  { id: "pinterest", label: "Pinterest", href: "/contact" },
+  { id: "pinterest", label: "Pinterest", href: "https://in.pinterest.com/gtechitworld" },
 ];

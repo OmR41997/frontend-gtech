@@ -111,11 +111,46 @@ export interface ProductVariantPayload {
   specs?: string[];
 }
 
+export interface CategoryParentRef {
+  _id?: string;
+  id: string;
+  name: string;
+  slug: string;
+}
+
+export interface CategoryRecord {
+  _id?: string;
+  id: string;
+  name: string;
+  slug: string;
+  parentId?: string | CategoryParentRef | null;
+  description?: string | null;
+  imageUrl?: string | null;
+  order: number;
+  status: RecordStatus;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface CategoryTreeNode extends CategoryRecord {
+  children: CategoryTreeNode[];
+}
+
+export interface CategoryPayload {
+  name: string;
+  parentId?: string | null;
+  description?: string;
+  imageUrl?: string;
+  order?: number;
+  status?: RecordStatus;
+}
+
 export interface ProductRecord {
   _id?: string;
   id: string;
   category: ProductCategory;
   subCategory?: string | null;
+  categoryId?: string | CategoryParentRef | null;
   name: string;
   slug: string;
   imageUrl: string;
@@ -143,6 +178,7 @@ export interface ProductRecord {
 export interface ProductPayload {
   category: ProductCategory;
   subCategory?: string;
+  categoryId?: string | null;
   name: string;
   imageUrl: string;
   imageAlt?: string;
