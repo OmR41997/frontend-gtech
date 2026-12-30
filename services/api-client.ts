@@ -1,7 +1,7 @@
 import { ApiError } from "./api-error";
 
 export const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_API_URL?.trim() || "http://localhost:9000/api/v1"
+  process.env.NEXT_PUBLIC_API_URL?.trim() || "https://backend-gtech-ned1.onrender.com/api/v1"
 ).replace(/\/+$/, "");
 
 export const TOKEN_STORAGE_KEYS = {
