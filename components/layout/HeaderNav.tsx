@@ -22,7 +22,7 @@ export function HeaderNav() {
 
   useEffect(() => {
     function handleScroll() {
-      setIsScrolled(window.scrollY > 36);
+      setIsScrolled(window.scrollY > 8);
     }
 
     handleScroll();
@@ -45,7 +45,7 @@ export function HeaderNav() {
   }
 
   return (
-    <div
+    <header
       className={`sticky top-0 z-50 w-full border-b border-border bg-white transition-shadow duration-200 ${
         isScrolled ? "shadow-[0_4px_20px_rgba(27,36,46,0.08)]" : ""
       }`}
@@ -221,7 +221,7 @@ export function HeaderNav() {
 
         {/* Mobile Navigation Drawer */}
         {mobileOpen ? (
-          <div className="max-h-[calc(100dvh-110px)] overflow-y-auto border-t border-border pb-5 pt-3 lg:hidden">
+          <div className="max-h-[calc(100dvh-70px)] overflow-y-auto border-t border-border pb-5 pt-3 lg:hidden">
             <ul className="space-y-1">
               {MAIN_NAV_ITEMS.map((item) => {
                 const subItems = item.children ?? [];
@@ -319,6 +319,6 @@ export function HeaderNav() {
           </div>
         ) : null}
       </div>
-    </div>
+    </header>
   );
 }
