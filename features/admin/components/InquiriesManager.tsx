@@ -44,7 +44,6 @@ export function InquiriesManager() {
 
   const [viewing, setViewing] = useState<InquiryRecord | null>(null);
   const [editing, setEditing] = useState<InquiryRecord | null>(null);
-  const [editStatus, setEditStatus] = useState<InquiryStatus>("pending");
   const [editAddress, setEditAddress] = useState("");
   const [editMessage, setEditMessage] = useState("");
   const [saving, setSaving] = useState(false);
@@ -89,7 +88,6 @@ export function InquiriesManager() {
 
   function openEdit(item: InquiryRecord) {
     setEditing(item);
-    setEditStatus(item.status);
     setEditAddress(item.address);
     setEditMessage(item.message);
   }
@@ -110,7 +108,6 @@ export function InquiriesManager() {
     setSaving(true);
     try {
       await inquiriesService.update(getRecordId(editing), {
-        status: editStatus,
         address: editAddress.trim(),
         message: editMessage.trim(),
       });
@@ -331,21 +328,6 @@ export function InquiriesManager() {
         maxWidthClass="max-w-lg"
       >
         <form onSubmit={handleSaveEdit} className="space-y-4">
-          <div>
-            <label htmlFor="inq-status" className={LABEL_CLASS}>
-              Status
-            </label>
-            <select
-              id="inq-status"
-              value={editStatus}
-              onChange={(e) => setEditStatus(e.target.value as InquiryStatus)}
-              className={INPUT_CLASS}
-            >
-              <option value="pending">Pending</option>
-              <option value="resolved">Resolved</option>
-              <option value="rejected">Rejected</option>
-            </select>
-          </div>
           <div>
             <label htmlFor="inq-address" className={LABEL_CLASS}>
               Address

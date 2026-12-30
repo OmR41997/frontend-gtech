@@ -8,6 +8,7 @@ export type PermissionEffect = "allow" | "deny";
 export const APP_MODULES = [
   "heroes",
   "products",
+  "clients",
   "careers",
   "inquiries",
   "testimonials",
@@ -143,7 +144,6 @@ export interface ProductPayload {
   category: ProductCategory;
   subCategory?: string;
   name: string;
-  slug?: string;
   imageUrl: string;
   imageAlt?: string;
   summary: string;
@@ -162,6 +162,39 @@ export interface ProductPayload {
   brand?: string;
   warranty?: string;
   variants?: ProductVariantPayload[];
+}
+
+/* ------------------------------- Clients ------------------------------- */
+
+export interface ClientRecord {
+  _id?: string;
+  id: string;
+  name: string;
+  slug: string;
+  logo?: string | null;
+  website?: string | null;
+  industry?: string | null;
+  description?: string | null;
+  contactPerson?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  country?: string | null;
+  status: RecordStatus;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface ClientPayload {
+  name: string;
+  logo?: string;
+  website?: string;
+  industry?: string;
+  description?: string;
+  contactPerson?: string;
+  email?: string;
+  phone?: string;
+  country?: string;
+  status?: RecordStatus;
 }
 
 /* ------------------------------- Careers ------------------------------- */
@@ -203,7 +236,6 @@ export interface CareerPostRecord {
 
 export interface CareerPostPayload {
   title: string;
-  slug?: string;
   employmentType?: EmploymentType;
   experience: string;
   qualification: string;

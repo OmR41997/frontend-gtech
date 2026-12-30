@@ -64,7 +64,6 @@ export function RolesTab() {
   const [editing, setEditing] = useState<RoleRecord | null>(null);
   const [name, setName] = useState("");
   const [roleCode, setRoleCode] = useState("sub-admin");
-  const [status, setStatus] = useState<RecordStatus>("active");
   const [matrix, setMatrix] = useState<Record<string, PermissionMatrixEntry>>(
     {},
   );
@@ -105,7 +104,6 @@ export function RolesTab() {
     setEditing(null);
     setName("");
     setRoleCode("sub-admin");
-    setStatus("active");
     setMatrix({});
     setModalOpen(true);
   }
@@ -114,7 +112,6 @@ export function RolesTab() {
     setEditing(role);
     setName(role.name);
     setRoleCode(role.rolecode);
-    setStatus(role.status);
     const map: Record<string, PermissionMatrixEntry> = {};
     (role.permissionMatrix ?? []).forEach((entry) => {
       map[entry.module] = { ...entry, actions: [...entry.actions] };
@@ -159,7 +156,6 @@ export function RolesTab() {
       if (editing) {
         await settingsService.updateRole(getRecordId(editing), {
           name: name.trim(),
-          status,
           permissionMatrix,
         });
         toast.success("Role updated.");
@@ -177,6 +173,20 @@ export function RolesTab() {
       toast.error(getApiErrorMessage(err, "Unable to save role."));
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function toggleStatus(role: RoleRecord) {
+    const nextStatus: RecordStatus =
+      role.status === "active" ? "inactive" : "active";
+    try {
+      await settingsService.updateRole(getRecordId(role), {
+        status: nextStatus,
+      });
+      toast.success(`Role marked as ${nextStatus}.`);
+      await loadRoles();
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, "Unable to update role status."));
     }
   }
 
@@ -257,7 +267,14 @@ export function RolesTab() {
                     {role.permissionMatrix?.length ?? 0} module(s)
                   </td>
                   <td className="px-4 py-3">
-                    <StatusBadge value={role.status} />
+                    <button
+                      type="button"
+                      onClick={() => toggleStatus(role)}
+                      title="Click to toggle active/inactive"
+                      className="cursor-pointer"
+                    >
+                      <StatusBadge value={role.status} />
+                    </button>
                   </td>
                   <td className="px-4 py-3 text-right">
                     <div className="inline-flex items-center gap-1">
@@ -296,7 +313,7 @@ export function RolesTab() {
         maxWidthClass="max-w-3xl"
       >
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="role-name" className={LABEL_CLASS}>
                 Role Name *
@@ -330,22 +347,6 @@ export function RolesTab() {
                 ) : null}
               </select>
             </div>
-            {editing ? (
-              <div>
-                <label htmlFor="role-status" className={LABEL_CLASS}>
-                  Status
-                </label>
-                <select
-                  id="role-status"
-                  value={status}
-                  onChange={(e) => setStatus(e.target.value as RecordStatus)}
-                  className={INPUT_CLASS}
-                >
-                  <option value="active">Active</option>
-                  <option value="inactive">Inactive</option>
-                </select>
-              </div>
-            ) : null}
           </div>
 
           <div className="overflow-x-auto rounded-lg border border-border">

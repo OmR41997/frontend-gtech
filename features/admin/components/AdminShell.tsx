@@ -49,6 +49,7 @@ const ADMIN_SECTIONS: NavSection[] = [
     items: [
       { label: "Hero Slides", href: "/admin/hero", icon: SlidesIcon },
       { label: "Products", href: "/admin/products", icon: PackageIcon },
+      { label: "Clients", href: "/admin/clients", icon: BuildingIcon },
       { label: "Testimonials", href: "/admin/testimonials", icon: StarIcon },
     ],
   },

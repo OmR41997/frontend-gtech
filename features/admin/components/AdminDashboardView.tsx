@@ -7,12 +7,14 @@ import {
   BsArrowRight,
   BsBoxSeam,
   BsBriefcase,
+  BsBuilding,
   BsInbox,
   BsPeople,
   BsStar,
 } from "react-icons/bs";
 import { getApiErrorMessage } from "@/services/api-error";
 import { careersService } from "../services/careers.service";
+import { clientsService } from "../services/clients.service";
 import { inquiriesService } from "../services/inquiries.service";
 import { productsService } from "../services/products.service";
 import { testimonialsService } from "../services/testimonials.service";
@@ -24,6 +26,7 @@ import { StatusBadge } from "./ui/StatusBadge";
 
 interface DashboardCounts {
   products: number;
+  clients: number;
   careerPosts: number;
   applications: number;
   inquiries: number;
@@ -32,6 +35,7 @@ interface DashboardCounts {
 
 const INITIAL_COUNTS: DashboardCounts = {
   products: 0,
+  clients: 0,
   careerPosts: 0,
   applications: 0,
   inquiries: 0,
@@ -62,6 +66,7 @@ export function AdminDashboardView() {
       inquiriesService.list({ limit: 5, orderBy: "desc" }),
       testimonialsService.list({ limit: 1 }),
       productsService.listAdmin({ limit: 1 }),
+      clientsService.listAdmin({ limit: 1 }),
     ]).then((results) => {
       if (!active) return;
       const errors: string[] = [];
@@ -99,6 +104,12 @@ export function AdminDashboardView() {
         errors.push(`Products: ${getApiErrorMessage(results[4].reason)}`);
       }
 
+      if (results[5].status === "fulfilled") {
+        nextCounts.clients = results[5].value.meta.total;
+      } else {
+        errors.push(`Clients: ${getApiErrorMessage(results[5].reason)}`);
+      }
+
       setCounts(nextCounts);
       if (errors.length > 0) {
         setWarning(
@@ -119,6 +130,13 @@ export function AdminDashboardView() {
       href: "/admin/products",
       icon: BsBoxSeam,
       accent: "text-primary bg-primary-tint",
+    },
+    {
+      label: "Clients",
+      value: counts.clients,
+      href: "/admin/clients",
+      icon: BsBuilding,
+      accent: "text-sky-700 bg-sky-50",
     },
     {
       label: "Career Posts",
@@ -179,7 +197,7 @@ export function AdminDashboardView() {
         </div>
       ) : null}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {cards.map((card) => {
           const Icon = card.icon;
           return (

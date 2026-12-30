@@ -53,7 +53,6 @@ interface UserFormState {
   name: string;
   email: string;
   password: string;
-  status: RecordStatus;
   roleCode: string;
   orgName: string;
   orgCode: string;
@@ -64,7 +63,6 @@ const EMPTY_FORM: UserFormState = {
   name: "",
   email: "",
   password: "",
-  status: "active",
   roleCode: "sub-admin",
   orgName: "",
   orgCode: "",
@@ -141,7 +139,6 @@ export function UsersTab() {
       name: displayName ?? "",
       email: user.email,
       password: "",
-      status: user.status,
       roleCode: user.roles?.[0]?.rolecode ?? "",
       orgName: user.organization?.name ?? "",
       orgCode: user.organization?.code ?? "",
@@ -180,7 +177,6 @@ export function UsersTab() {
           email: form.email.trim(),
           name: form.name.trim() || undefined,
           password: form.password || undefined,
-          status: form.status,
           role: form.roleCode ? { roleCode: form.roleCode } : undefined,
           organization,
         });
@@ -201,6 +197,20 @@ export function UsersTab() {
       setFormError(getApiErrorMessage(err, "Unable to save user."));
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function toggleStatus(user: UserRecord) {
+    const nextStatus: RecordStatus =
+      user.status === "active" ? "inactive" : "active";
+    try {
+      await settingsService.updateUser(getRecordId(user), {
+        status: nextStatus,
+      });
+      toast.success(`User marked as ${nextStatus}.`);
+      await loadUsers();
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, "Unable to update user status."));
     }
   }
 
@@ -323,7 +333,14 @@ export function UsersTab() {
                     {u.organization?.name || "—"}
                   </td>
                   <td className="px-4 py-3">
-                    <StatusBadge value={u.status} />
+                    <button
+                      type="button"
+                      onClick={() => toggleStatus(u)}
+                      title="Click to toggle active/inactive"
+                      className="cursor-pointer"
+                    >
+                      <StatusBadge value={u.status} />
+                    </button>
                   </td>
                   <td className="px-4 py-3 text-right">
                     <div className="inline-flex items-center gap-1">
@@ -395,7 +412,7 @@ export function UsersTab() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="usr-password" className={LABEL_CLASS}>
                 {editing ? "New Password (optional)" : "Password *"}
@@ -429,24 +446,6 @@ export function UsersTab() {
                 ))}
               </select>
             </div>
-            {editing ? (
-              <div>
-                <label htmlFor="usr-status" className={LABEL_CLASS}>
-                  Status
-                </label>
-                <select
-                  id="usr-status"
-                  value={form.status}
-                  onChange={(e) =>
-                    setForm({ ...form, status: e.target.value as RecordStatus })
-                  }
-                  className={INPUT_CLASS}
-                >
-                  <option value="active">Active</option>
-                  <option value="inactive">Inactive</option>
-                </select>
-              </div>
-            ) : null}
           </div>
 
           <div className="rounded-lg border border-border bg-surface/60 p-4">

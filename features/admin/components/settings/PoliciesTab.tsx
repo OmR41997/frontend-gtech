@@ -53,7 +53,6 @@ export function PoliciesTab() {
   const [editing, setEditing] = useState<PolicyRecord | null>(null);
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
-  const [status, setStatus] = useState<RecordStatus>("active");
   const [matrix, setMatrix] = useState<Record<string, PermissionMatrixEntry>>(
     {},
   );
@@ -94,7 +93,6 @@ export function PoliciesTab() {
     setEditing(null);
     setName("");
     setDescription("");
-    setStatus("active");
     setMatrix({
       inquiries: { module: "inquiries", actions: ["read"], scope: "all" },
     });
@@ -105,7 +103,6 @@ export function PoliciesTab() {
     setEditing(policy);
     setName(policy.name);
     setDescription(policy.description ?? "");
-    setStatus(policy.status);
     const map: Record<string, PermissionMatrixEntry> = {};
     (policy.permissions ?? []).forEach((entry) => {
       map[entry.module] = { ...entry, actions: [...entry.actions] };
@@ -148,7 +145,6 @@ export function PoliciesTab() {
         await settingsService.updatePolicy(getRecordId(editing), {
           name: name.trim(),
           description: description.trim() || undefined,
-          status,
           permissions,
         });
         toast.success("Policy updated.");
@@ -166,6 +162,20 @@ export function PoliciesTab() {
       toast.error(getApiErrorMessage(err, "Unable to save policy."));
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function toggleStatus(policy: PolicyRecord) {
+    const nextStatus: RecordStatus =
+      policy.status === "active" ? "inactive" : "active";
+    try {
+      await settingsService.updatePolicy(getRecordId(policy), {
+        status: nextStatus,
+      });
+      toast.success(`Policy marked as ${nextStatus}.`);
+      await loadPolicies();
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, "Unable to update policy status."));
     }
   }
 
@@ -250,7 +260,14 @@ export function PoliciesTab() {
                     {policy.permissions?.length ?? 0} module(s)
                   </td>
                   <td className="px-4 py-3">
-                    <StatusBadge value={policy.status} />
+                    <button
+                      type="button"
+                      onClick={() => toggleStatus(policy)}
+                      title="Click to toggle active/inactive"
+                      className="cursor-pointer"
+                    >
+                      <StatusBadge value={policy.status} />
+                    </button>
                   </td>
                   <td className="px-4 py-3 text-right">
                     <div className="inline-flex items-center gap-1">
@@ -287,35 +304,17 @@ export function PoliciesTab() {
         maxWidthClass="max-w-3xl"
       >
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label htmlFor="pol-name" className={LABEL_CLASS}>
-                Policy Name *
-              </label>
-              <input
-                id="pol-name"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className={INPUT_CLASS}
-              />
-            </div>
-            {editing ? (
-              <div>
-                <label htmlFor="pol-status" className={LABEL_CLASS}>
-                  Status
-                </label>
-                <select
-                  id="pol-status"
-                  value={status}
-                  onChange={(e) => setStatus(e.target.value as RecordStatus)}
-                  className={INPUT_CLASS}
-                >
-                  <option value="active">Active</option>
-                  <option value="inactive">Inactive</option>
-                </select>
-              </div>
-            ) : null}
+          <div>
+            <label htmlFor="pol-name" className={LABEL_CLASS}>
+              Policy Name *
+            </label>
+            <input
+              id="pol-name"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className={INPUT_CLASS}
+            />
           </div>
 
           <div>
