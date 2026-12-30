@@ -66,11 +66,7 @@ export function SiteFooter() {
               institutions.
             </p>
 
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-[10px] font-semibold tracking-[0.08em] text-slate-200 uppercase">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-accent"
-              />
+            <div className="mt-4 inline-flex items-center rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-[10px] font-semibold tracking-[0.08em] text-slate-200 uppercase">
               {SITE_INFO.isoBadge}
             </div>
 
@@ -105,12 +101,8 @@ export function SiteFooter() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="group inline-flex items-center gap-2 text-slate-300/85 transition-colors hover:text-white"
+                    className="text-slate-300/85 transition-colors hover:text-white"
                   >
-                    <span
-                      aria-hidden="true"
-                      className="h-1 w-1 rounded-full bg-slate-500 transition-all group-hover:w-2 group-hover:bg-accent"
-                    />
                     {link.label}
                   </Link>
                 </li>
@@ -132,12 +124,8 @@ export function SiteFooter() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="group inline-flex items-center gap-2 text-slate-300/85 transition-colors hover:text-white"
+                    className="text-slate-300/85 transition-colors hover:text-white"
                   >
-                    <span
-                      aria-hidden="true"
-                      className="h-1 w-1 rounded-full bg-slate-500 transition-all group-hover:w-2 group-hover:bg-primary"
-                    />
                     {link.label}
                   </Link>
                 </li>

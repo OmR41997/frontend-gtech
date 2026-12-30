@@ -97,7 +97,7 @@ const EMPTY_VARIANT: VariantFormRow = {
 };
 
 const EMPTY_FORM: ProductFormState = {
-  category: "software",
+  category: "hardware",
   subCategory: "",
   categoryId: "",
   name: "",
@@ -278,7 +278,11 @@ export function ProductsManager() {
       list.push(choice);
       groups.set(choice.parentPath, list);
     }
-    return Array.from(groups.entries());
+    return Array.from(groups.entries()).sort(([a], [b]) => {
+      const aHw = a.toLowerCase().startsWith("hardware") ? 0 : 1;
+      const bHw = b.toLowerCase().startsWith("hardware") ? 0 : 1;
+      return aHw - bHw;
+    });
   }, [subCategoryChoices]);
 
   const selectedSubCategory = useMemo(
@@ -298,7 +302,7 @@ export function ProductsManager() {
         category: categoryFilter || undefined,
         categoryId: categoryNodeFilter || undefined,
         status: statusFilter || undefined,
-        sortBy: "order",
+        sortBy: "category",
         orderBy: "asc",
       })
       .then((result) => {
@@ -319,7 +323,7 @@ export function ProductsManager() {
     };
   }, [page, search, categoryFilter, categoryNodeFilter, statusFilter, reloadKey, toast]);
 
-  function openCreate(defaultCategory: ProductCategory = "software") {
+  function openCreate(defaultCategory: ProductCategory = "hardware") {
     setEditing(null);
     setForm({
       ...EMPTY_FORM,
@@ -614,8 +618,8 @@ export function ProductsManager() {
                 className={FILTER_SELECT_CLASS}
               >
                 <option value="">All categories</option>
-                <option value="software">Software</option>
                 <option value="hardware">Hardware</option>
+                <option value="software">Software</option>
               </select>
               <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-text-muted" />
             </div>

@@ -125,11 +125,7 @@ export function AboutSection() {
                   className="object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-secondary-deep/80 via-secondary-deep/30 to-transparent px-4 py-3">
-                  <p className="flex items-center gap-2 text-[11px] font-semibold tracking-wider text-white uppercase">
-                    <span
-                      aria-hidden="true"
-                      className="h-2 w-2 rounded-full bg-accent"
-                    />
+                  <p className="text-[11px] font-semibold tracking-wider text-white uppercase">
                     CCTV · Biometric · Intercom · VDP
                   </p>
                 </div>
