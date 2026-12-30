@@ -37,10 +37,10 @@ export function ClientsStrip() {
     <section
       id="clients"
       aria-label="Our clientele"
-      className="border-t border-border bg-surface py-8 sm:py-10"
+      className="border-t border-white/10 bg-[#061526] py-8 sm:py-10"
     >
       <div className="site-container mb-5 flex items-center justify-center">
-        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-secondary">
+        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-slate-200">
           <span
             aria-hidden="true"
             className="inline-block h-[2px] w-5 rounded-full bg-accent"
@@ -60,7 +60,7 @@ export function ClientsStrip() {
             const isClone = index >= clients.length;
             const href = client.website || undefined;
             const content = (
-              <div className="flex h-[58px] w-[128px] items-center justify-center rounded-md border border-border bg-white px-3 py-2 transition-colors duration-200 hover:border-primary/45 sm:h-[68px] sm:w-[150px]">
+              <div className="preserve-light flex h-[58px] w-[128px] items-center justify-center rounded-md border border-white/15 bg-white px-3 py-2 transition-colors duration-200 hover:border-accent/60 sm:h-[68px] sm:w-[150px]">
                 {client.logo ? (
                   <ProductImage
                     src={client.logo}
@@ -70,7 +70,7 @@ export function ClientsStrip() {
                     className="h-full w-full object-contain"
                   />
                 ) : (
-                  <span className="line-clamp-2 text-center text-xs font-semibold text-secondary">
+                  <span className="line-clamp-2 text-center text-xs font-semibold text-slate-900">
                     {client.name}
                   </span>
                 )}

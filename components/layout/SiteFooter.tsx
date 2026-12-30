@@ -19,7 +19,7 @@ export function SiteFooter() {
   return (
     <footer
       id="footer"
-      className="relative overflow-hidden bg-gradient-to-b from-secondary via-secondary to-secondary-deep text-slate-300"
+      className="relative overflow-hidden bg-gradient-to-b from-[#071a30] via-[#051324] to-[#040e1b] text-slate-300"
     >
       {/* Crisp brand-colored top accent bar matching logo blue & orange */}
       <div aria-hidden="true" className="relative z-10 flex h-[3px] w-full">
@@ -30,7 +30,7 @@ export function SiteFooter() {
       {/* Subtle precision grid & decorative radial lighting */}
       <div
         aria-hidden="true"
-        className="security-grid-bg pointer-events-none absolute inset-0 opacity-75"
+        className="security-grid-bg pointer-events-none absolute inset-0 opacity-50"
       />
       <div
         aria-hidden="true"
@@ -133,7 +133,7 @@ export function SiteFooter() {
             </ul>
             <Link
               href="/products#hardware"
-              className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary-tint/90 transition-colors hover:text-accent"
+              className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#5cb0ff] transition-colors hover:text-accent"
             >
               View all security products
               <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -204,7 +204,7 @@ export function SiteFooter() {
       </div>
 
       {/* Bottom Copyright Bar */}
-      <div className="relative z-10 border-t border-white/10 bg-secondary-deep/90 py-4">
+      <div className="relative z-10 border-t border-white/10 bg-[#030b16] py-4">
         <div className="site-container flex flex-col items-center justify-between gap-3 text-xs text-slate-400 lg:flex-row">
           <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center lg:justify-start lg:text-left">
             <span>{SITE_INFO.copyright}</span>

@@ -9,7 +9,6 @@ import {
 } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { SITE_INFO } from "@/constants/site";
 import { heroesService } from "@/features/admin/services/heroes.service";
 import type { HeroRecord } from "@/features/admin/types/admin.types";
 import { getApiErrorMessage } from "@/services/api-error";
@@ -82,7 +81,6 @@ export function HeroSlider() {
     goToSlide(activeIndex + 1);
   }, [activeIndex, goToSlide]);
 
-  // Respect prefers-reduced-motion
   useEffect(() => {
     if (typeof window === "undefined") return;
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -92,7 +90,6 @@ export function HeroSlider() {
     return () => mq.removeEventListener("change", sync);
   }, []);
 
-  // Pause autoplay when browser tab is inactive
   useEffect(() => {
     function handleVisibility() {
       setTabHidden(document.visibilityState === "hidden");
@@ -102,7 +99,6 @@ export function HeroSlider() {
       document.removeEventListener("visibilitychange", handleVisibility);
   }, []);
 
-  // Automatic transitions every 5.5s when active and multiple slides exist
   useEffect(() => {
     if (paused) return;
     const timer = window.setTimeout(() => {
@@ -111,7 +107,6 @@ export function HeroSlider() {
     return () => window.clearTimeout(timer);
   }, [paused, activeIndex, progressKey, goNext]);
 
-  // Keyboard arrow navigation when hero is in view
   useEffect(() => {
     if (total <= 1) return;
     function handleKeyDown(event: KeyboardEvent) {
@@ -154,16 +149,15 @@ export function HeroSlider() {
     return (
       <section
         id="home"
-        aria-label="Loading featured services"
-        className="relative w-full overflow-hidden bg-secondary"
+        aria-label="Loading featured content"
+        className="relative w-full overflow-hidden bg-[#06182c]"
       >
-        <div className="site-container flex min-h-[400px] flex-col justify-center py-14 sm:min-h-[460px] lg:h-[520px] xl:h-[560px]">
+        <div className="site-container flex min-h-[420px] flex-col justify-center py-14 sm:min-h-[480px] lg:h-[540px] xl:h-[580px]">
           <div className="max-w-2xl space-y-4">
             <div className="h-3.5 w-40 animate-pulse rounded bg-white/15" />
             <div className="h-10 w-full max-w-xl animate-pulse rounded-md bg-white/15 sm:h-12" />
-            <div className="h-10 w-3/4 max-w-md animate-pulse rounded-md bg-white/10 sm:h-12" />
             <div className="h-5 w-full max-w-lg animate-pulse rounded bg-white/10" />
-            <div className="mt-2 h-11 w-48 animate-pulse rounded-md bg-primary/50" />
+            <div className="h-11 w-48 animate-pulse rounded-md bg-accent/40" />
           </div>
         </div>
       </section>
@@ -174,58 +168,33 @@ export function HeroSlider() {
     return (
       <section
         id="home"
-        aria-label="Featured services"
-        className="relative w-full overflow-hidden bg-secondary"
+        aria-label="Featured content"
+        className="relative w-full overflow-hidden bg-[#06182c]"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundImage:
-              "radial-gradient(ellipse at 20% 30%, rgba(24, 112, 184, 0.28), transparent 55%), radial-gradient(ellipse at 85% 75%, rgba(224, 88, 16, 0.16), transparent 50%)",
-          }}
-        />
-        <div className="site-container relative z-10 flex min-h-[400px] flex-col justify-center py-14 sm:min-h-[460px] lg:h-[520px] xl:h-[560px]">
-          <div className="max-w-2xl">
-            <p className="mb-4 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-slate-200 sm:text-[13px]">
-              <span
-                aria-hidden="true"
-                className="inline-block h-[2px] w-7 rounded-full bg-accent"
-              />
-              {SITE_INFO.name}
-            </p>
-            <h1 className="text-3xl font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-4xl lg:text-[50px]">
-              {error ? "Featured Content Unavailable" : SITE_INFO.tagline}
-            </h1>
-            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-slate-300 sm:text-lg">
-              {error
-                ? error
-                : "No active hero slides are published yet. Add and activate slides from the admin panel to display them here."}
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              {error ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLoading(true);
-                    setError(null);
-                    setReloadKey((k) => k + 1);
-                  }}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
-                >
-                  Retry
-                </button>
-              ) : (
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
-                >
-                  Contact Us
-                  <ArrowRightIcon className="h-4 w-4" />
-                </Link>
-              )}
-            </div>
-          </div>
+        <div className="site-container relative z-10 flex min-h-[400px] flex-col items-center justify-center py-14 text-center sm:min-h-[460px]">
+          <p className="text-xs font-bold tracking-[0.14em] text-accent uppercase">
+            Hero Slider
+          </p>
+          <h1 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
+            {error ? "Unable to load hero slide" : "No active hero slide"}
+          </h1>
+          <p className="mt-2 max-w-md text-sm text-slate-300">
+            {error ??
+              "Activate a hero slide from the admin panel to display it here."}
+          </p>
+          {error ? (
+            <button
+              type="button"
+              onClick={() => {
+                setLoading(true);
+                setError(null);
+                setReloadKey((k) => k + 1);
+              }}
+              className="mt-5 cursor-pointer rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+            >
+              Retry
+            </button>
+          ) : null}
         </div>
       </section>
     );
@@ -234,31 +203,31 @@ export function HeroSlider() {
   const activeSlide = slides[activeIndex] ?? slides[0];
   const slideKey = activeSlide._id || activeSlide.id;
   const textAlignment = activeSlide.textAlignment ?? "left";
+  const showCategory =
+    Boolean(activeSlide.category) &&
+    activeSlide.category!.trim().toLowerCase() !==
+      activeSlide.title.trim().toLowerCase();
+
   const scrimClass =
     textAlignment === "center"
-      ? "bg-[#131a22]/65"
+      ? "bg-gradient-to-b from-[#061526]/70 via-[#061526]/45 to-[#061526]/75"
       : textAlignment === "right"
-        ? "bg-gradient-to-l from-[#131a22]/94 via-[#131a22]/74 to-[#131a22]/22 sm:via-[#131a22]/68 sm:to-transparent"
-        : "bg-gradient-to-r from-[#131a22]/94 via-[#131a22]/74 to-[#131a22]/22 sm:via-[#131a22]/68 sm:to-transparent";
-  const contentWrapperAlign =
+        ? "bg-gradient-to-l from-[#061526]/92 via-[#061526]/65 to-[#061526]/20"
+        : "bg-gradient-to-r from-[#061526]/92 via-[#061526]/65 to-[#061526]/20";
+
+  const contentAlignClass =
     textAlignment === "center"
-      ? "mx-auto text-center"
+      ? "mx-auto items-center text-center"
       : textAlignment === "right"
-        ? "ml-auto text-right"
-        : "text-left";
-  const subtitleAlign =
-    textAlignment === "center"
-      ? "mx-auto"
-      : textAlignment === "right"
-        ? "ml-auto"
-        : "";
+        ? "ml-auto items-end text-right"
+        : "items-start text-left";
 
   return (
     <section
       ref={sectionRef}
       id="home"
       aria-roledescription="carousel"
-      aria-label="Featured services"
+      aria-label="Featured security and IT solutions"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
@@ -269,85 +238,108 @@ export function HeroSlider() {
       }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative w-full overflow-hidden bg-secondary"
+      className="relative w-full overflow-hidden bg-[#061526]"
     >
-      <div className="relative min-h-[400px] w-full sm:min-h-[460px] lg:h-[520px] xl:h-[560px]">
-        {/* Background Slide Images — smooth controlled fade, no zoom */}
+      <div className="relative min-h-[420px] w-full sm:min-h-[480px] lg:h-[540px] xl:h-[580px]">
+        {/* Full-bleed backend hero images — rendered as-is */}
         {slides.map((slide, index) => {
           const isActive = index === activeIndex;
-          const isLocalImage = slide.imageUrl.startsWith("/");
+          const isLocal = slide.imageUrl.startsWith("/");
           const altText = slide.imageAlt || slide.title;
           return (
             <div
               key={slide._id || slide.id}
-              aria-hidden="true"
+              aria-hidden={!isActive}
               className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
                 isActive ? "z-0 opacity-100" : "pointer-events-none z-0 opacity-0"
               }`}
             >
-              {isLocalImage ? (
+              {isLocal ? (
                 <Image
                   src={slide.imageUrl}
                   alt={isActive ? altText : ""}
                   fill
                   sizes="100vw"
                   preload={index === 0}
-                  className="object-cover object-[70%_center] sm:object-right"
+                  className="object-cover object-center"
                 />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={slide.imageUrl}
                   alt={isActive ? altText : ""}
-                  className="h-full w-full object-cover object-[70%_center] sm:object-right"
+                  className="h-full w-full object-cover object-center"
                 />
               )}
             </div>
           );
         })}
 
-        {/* Directional dark charcoal scrim for reliable AA/AAA text contrast */}
+        {/* Directional dark navy scrim for crisp text legibility */}
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute inset-0 z-[1] transition-colors duration-500 ${scrimClass}`}
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-28 bg-gradient-to-t from-[#131a22]/70 to-transparent"
-        />
 
-        {/* Single Active Slide Foreground Content (zero duplicate text in DOM) */}
-        <div className="site-container relative z-10 flex h-full min-h-[400px] flex-col justify-center pb-16 pt-12 sm:min-h-[460px] sm:pb-20 sm:pt-14 lg:h-[520px] xl:h-[560px]">
+        {/* Sweeping Brand Orange Curved Corner Ribbons (subtle so image stays clear) */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 160"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-20 w-full sm:h-24 lg:h-28"
+        >
+          <path
+            d="M0,38 C95,105 185,142 300,160 L0,160 Z"
+            fill="#f26513"
+            opacity="0.9"
+          />
+          <path
+            d="M1440,38 C1345,105 1255,142 1140,160 L1440,160 Z"
+            fill="#f26513"
+            opacity="0.9"
+          />
+        </svg>
+
+        {/* Backend Slide Content — strictly driven by DB fields */}
+        <div className="site-container relative z-10 flex h-full min-h-[420px] flex-col justify-center pb-14 pt-12 sm:min-h-[480px] lg:h-[540px] xl:h-[580px]">
           <div
             key={slideKey}
             role="group"
             aria-roledescription="slide"
-            aria-label={`Slide ${activeIndex + 1} of ${total}: ${activeSlide.category ?? activeSlide.title}`}
-            className={`max-w-2xl ${contentWrapperAlign}`}
+            aria-label={`Slide ${activeIndex + 1} of ${total}: ${activeSlide.title}`}
+            className={`flex max-w-3xl flex-col ${contentAlignClass}`}
           >
-            {activeSlide.category ? (
-              <p className="mb-4 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-slate-200 sm:text-[13px]">
+            {showCategory ? (
+              <p className="mb-3 inline-flex items-center gap-3 text-xs font-bold tracking-[0.14em] text-white uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-[13px]">
                 <span
                   aria-hidden="true"
-                  className="inline-block h-[2px] w-7 rounded-full bg-accent"
+                  className="inline-block h-[2.5px] w-10 rounded-full bg-accent"
                 />
                 {activeSlide.category}
+                {textAlignment === "center" ? (
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-[2.5px] w-10 rounded-full bg-accent"
+                  />
+                ) : null}
               </p>
             ) : null}
 
-            <h1 className="text-3xl font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-4xl lg:text-[50px]">
+            <h1 className="text-3xl leading-[1.1] font-bold tracking-[-0.025em] text-white drop-shadow-[0_3px_22px_rgba(0,0,0,0.75)] sm:text-4xl lg:text-[54px]">
               {activeSlide.title}
             </h1>
 
-            <p className={`mt-5 max-w-xl text-[15px] leading-relaxed text-slate-200 sm:text-lg ${subtitleAlign}`}>
-              {activeSlide.subtitle}
-            </p>
+            {activeSlide.subtitle ? (
+              <p className="mt-4 max-w-2xl text-[15px] leading-relaxed font-medium text-slate-100 drop-shadow-[0_2px_14px_rgba(0,0,0,0.75)] sm:text-lg">
+                {activeSlide.subtitle}
+              </p>
+            ) : null}
 
             {activeSlide.ctaLabel && activeSlide.ctaHref ? (
-              <div className="mt-6">
+              <div className="mt-7">
                 <Link
                   href={activeSlide.ctaHref}
-                  className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(242,101,19,0.75)] transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   {activeSlide.ctaLabel}
                   <ArrowRightIcon className="h-4 w-4" />
@@ -357,37 +349,34 @@ export function HeroSlider() {
           </div>
         </div>
 
-        {/* Bottom Controls Bar (shown when multiple active slides exist) */}
+        {/* Bottom Controls (only when multiple active slides exist) */}
         {total > 1 ? (
           <>
             <div className="absolute inset-x-0 bottom-0 z-20 pb-5 sm:pb-6">
               <div className="site-container flex items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
-                  <div
-                    role="tablist"
-                    aria-label="Choose slide"
-                    className="flex items-center gap-2"
-                  >
-                    {slides.map((slide, index) => {
-                      const selected = index === activeIndex;
-                      const label = slide.category ?? slide.title;
-                      return (
-                        <button
-                          key={slide._id || slide.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={selected}
-                          aria-label={`Show slide ${index + 1}: ${label}`}
-                          onClick={() => goToSlide(index)}
-                          className={`h-2 cursor-pointer rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-                            selected
-                              ? "w-9 bg-accent"
-                              : "w-2.5 bg-white/45 hover:bg-white/80"
-                          }`}
-                        />
-                      );
-                    })}
-                  </div>
+                <div
+                  role="tablist"
+                  aria-label="Choose slide"
+                  className="flex items-center gap-2"
+                >
+                  {slides.map((slide, index) => {
+                    const selected = index === activeIndex;
+                    return (
+                      <button
+                        key={slide._id || slide.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={selected}
+                        aria-label={`Show slide ${index + 1}: ${slide.title}`}
+                        onClick={() => goToSlide(index)}
+                        className={`h-2.5 cursor-pointer rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                          selected
+                            ? "w-8 bg-accent"
+                            : "w-2.5 bg-white/60 hover:bg-white"
+                        }`}
+                      />
+                    );
+                  })}
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -395,17 +384,17 @@ export function HeroSlider() {
                     type="button"
                     onClick={goPrev}
                     aria-label="Previous slide"
-                    className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-white/25 bg-secondary/65 text-white backdrop-blur-xs transition-colors hover:border-white/50 hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-white/25 bg-[#061526]/70 text-white backdrop-blur-xs transition-colors hover:border-accent hover:bg-accent"
                   >
-                    <ChevronLeftIcon className="h-5 w-5" />
+                    <ChevronLeftIcon className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
                     onClick={goNext}
                     aria-label="Next slide"
-                    className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-white/25 bg-secondary/65 text-white backdrop-blur-xs transition-colors hover:border-white/50 hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-white/25 bg-[#061526]/70 text-white backdrop-blur-xs transition-colors hover:border-accent hover:bg-accent"
                   >
-                    <ChevronRightIcon className="h-5 w-5" />
+                    <ChevronRightIcon className="h-4 w-4" />
                   </button>
                 </div>
               </div>
@@ -418,7 +407,7 @@ export function HeroSlider() {
               <div
                 key={progressKey}
                 data-paused={paused ? "true" : "false"}
-                className="hero-slide-progress h-full w-full bg-primary"
+                className="hero-slide-progress h-full w-full bg-accent"
               />
             </div>
           </>

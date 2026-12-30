@@ -1,40 +1,43 @@
 @import "tailwindcss";
 
 /*
- * Security & Surveillance Design System — harmonized with public/assets/images/logo.png
- * Command-center slate navy: #0F172A / #080E1A
- * Security steel blue:       #1466AB
- * Signal alert orange:       #E05810
+ * Gtech IT World Design System — harmonized with public/assets/images/logo.png & homepage mockup
+ * Deep corporate navy:    #0a2540 / #071b30
+ * Electric corporate blue:#0d6efd / #1466ab
+ * Signal vibrant orange:  #f26513 / #dc560c
+ * Clean cool surfaces:    #eef3f8 / #f4f7fb
  */
 :root {
   --color-primary: #1466ab;
-  --color-primary-hover: #0f528c;
+  --color-primary-hover: #0e528d;
+  --color-primary-bright: #0d6efd;
   --color-primary-tint: #ebf3fa;
-  --color-secondary: #0f172a;
-  --color-secondary-deep: #080e1a;
-  --color-accent: #e05810;
-  --color-accent-hover: #bf480a;
-  --color-accent-tint: #fdf2ec;
+  --color-secondary: #0a2540;
+  --color-secondary-mid: #0e3256;
+  --color-secondary-deep: #071b30;
+  --color-accent: #f26513;
+  --color-accent-hover: #d8540b;
+  --color-accent-tint: #fff3eb;
   --color-background: #ffffff;
-  --color-surface: #f4f6fa;
-  --color-surface-alt: #e8eef5;
-  --color-text: #1e293b;
-  --color-text-muted: #566476;
-  --color-border: #dce3ee;
+  --color-surface: #eef3f8;
+  --color-surface-alt: #e3ebf3;
+  --color-text: #162436;
+  --color-text-muted: #526277;
+  --color-border: #d8e1ec;
 
   /* Compatibility aliases for existing utility classes across inner routes */
   --background: var(--color-background);
   --foreground: var(--color-text);
   --brand-navy: var(--color-secondary);
-  --brand-navy-soft: #1c283d;
+  --brand-navy-soft: var(--color-secondary-mid);
   --brand-blue: var(--color-primary);
-  --brand-blue-alt: #1f7fc9;
+  --brand-blue-alt: var(--color-primary-bright);
   --brand-blue-deep: var(--color-primary-hover);
   --brand-orange: var(--color-accent);
   --brand-orange-hover: var(--color-accent-hover);
   --surface-light: var(--color-surface);
   --surface-silver: var(--color-surface-alt);
-  --surface-muted: #dde4ef;
+  --surface-muted: #dce4ee;
   --footer-dark: var(--color-secondary);
   --footer-darker: var(--color-secondary-deep);
 }
@@ -42,8 +45,10 @@
 @theme inline {
   --color-primary: var(--color-primary);
   --color-primary-hover: var(--color-primary-hover);
+  --color-primary-bright: var(--color-primary-bright);
   --color-primary-tint: var(--color-primary-tint);
   --color-secondary: var(--color-secondary);
+  --color-secondary-mid: var(--color-secondary-mid);
   --color-secondary-deep: var(--color-secondary-deep);
   --color-accent: var(--color-accent);
   --color-accent-hover: var(--color-accent-hover);
@@ -257,6 +262,115 @@ h6 {
       linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
     background-size: 40px 40px;
+  }
+
+  /* Default Deep Navy Dark Mode across all public pages (admin keeps its light dashboard) */
+  .public-dark {
+    color-scheme: dark;
+    --color-background: #061526;
+    --color-surface: #0b1f36;
+    --color-surface-alt: #102a47;
+    --color-border: #1d3a5c;
+    --color-text: #d8e3f0;
+    --color-text-muted: #93a8c1;
+    --color-primary: #1466ab;
+    --color-primary-hover: #1d78c4;
+    --color-primary-bright: #4da6ff;
+    --color-primary-tint: rgba(77, 166, 255, 0.14);
+    --color-accent: #f26513;
+    --color-accent-hover: #ff7a2e;
+    --color-accent-tint: rgba(242, 101, 19, 0.16);
+    background-color: var(--color-background);
+    color: var(--color-text);
+  }
+
+  /* Brighten blue text/links on dark navy while keeping solid bg-primary buttons AA-compliant */
+  .public-dark .text-primary {
+    color: #5cb0ff;
+  }
+
+  .public-dark .hover\:text-primary:hover {
+    color: #82c4ff;
+  }
+
+  .public-dark .card-clean,
+  .public-dark .card-surface {
+    background: #0b1f36;
+    border-color: #1d3a5c;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+  }
+
+  .public-dark .card-clean-hover:hover,
+  .public-dark .card-surface-hover:hover {
+    border-color: rgba(77, 166, 255, 0.45);
+    box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Keep readable headings on inner public pages that use text-secondary / text-brand-navy / neutral darks */
+  .public-dark .text-secondary,
+  .public-dark main .text-brand-navy,
+  .public-dark main .text-neutral-900,
+  .public-dark main .text-slate-900,
+  .public-dark main .text-slate-800 {
+    color: #f1f5f9;
+  }
+
+  .public-dark main .text-neutral-700,
+  .public-dark main .text-slate-700,
+  .public-dark main .text-slate-600 {
+    color: #b6c5d8;
+  }
+
+  .public-dark main .border-slate-200,
+  .public-dark main .border-slate-200\/80 {
+    border-color: #1d3a5c;
+  }
+
+  .public-dark main .text-brand-blue {
+    color: #5cb0ff;
+  }
+
+  /* Keep hardware/client product preview wells readable on dark navy */
+  .public-dark main .preserve-light .text-slate-900,
+  .public-dark main .preserve-light .text-secondary {
+    color: #0f2338;
+  }
+
+  /* Convert solid bg-white panels inside public inner pages to elevated dark navy cards */
+  .public-dark main .bg-white:not(.preserve-light) {
+    background-color: #0b1f36;
+  }
+
+  .public-dark main .preserve-light .bg-white,
+  .public-dark main .bg-white.preserve-light {
+    background-color: #ffffff;
+  }
+
+  .public-dark main .bg-white\/90:not(.preserve-light),
+  .public-dark main .bg-white\/95:not(.preserve-light) {
+    background-color: rgba(11, 31, 54, 0.92);
+  }
+
+  .public-dark main .preserve-light.bg-white\/95 {
+    background-color: rgba(255, 255, 255, 0.96);
+  }
+
+  .public-dark main input,
+  .public-dark main select,
+  .public-dark main textarea {
+    background-color: #081a2e;
+    border-color: #24456b;
+    color: #e2e8f0;
+  }
+
+  .public-dark main input::placeholder,
+  .public-dark main textarea::placeholder {
+    color: #7c93ae;
+  }
+
+  .public-dark ::selection {
+    background: rgba(77, 166, 255, 0.3);
+    color: #ffffff;
   }
 }
 

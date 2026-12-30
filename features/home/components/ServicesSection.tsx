@@ -1,80 +1,75 @@
 import Link from "next/link";
-import type { IconType } from "react-icons";
-import {
-  BsArrowRight,
-  BsChatDots,
-  BsCodeSlash,
-  BsGraphUp,
-  BsHddStack,
-  BsPhone,
-  BsWindowDesktop,
-} from "react-icons/bs";
-import { SERVICES } from "@/constants/home";
-import type { ServiceIconKey } from "@/types/site";
-import { ScrollReveal } from "@/components/shared/ScrollReveal";
-import { SectionHeading } from "@/components/shared/SectionHeading";
+import { BsCodeSlash, BsGlobe, BsHddStack, BsPhone } from "react-icons/bs";
+import { ArrowRightIcon } from "@/components/shared/Icons";
 
-const SERVICE_ICONS: Record<ServiceIconKey, IconType> = {
-  web: BsWindowDesktop,
-  software: BsCodeSlash,
-  mobile: BsPhone,
-  seo: BsGraphUp,
-  sms: BsChatDots,
-  hosting: BsHddStack,
-};
+const SECONDARY_SERVICES = [
+  {
+    id: "software-development",
+    label: "Software Development",
+    href: "/services/software-development",
+    icon: BsCodeSlash,
+  },
+  {
+    id: "web-development",
+    label: "Web Development",
+    href: "/services/web-development",
+    icon: BsGlobe,
+  },
+  {
+    id: "mobile-development",
+    label: "Mobile Apps",
+    href: "/services/mobile-development",
+    icon: BsPhone,
+  },
+  {
+    id: "hosting-it",
+    label: "IT & Hosting",
+    href: "/services/domain-hosting",
+    icon: BsHddStack,
+  },
+];
 
 export function ServicesSection() {
   return (
-    <section id="services" className="bg-white py-10 sm:py-12 lg:py-16">
+    <section
+      id="services"
+      aria-label="Additional IT and software services"
+      className="border-t border-white/10 bg-[#07192d] py-7 sm:py-8"
+    >
       <div className="site-container">
-        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end lg:mb-10">
-          <SectionHeading
-            eyebrow="Additional Capabilities"
-            title="Software, Web & Digital Services"
-            description="Alongside security and surveillance, we deliver custom business software, websites, mobile apps, Bulk SMS, hosting, and SEO."
-            className="mb-0"
-          />
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="shrink-0">
+            <p className="text-[11px] font-bold tracking-[0.12em] text-slate-400 uppercase">
+              Also Available
+            </p>
+            <h2 className="mt-0.5 text-base font-semibold text-white sm:text-lg">
+              Additional Software &amp; IT Services
+            </h2>
+          </div>
 
-          <Link
-            href="/services"
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary-hover"
-          >
-            View All 7 Services
-            <BsArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            {SECONDARY_SERVICES.map((service) => {
+              const Icon = service.icon;
+              return (
+                <Link
+                  key={service.id}
+                  href={service.href}
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#0b1f36] px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-[#4da6ff]/50 hover:bg-[#102946] hover:text-white"
+                >
+                  <Icon className="h-3.5 w-3.5 text-[#4da6ff]" />
+                  {service.label}
+                </Link>
+              );
+            })}
 
-        {/* Clean 2-Column Editorial Service Index */}
-        <div className="grid grid-cols-1 border-t border-border md:grid-cols-2 md:gap-x-10">
-          {SERVICES.map((service, index) => {
-            const Icon = SERVICE_ICONS[service.iconKey] ?? BsCodeSlash;
-            return (
-              <ScrollReveal key={service.id} variant="up" delay={(index % 2) * 50}>
-                <article className="group flex h-full items-start gap-4 border-b border-border py-5 transition-colors hover:bg-surface/60 md:-mx-3 md:rounded-md md:px-3 sm:py-6">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-primary/15 bg-white text-primary shadow-2xs transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-white">
-                    <Icon className="h-5 w-5" />
-                  </span>
-
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-lg font-bold text-secondary transition-colors group-hover:text-primary">
-                      <Link href={service.href}>{service.title}</Link>
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-text-muted">
-                      {service.description}
-                    </p>
-                    <Link
-                      href={service.href}
-                      aria-label={`Learn more about ${service.title}`}
-                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition-colors group-hover:text-accent"
-                    >
-                      Learn more
-                      <BsArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                    </Link>
-                  </div>
-                </article>
-              </ScrollReveal>
-            );
-          })}
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-1 px-2 py-2 text-xs font-semibold text-accent transition-colors hover:text-accent-hover"
+            >
+              View All
+              <ArrowRightIcon className="h-3 w-3" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>
