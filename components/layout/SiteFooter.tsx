@@ -27,10 +27,14 @@ export function SiteFooter() {
         <span className="h-full w-32 bg-accent sm:w-52" />
       </div>
 
-      {/* Subtle decorative radial lighting */}
+      {/* Subtle precision grid & decorative radial lighting */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-primary/12 blur-3xl"
+        className="security-grid-bg pointer-events-none absolute inset-0 opacity-75"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-primary/15 blur-3xl"
       />
       <div
         aria-hidden="true"

@@ -388,10 +388,6 @@ export function HeroSlider() {
                       );
                     })}
                   </div>
-
-                  <span className="text-xs font-medium tabular-nums text-slate-200">
-                    {`${String(activeIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`}
-                  </span>
                 </div>
 
                 <div className="flex items-center gap-2">

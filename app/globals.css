@@ -1,32 +1,32 @@
 @import "tailwindcss";
 
 /*
- * Logo-derived Design System — extracted from public/assets/images/logo.png
- * Dominant logo blue:   #1870B8
- * Signature logo orange: #E05810
- * Neutral logo charcoal: #303030
+ * Security & Surveillance Design System — harmonized with public/assets/images/logo.png
+ * Command-center slate navy: #0F172A / #080E1A
+ * Security steel blue:       #1466AB
+ * Signal alert orange:       #E05810
  */
 :root {
-  --color-primary: #1870b8;
-  --color-primary-hover: #135a96;
-  --color-primary-tint: #edf4fa;
-  --color-secondary: #1b242e;
-  --color-secondary-deep: #131a22;
+  --color-primary: #1466ab;
+  --color-primary-hover: #0f528c;
+  --color-primary-tint: #ebf3fa;
+  --color-secondary: #0f172a;
+  --color-secondary-deep: #080e1a;
   --color-accent: #e05810;
-  --color-accent-hover: #bd480b;
+  --color-accent-hover: #bf480a;
   --color-accent-tint: #fdf2ec;
   --color-background: #ffffff;
-  --color-surface: #f7f8fa;
-  --color-surface-alt: #eff2f6;
-  --color-text: #303030;
-  --color-text-muted: #5c6670;
-  --color-border: #e2e6ec;
+  --color-surface: #f4f6fa;
+  --color-surface-alt: #e8eef5;
+  --color-text: #1e293b;
+  --color-text-muted: #566476;
+  --color-border: #dce3ee;
 
   /* Compatibility aliases for existing utility classes across inner routes */
   --background: var(--color-background);
   --foreground: var(--color-text);
   --brand-navy: var(--color-secondary);
-  --brand-navy-soft: #24303d;
+  --brand-navy-soft: #1c283d;
   --brand-blue: var(--color-primary);
   --brand-blue-alt: #1f7fc9;
   --brand-blue-deep: var(--color-primary-hover);
@@ -34,7 +34,7 @@
   --brand-orange-hover: var(--color-accent-hover);
   --surface-light: var(--color-surface);
   --surface-silver: var(--color-surface-alt);
-  --surface-muted: #e5e9ef;
+  --surface-muted: #dde4ef;
   --footer-dark: var(--color-secondary);
   --footer-darker: var(--color-secondary-deep);
 }
@@ -249,6 +249,14 @@ h6 {
       black 92%,
       transparent 100%
     );
+  }
+
+  /* Subtle precision-grid overlay evoking CCTV optics & security command surfaces */
+  .security-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
   }
 }
 

@@ -83,7 +83,7 @@ export default function AboutUsPage() {
               <div className="overflow-hidden rounded-lg border border-border bg-white p-2 shadow-xs">
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md">
                   <Image
-                    src="/assets/images/about/agency-studio.jpg"
+                    src="https://res.cloudinary.com/niefrrkx/image/upload/v1798546837/hero-security.jpg"
                     alt="Gtech IT World workspace"
                     fill
                     sizes="(max-width: 1024px) 100vw, 42vw"
